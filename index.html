@@ -4,13 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>YORK | 新聞與紀實作品網 — 阿吉 YORK 獨立攝影記者與深度報導</title>
+    <link id="faviconLink" rel="icon" href="">
     <meta id="ogTitleMeta" property="og:title" content="YORK | 新聞與紀實作品網">
     <meta id="ogDescMeta" property="og:description" content="阿吉 YORK 獨立攝影記者、深度專題、Podcast 與時事評論發佈平台。">
     <meta id="ogImageMeta" property="og:image" content="">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Noto+Serif+TC:wght@500;600;700;900&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -48,6 +49,33 @@
         .editorial-prose figcaption { text-align: center; font-size: 0.78rem; color: #5A6069; margin-top: 0.45rem; }
         .rte-editable:focus { outline: none; }
         .rte-editable:empty::before { content: attr(data-placeholder); color: #9CA3AF; pointer-events: none; }
+
+        /* 介面字體主題切換（含思源正黑特粗體 Noto Sans TC Black 900） */
+        body[data-font-theme="noto-sans-black"],
+        body[data-font-theme="noto-sans-black"] .font-serif,
+        body[data-font-theme="noto-sans-black"] .editorial-prose h2,
+        body[data-font-theme="noto-sans-black"] .editorial-prose h3 {
+            font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif !important;
+        }
+        body[data-font-theme="noto-sans-black"] h1,
+        body[data-font-theme="noto-sans-black"] h2,
+        body[data-font-theme="noto-sans-black"] h3,
+        body[data-font-theme="noto-sans-black"] .font-serif,
+        body[data-font-theme="noto-sans-black"] #siteTitleText,
+        body[data-font-theme="noto-sans-black"] #footerBrandTitle {
+            font-weight: 900 !important;
+            letter-spacing: -0.01em;
+        }
+        body[data-font-theme="noto-sans"],
+        body[data-font-theme="noto-sans"] .font-serif,
+        body[data-font-theme="noto-sans"] .editorial-prose h2,
+        body[data-font-theme="noto-sans"] .editorial-prose h3 {
+            font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif !important;
+        }
+        body[data-font-theme="noto-serif"],
+        body[data-font-theme="noto-serif"] .font-sans {
+            font-family: "Noto Serif TC", Georgia, serif !important;
+        }
     </style>
 </head>
 <body class="bg-editorial-bg text-editorial-ink selection:bg-broadcast-red selection:text-white min-h-screen flex flex-col">
@@ -57,7 +85,10 @@
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
                 <button type="button" data-nav-page="about" class="flex items-center gap-3 group text-left focus:outline-none shrink-0">
-                    <div id="siteLogoLetter" class="w-9 h-9 bg-editorial-ink text-white rounded-md flex items-center justify-center font-serif font-bold text-lg group-hover:bg-broadcast-red transition-colors">Y</div>
+                    <div id="siteLogoBox" class="w-9 h-9 bg-editorial-ink text-white rounded-md flex items-center justify-center font-serif font-bold text-lg group-hover:bg-broadcast-red transition-colors overflow-hidden shrink-0">
+                        <img id="siteLogoImg" src="" alt="網站標誌" class="hidden w-full h-full object-cover">
+                        <span id="siteLogoLetter">Y</span>
+                    </div>
                     <div class="flex flex-col">
                         <span id="siteTitleText" class="font-serif font-bold text-sm sm:text-lg tracking-wide text-editorial-ink leading-tight">YORK | 新聞與紀實作品網</span>
                         <span id="siteSubtitleText" class="text-[10px] sm:text-[11px] text-editorial-slate tracking-widest uppercase hidden sm:block">Independent Photojournalism &amp; Field Reports</span>
@@ -547,14 +578,37 @@
                                 </div>
 
                                 <div class="space-y-3">
-                                    <h2 class="font-serif text-base font-bold border-b border-editorial-border pb-2">網站標題與品牌識別</h2>
+                                    <h2 class="font-serif text-base font-bold border-b border-editorial-border pb-2">網站標題、標誌 ICON 與介面字體</h2>
                                     <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
-                                        <div class="sm:col-span-2"><label class="block text-xs mb-1">標誌字元</label><input id="cfgLogoLetter" type="text" maxlength="2" class="w-full px-3 py-2 rounded-lg bg-editorial-bg border border-editorial-border text-sm font-serif font-bold text-center"></div>
+                                        <div class="sm:col-span-2"><label class="block text-xs mb-1">備用標誌字元</label><input id="cfgLogoLetter" type="text" maxlength="2" class="w-full px-3 py-2 rounded-lg bg-editorial-bg border border-editorial-border text-sm font-serif font-bold text-center"></div>
                                         <div class="sm:col-span-5"><label class="block text-xs mb-1">網站主標題</label><input id="cfgSiteTitle" type="text" required class="w-full px-3 py-2 rounded-lg bg-editorial-bg border border-editorial-border text-sm"></div>
                                         <div class="sm:col-span-5"><label class="block text-xs mb-1">英文副標</label><input id="cfgSiteSubtitle" type="text" class="w-full px-3 py-2 rounded-lg bg-editorial-bg border border-editorial-border text-sm"></div>
+                                        <div class="sm:col-span-4"><label class="block text-xs mb-1">介面字體風格</label>
+                                            <select id="cfgFontStyle" class="w-full px-3 py-2 rounded-lg bg-editorial-bg border border-editorial-border text-sm">
+                                                <option value="default">預設報刊風（思源宋體標題 + 思源黑體內文）</option>
+                                                <option value="noto-sans-black">思源正黑特粗體（Noto Sans TC Black 900）</option>
+                                                <option value="noto-sans">現代簡約黑體（全站思源黑體）</option>
+                                                <option value="noto-serif">經典報刊宋體（全站思源宋體）</option>
+                                            </select>
+                                        </div>
                                         <div class="sm:col-span-4"><label class="block text-xs mb-1">ON FIELD 狀態</label><input id="cfgStatusText" type="text" class="w-full px-3 py-2 rounded-lg bg-editorial-bg border border-editorial-border text-sm"></div>
-                                        <div class="sm:col-span-5"><label class="block text-xs mb-1">正式分享網域</label><input id="cfgSiteUrl" type="url" class="w-full px-3 py-2 rounded-lg bg-editorial-bg border border-editorial-border text-sm font-mono"></div>
-                                        <div class="sm:col-span-3"><label class="block text-xs mb-1">後台密碼</label><input id="cfgPasscode" type="text" required class="w-full px-3 py-2 rounded-lg bg-editorial-bg border border-editorial-border text-sm font-mono"></div>
+                                        <div class="sm:col-span-4"><label class="block text-xs mb-1">後台密碼</label><input id="cfgPasscode" type="text" required class="w-full px-3 py-2 rounded-lg bg-editorial-bg border border-editorial-border text-sm font-mono"></div>
+                                        <div class="sm:col-span-12"><label class="block text-xs mb-1">正式分享網域</label><input id="cfgSiteUrl" type="url" class="w-full px-3 py-2 rounded-lg bg-editorial-bg border border-editorial-border text-sm font-mono"></div>
+                                        <!-- 圖片標誌 ICON 上載（取代標誌字元） -->
+                                        <div class="sm:col-span-12 flex flex-col sm:flex-row items-center gap-4 p-3.5 rounded-xl bg-editorial-bg/60 border border-editorial-border">
+                                            <div class="w-12 h-12 rounded-lg bg-editorial-ink overflow-hidden flex items-center justify-center shrink-0 border border-editorial-border">
+                                                <img id="cfgLogoImagePreview" src="" alt="標誌 ICON" class="hidden w-full h-full object-cover">
+                                                <span id="cfgLogoImageEmpty" class="text-[10px] text-neutral-400">字元模式</span>
+                                            </div>
+                                            <div class="flex-1 w-full space-y-2">
+                                                <div class="flex flex-wrap items-center gap-2">
+                                                    <label class="px-3 py-1.5 rounded-lg bg-white border border-editorial-border hover:border-editorial-ink text-xs font-medium cursor-pointer"><span>上載標誌圖片 ICON</span><input id="cfgLogoImageFile" type="file" accept="image/*" class="hidden"></label>
+                                                    <button id="clearLogoImageBtn" type="button" class="px-2.5 py-1.5 text-xs text-broadcast-red hover:underline">恢復為文字標誌</button>
+                                                    <span class="text-[11px] text-editorial-slate">建議使用正方形 PNG / JPG 圖示，將同步套用於頁首、頁尾與瀏覽器分頁圖示</span>
+                                                </div>
+                                                <input id="cfgLogoImageUrl" type="text" placeholder="或貼上標誌圖片網址（留空則顯示上方備用標誌字元）" class="w-full px-3 py-1.5 rounded-lg bg-white border border-editorial-border text-xs font-mono">
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                                 <div class="space-y-3">
@@ -575,17 +629,12 @@
                                     </div>
                                 </div>
                                 <div class="space-y-3">
-                                    <h2 class="font-serif text-base font-bold border-b border-editorial-border pb-2">頁尾 (Footer) 區塊設定</h2>
-                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-xl bg-editorial-bg/60 border border-editorial-border">
-                                        <div class="sm:col-span-2"><label class="block text-xs mb-1">頁尾品牌簡介</label><textarea id="cfgFooterDesc" rows="2" class="w-full px-3 py-2 rounded-lg bg-white border border-editorial-border text-sm"></textarea></div>
-                                        <div><label class="block text-xs mb-1">版權宣告文字</label><input id="cfgFooterCopyright" type="text" class="w-full px-3 py-2 rounded-lg bg-white border border-editorial-border text-sm"></div>
-                                        <div>
-                                            <label class="block text-xs mb-1">頁尾後台連結文字與顯示</label>
-                                            <div class="flex items-center gap-3">
-                                                <input id="cfgFooterAdminLabel" type="text" class="flex-1 px-3 py-2 rounded-lg bg-white border border-editorial-border text-sm">
-                                                <label class="inline-flex items-center gap-1.5 text-xs shrink-0"><input id="cfgFooterShowAdmin" type="checkbox" class="accent-broadcast-red w-4 h-4"><span>顯示</span></label>
-                                            </div>
-                                        </div>
+                                    <h2 class="font-serif text-base font-bold border-b border-editorial-border pb-2">頁尾（Footer）區塊設定</h2>
+                                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
+                                        <div class="sm:col-span-12"><label class="block text-xs mb-1">頁尾品牌簡介</label><textarea id="cfgFooterDesc" rows="2" class="w-full px-3 py-2 rounded-lg bg-editorial-bg border border-editorial-border text-sm"></textarea></div>
+                                        <div class="sm:col-span-6"><label class="block text-xs mb-1">版權宣告文字</label><input id="cfgFooterCopyright" type="text" class="w-full px-3 py-2 rounded-lg bg-editorial-bg border border-editorial-border text-sm"></div>
+                                        <div class="sm:col-span-4"><label class="block text-xs mb-1">頁尾後台連結文字</label><input id="cfgFooterAdminLabel" type="text" class="w-full px-3 py-2 rounded-lg bg-editorial-bg border border-editorial-border text-sm"></div>
+                                        <div class="sm:col-span-2 flex items-end pb-2"><label class="inline-flex items-center gap-1.5 text-xs cursor-pointer"><input id="cfgFooterShowAdmin" type="checkbox" class="accent-broadcast-red w-4 h-4"><span>顯示後台入口</span></label></div>
                                     </div>
                                 </div>
                                 <div class="flex justify-end"><button type="submit" class="px-6 py-2.5 rounded-xl bg-broadcast-red hover:bg-broadcast-darkRed text-white text-sm font-medium shadow-sm">儲存介面與頁尾設定</button></div>
@@ -777,7 +826,10 @@
             <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-white/10">
                 <div>
                     <div class="flex items-center gap-3 mb-2">
-                        <div id="footerLogoLetter" class="w-8 h-8 bg-broadcast-red text-white rounded flex items-center justify-center font-serif font-bold text-base">Y</div>
+                        <div id="footerLogoBox" class="w-8 h-8 bg-broadcast-red text-white rounded flex items-center justify-center font-serif font-bold text-base overflow-hidden shrink-0">
+                            <img id="footerLogoImg" src="" alt="網站標誌" class="hidden w-full h-full object-cover">
+                            <span id="footerLogoLetter">Y</span>
+                        </div>
                         <span id="footerBrandTitle" class="font-serif font-bold text-lg text-white tracking-wide">YORK | 新聞與紀實作品網</span>
                     </div>
                     <p id="footerDescText" class="text-xs sm:text-sm text-neutral-400 max-w-md">記錄真實、凝視日常。阿吉 YORK 獨立新聞攝影、深度專題、Podcast 與影像創作發佈平台。</p>
@@ -819,6 +871,8 @@
             /* 1. 預設資料 */
             const defaultSiteConfig = {
                 logoLetter: 'Y',
+                logoImage: '',
+                fontStyle: 'default',
                 siteTitle: 'YORK | 新聞與紀實作品網',
                 siteSubtitle: 'Independent Photojournalism & Field Reports',
                 statusText: '採訪追蹤中',
@@ -1308,7 +1362,29 @@
             /* 6. 套用網站設定、頁尾與個人頁渲染 */
             function applySiteConfigToUI() {
                 document.title = siteConfig.siteTitle;
+                document.body.setAttribute('data-font-theme', siteConfig.fontStyle || 'default');
+
+                // 標誌圖片 ICON 或備用標誌字元（同步頁首、頁尾與瀏覽器分頁圖示）
+                const logoImgUrl = (siteConfig.logoImage || '').trim();
                 $('siteLogoLetter').textContent = $('footerLogoLetter').textContent = siteConfig.logoLetter || 'Y';
+                $('siteLogoImg').classList.toggle('hidden', !logoImgUrl);
+                $('siteLogoLetter').classList.toggle('hidden', Boolean(logoImgUrl));
+                $('siteLogoBox').classList.toggle('bg-editorial-ink', !logoImgUrl);
+                $('siteLogoBox').classList.toggle('bg-transparent', Boolean(logoImgUrl));
+
+                $('footerLogoImg').classList.toggle('hidden', !logoImgUrl);
+                $('footerLogoLetter').classList.toggle('hidden', Boolean(logoImgUrl));
+                $('footerLogoBox').classList.toggle('bg-broadcast-red', !logoImgUrl);
+                $('footerLogoBox').classList.toggle('bg-transparent', Boolean(logoImgUrl));
+
+                if (logoImgUrl) {
+                    $('siteLogoImg').src = logoImgUrl;
+                    $('footerLogoImg').src = logoImgUrl;
+                    if ($('faviconLink')) $('faviconLink').href = logoImgUrl;
+                } else {
+                    if ($('faviconLink')) $('faviconLink').href = '';
+                }
+
                 $('siteTitleText').textContent = $('footerBrandTitle').textContent = siteConfig.siteTitle;
                 $('siteSubtitleText').textContent = siteConfig.siteSubtitle || '';
                 $('siteStatusBadgeText').textContent = siteConfig.statusText || '採訪追蹤中';
@@ -1340,12 +1416,13 @@
                 $('ogTitleMeta').setAttribute('content', siteConfig.siteTitle || '');
                 $('ogImageMeta').setAttribute('content', siteConfig.ogImage || '');
 
-                // 6 大分頁同步（導覽列、手機選單、頁尾與頁面標題）
+                // 6 大分頁導覽列、手機選單、頁尾連結與頁面標題同步
                 [['about', null], ['projects', 'secProjectsTitle'], ['commentary', 'secCommentaryTitle'], ['podcast', 'secPodcastTitle'], ['creative', 'secCreativeTitle'], ['contact', 'secContactTitle']].forEach(([k, tid]) => {
                     const c = (siteConfig.tabs && siteConfig.tabs[k]) || defaultSiteConfig.tabs[k];
                     const vis = c.visible !== false;
-                    [`navLink-${k}`, `mobileNavLink-${k}`, `footerNavLink-${k}`].forEach(id => {
-                        if ($(id)) { $(id).textContent = c.label; $(id).classList.toggle('hidden', !vis); }
+                    [`navLink-${k}`, `mobileNavLink-${k}`, `footerNavLink-${k}`].forEach(elId => {
+                        const el = $(elId);
+                        if (el) { el.textContent = c.label; el.classList.toggle('hidden', !vis); }
                     });
                     if (tid && $(tid) && c.sectionTitle) $(tid).textContent = c.sectionTitle;
                 });
@@ -1630,11 +1707,16 @@
                     e.target.value = '';
                 }
             });
+            bindUpload('cfgLogoImageFile', 'cfgLogoImageUrl', 'cfgLogoImagePreview', 'cfgLogoImageEmpty');
             bindUpload('cfgOgImageFile', 'cfgOgImageUrl', 'cfgOgImagePreview', 'cfgOgImageEmpty');
             bindUpload('cfgHeroPhotoFile', 'cfgHeroPhotoUrl', 'cfgHeroPhotoPreview', 'cfgHeroPhotoEmpty');
             ['stPhoto', 'awPhoto', 'editProjCover', 'editCommCover', 'editPodCover', 'editCrCover'].forEach(p => bindUpload(`${p}File`, `${p}Url`));
+            $('clearLogoImageBtn').addEventListener('click', () => { $('cfgLogoImageUrl').value = ''; setPrev('cfgLogoImagePreview', 'cfgLogoImageEmpty', ''); });
             $('clearOgImageBtn').addEventListener('click', () => { $('cfgOgImageUrl').value = ''; setPrev('cfgOgImagePreview', 'cfgOgImageEmpty', ''); });
             $('clearHeroPhotoBtn').addEventListener('click', () => { $('cfgHeroPhotoUrl').value = ''; setPrev('cfgHeroPhotoPreview', 'cfgHeroPhotoEmpty', ''); });
+            $('cfgFontStyle').addEventListener('change', () => {
+                document.body.setAttribute('data-font-theme', $('cfgFontStyle').value || 'default');
+            });
 
             function switchAdminTab(k) {
                 activeAdminTab = k;
@@ -1671,6 +1753,9 @@
                 $('cfgGasUrl').value = getGasUrl();
                 $('cfgImgbbKey').value = getImgbbKey();
                 $('cfgLogoLetter').value = siteConfig.logoLetter || 'Y';
+                $('cfgLogoImageUrl').value = siteConfig.logoImage || '';
+                setPrev('cfgLogoImagePreview', 'cfgLogoImageEmpty', siteConfig.logoImage || '');
+                $('cfgFontStyle').value = siteConfig.fontStyle || 'default';
                 $('cfgSiteTitle').value = siteConfig.siteTitle || '';
                 $('cfgSiteSubtitle').value = siteConfig.siteSubtitle || '';
                 $('cfgStatusText').value = siteConfig.statusText || '';
@@ -1701,6 +1786,8 @@
                     gasUrl: newGasUrl,
                     imgbbKey: newImgbbKey,
                     logoLetter: $('cfgLogoLetter').value.trim() || 'Y',
+                    logoImage: $('cfgLogoImageUrl').value.trim(),
+                    fontStyle: $('cfgFontStyle').value || 'default',
                     siteTitle: $('cfgSiteTitle').value.trim() || defaultSiteConfig.siteTitle,
                     siteSubtitle: $('cfgSiteSubtitle').value.trim(),
                     statusText: $('cfgStatusText').value.trim() || '採訪追蹤中',
