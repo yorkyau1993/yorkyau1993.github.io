@@ -272,33 +272,59 @@
                             <div class="w-full h-2 bg-editorial-bg rounded-full overflow-hidden"><div id="pdInterviewBar" class="h-full bg-editorial-ink rounded-full"></div></div>
                             <div id="pdInterviewList" class="divide-y divide-editorial-border/60"></div>
                         </div>
-                        <div><h2 class="text-xs font-bold uppercase tracking-wider text-editorial-slate mb-3">專題簡介與拍攝方向</h2><div id="pdDesc" class="editorial-prose"></div></div>
-                        <div><h2 class="text-xs font-bold uppercase tracking-wider text-editorial-slate mb-4">製作里程碑進度</h2><div id="pdTimeline" class="space-y-4"></div></div>
+                        <div>
+                            <h2 class="text-xs font-bold uppercase tracking-wider text-editorial-slate mb-3">專題簡介與拍攝方向</h2>
+                            <div id="pdDesc" class="editorial-prose"></div>
+                        </div>
+                        <div>
+                            <h2 class="text-xs font-bold uppercase tracking-wider text-editorial-slate mb-4">製作里程碑進度</h2>
+                            <div id="pdTimeline" class="space-y-4"></div>
+                        </div>
                         <div class="border-l-4 border-editorial-ink pl-4 py-3 bg-editorial-bg/60 rounded-r-lg">
                             <span class="block text-xs font-bold text-editorial-slate mb-1">記者田調手記</span>
                             <p id="pdNote" class="text-sm sm:text-base italic leading-relaxed"></p>
                         </div>
-                        <div class="rounded-xl border border-editorial-border bg-editorial-bg/40 p-5 space-y-4">
-                            <div class="flex justify-between items-center text-xs"><span class="font-bold uppercase tracking-wider">支持與聯絡此專題</span><span class="text-editorial-slate">讓獨立報導持續推進</span></div>
+                        <div class="rounded-xl border border-editorial-border bg-editorial-bg/40 p-5 space-y-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider">支持與聯絡此專題</h3>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <button id="pdToggleSupportBtn" type="button" class="w-full py-3 px-4 rounded-xl bg-broadcast-red hover:bg-broadcast-darkRed text-white text-sm font-medium shadow-sm">贊助支持此專題</button>
-                                <button id="pdContactProjectBtn" type="button" class="w-full py-3 px-4 rounded-xl bg-white hover:bg-editorial-ink text-editorial-ink hover:text-white border border-editorial-ink text-sm font-medium">提供此專題線索 / 聯絡記者</button>
+                                <button id="pdToggleSupportBtn" type="button" class="py-3 px-4 rounded-xl bg-broadcast-red hover:bg-broadcast-darkRed text-white text-sm font-medium shadow-sm">洽詢支持此專題</button>
+                                <button id="pdContactProjectBtn" type="button" class="py-3 px-4 rounded-xl bg-white hover:bg-editorial-ink text-editorial-ink hover:text-white border border-editorial-ink text-sm font-medium transition-colors">提供線索 / 聯絡記者</button>
                             </div>
                             <div id="pdInlineSupportBox" class="hidden rounded-xl bg-white border border-editorial-border p-4 space-y-2.5 text-xs sm:text-sm">
-                                <div class="flex justify-between pb-2 border-b border-editorial-border/70"><span class="font-semibold">快速匯款支持（模擬示範）</span><span class="font-mono text-editorial-slate">玉山銀行 (808)</span></div>
-                                <div class="flex flex-wrap justify-between items-center gap-2">
-                                    <span class="text-editorial-slate">專屬帳號</span>
-                                    <div class="flex items-center gap-2"><span class="font-mono font-semibold">0123-940-088168</span><button id="pdCopyBankBtn" type="button" class="px-2.5 py-1 rounded bg-editorial-bg border border-editorial-border text-xs">複製帳號</button></div>
-                                </div>
-                                <div class="flex flex-wrap justify-between items-center gap-2 pt-1">
-                                    <span class="text-xs text-editorial-slate">想選擇咖啡／基金方案或自訂金額？</span>
-                                    <button id="pdGoFullSupportBtn" type="button" class="text-xs font-semibold text-broadcast-red hover:underline">前往完整贊助方案 →</button>
+                                <p class="text-editorial-slate leading-relaxed">為保障雙方權益與符合規範，本網站不公開顯示個人銀行帳號。若您願意支持本專題的獨立採訪與製作，歡迎直接聯絡本人洽詢支持方式。</p>
+                                <div class="flex justify-end">
+                                    <button id="pdGoFullSupportBtn" type="button" class="text-xs font-semibold text-broadcast-red hover:underline">前往聯絡本人 →</button>
                                 </div>
                             </div>
                         </div>
-                        <div class="pt-2 border-t border-editorial-border">
-                            <h3 class="text-xs font-bold uppercase tracking-wider text-editorial-slate mb-3">分享此專題至社群</h3>
+                        <div class="pt-2 border-t border-editorial-border space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <h3 class="text-xs font-bold uppercase tracking-wider text-editorial-slate">分享此專題至社群</h3>
+                                <button id="pdGenCardBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-editorial-ink hover:bg-broadcast-red text-white text-xs font-medium transition-colors shadow-sm">
+                                    <span>生成專題進度圖卡 (PNG)</span>
+                                </button>
+                            </div>
                             <div id="pdShareBar" class="flex flex-wrap items-center gap-2"></div>
+
+                            <!-- 頁內展開的社群進度圖卡預覽與下載區（非彈窗） -->
+                            <div id="pdShareCardBox" class="hidden mt-3 p-4 sm:p-5 rounded-xl bg-editorial-bg border border-editorial-border space-y-4">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <span class="text-xs font-bold text-editorial-ink">社群分享圖卡預覽</span>
+                                    <div class="flex items-center gap-1.5 text-xs">
+                                        <button id="pdCardFmtLandscape" type="button" class="px-2.5 py-1 rounded-md bg-editorial-ink text-white font-medium">橫式 1200×630 (FB/X)</button>
+                                        <button id="pdCardFmtPortrait" type="button" class="px-2.5 py-1 rounded-md bg-white text-editorial-slate border border-editorial-border hover:text-editorial-ink">直式 1080×1350 (Threads/IG)</button>
+                                    </div>
+                                </div>
+                                <div class="flex justify-center bg-neutral-200/70 rounded-lg p-2 overflow-hidden">
+                                    <canvas id="pdShareCardCanvas" class="max-w-full max-h-[420px] w-auto h-auto rounded-md shadow-md"></canvas>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <button id="pdDownloadCardBtn" type="button" class="px-4 py-2 rounded-lg bg-broadcast-red hover:bg-broadcast-darkRed text-white text-xs font-medium shadow-sm transition-colors">下載圖卡 (PNG)</button>
+                                    <button id="pdNativeShareCardBtn" type="button" class="px-4 py-2 rounded-lg bg-editorial-ink hover:bg-neutral-800 text-white text-xs font-medium transition-colors">直接分享圖片（手機）</button>
+                                    <button id="pdCopyCaptionBtn" type="button" class="px-4 py-2 rounded-lg bg-white hover:bg-editorial-bg text-editorial-ink border border-editorial-border text-xs font-medium transition-colors">複製貼文文案與連結</button>
+                                </div>
+                                <p class="text-[11px] text-editorial-slate">提示：下載圖卡後搭配「複製貼文文案與連結」，即可在 Threads、IG、Facebook 或 LINE 發佈高質感專題進度貼文。</p>
+                            </div>
                         </div>
                     </div>
                 </article>
@@ -473,12 +499,12 @@
                                 <input id="customAmountInput" type="number" min="50" step="50" placeholder="例如：500" class="w-full px-3 py-2 rounded-lg bg-editorial-bg border border-editorial-border text-sm font-mono focus:outline-none focus:border-editorial-ink">
                             </div>
                         </div>
-                        <button id="toggleBankInfoBtn" type="button" class="mt-5 w-full py-3.5 px-6 rounded-xl bg-broadcast-red hover:bg-broadcast-darkRed text-white font-medium text-sm shadow-sm">顯示匯款支持資訊 (<span id="selectedAmountDisplay">NT$ 300</span>)</button>
+                        <button id="toggleBankInfoBtn" type="button" class="mt-5 w-full py-3.5 px-6 rounded-xl bg-broadcast-red hover:bg-broadcast-darkRed text-white font-medium text-sm shadow-sm">聯絡本人洽詢支持 (<span id="selectedAmountDisplay">NT$ 300</span>)</button>
                         <div id="inlineSupportPaymentPanel" class="hidden mt-5 p-5 rounded-xl bg-editorial-bg border border-editorial-border space-y-2.5 text-sm">
-                            <div class="flex justify-between pb-2 border-b border-editorial-border"><span class="font-serif font-bold">匯款支持資訊</span><span id="inlineTierSummary" class="text-xs font-mono font-bold text-broadcast-red">獨立採訪基金 · NT$ 300</span></div>
-                            <div class="flex justify-between"><span class="text-editorial-slate">銀行代碼</span><span class="font-mono font-semibold">808（玉山銀行 範例分行）</span></div>
-                            <div class="flex justify-between items-center"><span class="text-editorial-slate">專屬帳號</span><div class="flex items-center gap-2"><span id="bankAccountText" class="font-mono font-semibold">0123-940-088168</span><button id="copyBankBtn" type="button" class="text-xs px-2.5 py-1 rounded bg-white border border-editorial-border">複製</button></div></div>
-                            <div class="flex justify-between"><span class="text-editorial-slate">戶名</span><span class="font-medium">阿吉紀實工作室（模擬示範）</span></div>
+                            <div class="flex justify-between pb-2 border-b border-editorial-border"><span class="font-serif font-bold">請直接聯絡本人</span><span id="inlineTierSummary" class="text-xs font-mono font-bold text-broadcast-red">獨立採訪基金 · NT$ 300</span></div>
+                            <p class="text-xs sm:text-sm text-editorial-slate leading-relaxed">
+                                為符合相關規範與保障雙方權益，本網站不公開顯示銀行匯款帳號。已自動為您將支持意向帶入右側聯絡表單，請填寫您的聯絡方式送出，我將親自與您聯繫！
+                            </p>
                         </div>
                     </div>
                     <div class="lg:col-span-7 bg-white rounded-2xl border border-editorial-border p-6 sm:p-8 shadow-sm">
@@ -490,7 +516,7 @@
                                 <div><label class="block text-sm font-medium mb-1">電子信箱 *</label><input id="senderEmail" type="email" required placeholder="name@example.com" class="w-full px-4 py-2.5 rounded-xl bg-editorial-bg border border-editorial-border text-sm"><p id="emailError" class="hidden text-xs text-broadcast-red mt-1">請輸入有效信箱。</p></div>
                             </div>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <div><label class="block text-sm font-medium mb-1">聯絡類型</label><select id="inquiryType" class="w-full px-4 py-2.5 rounded-xl bg-editorial-bg border border-editorial-border text-sm"><option value="提供新聞線索 / 爆料">提供新聞線索 / 爆料（保密）</option><option value="專題採訪合作">專題採訪合作</option><option value="Podcast 合作邀約">Podcast 合作邀約</option><option value="非新聞影像與商業合作">非新聞影像與商業合作</option><option value="一般留言">一般留言與讀者回饋</option></select></div>
+                                <div><label class="block text-sm font-medium mb-1">聯絡類型</label><select id="inquiryType" class="w-full px-4 py-2.5 rounded-xl bg-editorial-bg border border-editorial-border text-sm"><option value="提供新聞線索 / 爆料">提供新聞線索 / 爆料（保密）</option><option value="支持獨立報導 / 贊助洽詢">支持獨立報導 / 贊助洽詢</option><option value="專題採訪合作">專題採訪合作</option><option value="Podcast 合作邀約">Podcast 合作邀約</option><option value="非新聞影像與商業合作">非新聞影像與商業合作</option><option value="一般留言">一般留言與讀者回饋</option></select></div>
                                 <div><label class="block text-sm font-medium mb-1">主旨 *</label><input id="senderSubject" type="text" required placeholder="請輸入聯絡主旨" class="w-full px-4 py-2.5 rounded-xl bg-editorial-bg border border-editorial-border text-sm"><p id="subjectError" class="hidden text-xs text-broadcast-red mt-1">請填寫主旨。</p></div>
                             </div>
                             <div><label class="block text-sm font-medium mb-1">訊息內容 *</label><textarea id="senderMessage" rows="5" required placeholder="請簡述您的新聞線索或合作需求（至少 10 字）..." class="w-full px-4 py-2.5 rounded-xl bg-editorial-bg border border-editorial-border text-sm"></textarea><p id="messageError" class="hidden text-xs text-broadcast-red mt-1">請填寫至少 10 個字。</p></div>
@@ -1523,14 +1549,312 @@
                 const stage = p.currentStage ?? ({ '企劃田調': 0, '拍攝中': 1, '後製剪輯': 2 }[p.status] ?? 0);
                 const ms = [{ step: '企劃田調', desc: '前期資料蒐集與訪綱撰寫。' }, { step: '實地拍攝', desc: '第一線跟拍紀錄與現場收音。' }, { step: '後製剪輯', desc: '粗剪、調光、字幕與混音。' }, { step: '正式發布', desc: '於本作品網與影音平台同步公開。' }];
                 $('pdTimeline').innerHTML = ms.map((m, i) => `<div class="flex gap-3 items-start"><span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${i < stage ? 'bg-editorial-ink text-white' : i === stage ? 'bg-broadcast-red text-white ring-4 ring-red-100' : 'bg-editorial-bg text-editorial-slate border border-editorial-border'}">${i < stage ? '✓' : i + 1}</span><div><span class="text-sm font-bold ${i === stage ? 'text-broadcast-red' : ''}">${m.step}</span><p class="text-xs text-editorial-slate">${m.desc}</p></div></div>`).join('');
+                $('pdShareCardBox').classList.add('hidden');
                 renderShareBar($('pdShareBar'), p.title, `project-detail/${p.id}`);
             }
 
+            /* 7B. 專題進度社群圖卡生成器 (HTML5 Canvas，支援橫式 1200x630 與直式 1080x1350) */
+            let activeShareCardFormat = 'landscape';
+
+            function loadCorsImage(url) {
+                return new Promise((resolve) => {
+                    if (!url) return resolve(null);
+                    const img = new Image();
+                    img.crossOrigin = 'anonymous';
+                    img.onload = () => resolve(img);
+                    img.onerror = () => resolve(null);
+                    img.src = url;
+                });
+            }
+
+            function drawRoundRect(ctx, x, y, w, h, r) {
+                const radius = Math.min(r, w / 2, h / 2);
+                ctx.beginPath();
+                ctx.moveTo(x + radius, y);
+                ctx.arcTo(x + w, y, x + w, y + h, radius);
+                ctx.arcTo(x + w, y + h, x, y + h, radius);
+                ctx.arcTo(x, y + h, x, y, radius);
+                ctx.arcTo(x, y, x + w, y, radius);
+                ctx.closePath();
+            }
+
+            function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
+                const chars = Array.from(String(text || '').replace(/\s+/g, ' ').trim());
+                let line = '', lineCount = 0, currY = y;
+                for (let i = 0; i < chars.length; i++) {
+                    const testLine = line + chars[i];
+                    if (ctx.measureText(testLine).width > maxWidth && line.length > 0) {
+                        lineCount++;
+                        if (lineCount >= maxLines) {
+                            let truncated = line;
+                            while (truncated.length > 1 && ctx.measureText(truncated + '…').width > maxWidth) {
+                                truncated = truncated.slice(0, -1);
+                            }
+                            ctx.fillText(truncated + '…', x, currY);
+                            return currY + lineHeight;
+                        }
+                        ctx.fillText(line, x, currY);
+                        line = chars[i];
+                        currY += lineHeight;
+                    } else {
+                        line = testLine;
+                    }
+                }
+                if (line) {
+                    ctx.fillText(line, x, currY);
+                    currY += lineHeight;
+                }
+                return currY;
+            }
+
+            async function renderProjectShareCard(proj, format = 'landscape') {
+                const canvas = $('pdShareCardCanvas');
+                const ctx = canvas.getContext('2d');
+                const isPort = format === 'portrait';
+                const W = isPort ? 1080 : 1200;
+                const H = isPort ? 1350 : 630;
+                canvas.width = W;
+                canvas.height = H;
+
+                const pad = isPort ? 76 : 64;
+                const fontSans = '"Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif';
+                const fontTitle = siteConfig.fontStyle === 'noto-sans-black' || siteConfig.fontStyle === 'noto-sans'
+                    ? fontSans
+                    : '"Noto Serif TC", Georgia, serif';
+
+                // 1. 底色與封面背景
+                const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+                bgGrad.addColorStop(0, '#141619');
+                bgGrad.addColorStop(0.55, '#1F2329');
+                bgGrad.addColorStop(1, '#2B1518');
+                ctx.fillStyle = bgGrad;
+                ctx.fillRect(0, 0, W, H);
+
+                const coverImg = await loadCorsImage(proj.coverImage);
+                if (coverImg) {
+                    const scale = Math.max(W / coverImg.width, H / coverImg.height);
+                    const dw = coverImg.width * scale;
+                    const dh = coverImg.height * scale;
+                    ctx.drawImage(coverImg, (W - dw) / 2, (H - dh) / 2, dw, dh);
+                    const overlay = ctx.createLinearGradient(0, 0, 0, H);
+                    overlay.addColorStop(0, 'rgba(14, 16, 19, 0.72)');
+                    overlay.addColorStop(0.5, 'rgba(14, 16, 19, 0.80)');
+                    overlay.addColorStop(1, 'rgba(14, 16, 19, 0.94)');
+                    ctx.fillStyle = overlay;
+                    ctx.fillRect(0, 0, W, H);
+                } else {
+                    // 攝影觀景窗風格點狀背景
+                    ctx.fillStyle = 'rgba(255,255,255,0.06)';
+                    for (let gx = 28; gx < W; gx += 32) {
+                        for (let gy = 28; gy < H; gy += 32) {
+                            ctx.fillRect(gx, gy, 2, 2);
+                        }
+                    }
+                }
+
+                // 四角觀景窗框線
+                ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+                ctx.lineWidth = 3;
+                const bLen = 26, bOff = 28;
+                ctx.beginPath();
+                ctx.moveTo(bOff, bOff + bLen); ctx.lineTo(bOff, bOff); ctx.lineTo(bOff + bLen, bOff);
+                ctx.moveTo(W - bOff - bLen, bOff); ctx.lineTo(W - bOff, bOff); ctx.lineTo(W - bOff, bOff + bLen);
+                ctx.moveTo(bOff, H - bOff - bLen); ctx.lineTo(bOff, H - bOff); ctx.lineTo(bOff + bLen, H - bOff);
+                ctx.moveTo(W - bOff - bLen, H - bOff); ctx.lineTo(W - bOff, H - bOff); ctx.lineTo(W - bOff, H - bOff - bLen);
+                ctx.stroke();
+
+                // 2. 頂部品牌識別與 ON FIELD 標籤
+                let y = pad;
+                ctx.fillStyle = '#D92626';
+                ctx.beginPath();
+                ctx.arc(pad + 8, y + 14, 7, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.font = `700 ${isPort ? 24 : 20}px ${fontSans}`;
+                ctx.fillStyle = '#FFFFFF';
+                ctx.textBaseline = 'top';
+                ctx.fillText(`ON FIELD  |  ${siteConfig.siteTitle || 'YORK 新聞與紀實作品網'}`, pad + 26, y + 2);
+
+                // 狀態徽章、分類與預計上線時間
+                y += isPort ? 72 : 52;
+                const statusText = proj.status || '製作中';
+                ctx.font = `700 ${isPort ? 24 : 20}px ${fontSans}`;
+                const stW = ctx.measureText(statusText).width + 36;
+                const stH = isPort ? 44 : 36;
+                ctx.fillStyle = statusText === '拍攝中' ? '#D92626' : statusText === '後製剪輯' ? '#FBBF24' : '#374151';
+                drawRoundRect(ctx, pad, y, stW, stH, stH / 2);
+                ctx.fill();
+                ctx.fillStyle = statusText === '後製剪輯' ? '#141619' : '#FFFFFF';
+                ctx.fillText(statusText, pad + 18, y + (isPort ? 9 : 7));
+
+                ctx.fillStyle = 'rgba(255,255,255,0.78)';
+                ctx.font = `500 ${isPort ? 24 : 20}px ${fontSans}`;
+                ctx.fillText(`${proj.tag || '深度紀實'}  ·  ${proj.releaseWindow || '籌備中'}`, pad + stW + 20, y + (isPort ? 9 : 7));
+
+                // 3. 專題標題與摘要
+                y += isPort ? 84 : 62;
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = `900 ${isPort ? 56 : 44}px ${fontTitle}`;
+                y = drawWrappedText(ctx, proj.title || '', pad, y, W - pad * 2, isPort ? 76 : 60, isPort ? 4 : 2);
+
+                y += isPort ? 24 : 14;
+                ctx.fillStyle = 'rgba(229,231,235,0.86)';
+                ctx.font = `400 ${isPort ? 28 : 22}px ${fontSans}`;
+                y = drawWrappedText(ctx, proj.teaser || '', pad, y, W - pad * 2, isPort ? 44 : 34, isPort ? 4 : 2);
+
+                // 4. 製作進度與訪問對象完成度卡片
+                const stats = ivStats(proj.interviewees);
+                const pct = Math.max(0, Math.min(100, Number(proj.percent) || 0));
+                const boxH = stats.total > 0 ? (isPort ? 250 : 168) : (isPort ? 145 : 108);
+                const boxY = H - pad - boxH - (isPort ? 90 : 62);
+
+                ctx.fillStyle = 'rgba(255,255,255,0.09)';
+                ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+                ctx.lineWidth = 1.5;
+                drawRoundRect(ctx, pad, boxY, W - pad * 2, boxH, 20);
+                ctx.fill();
+                ctx.stroke();
+
+                const innerPad = isPort ? 34 : 24;
+                const barW = W - pad * 2 - innerPad * 2;
+                let by = boxY + innerPad;
+
+                // 整體製作進度
+                ctx.font = `700 ${isPort ? 26 : 20}px ${fontSans}`;
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillText('整體製作進度', pad + innerPad, by);
+                ctx.fillStyle = '#F87171';
+                const pctLabel = `${pct}%`;
+                ctx.fillText(pctLabel, pad + innerPad + barW - ctx.measureText(pctLabel).width, by);
+
+                by += isPort ? 42 : 32;
+                ctx.fillStyle = 'rgba(255,255,255,0.18)';
+                drawRoundRect(ctx, pad + innerPad, by, barW, isPort ? 20 : 14, 10);
+                ctx.fill();
+                if (pct > 0) {
+                    ctx.fillStyle = '#D92626';
+                    drawRoundRect(ctx, pad + innerPad, by, Math.max(16, (barW * pct) / 100), isPort ? 20 : 14, 10);
+                    ctx.fill();
+                }
+
+                // 訪問對象完成度
+                if (stats.total > 0) {
+                    by += isPort ? 56 : 38;
+                    ctx.font = `700 ${isPort ? 26 : 20}px ${fontSans}`;
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.fillText('訪問對象完成度', pad + innerPad, by);
+                    const ivLabel = `已完成 ${stats.done} / ${stats.total} 位 (${stats.pct}%)`;
+                    ctx.fillStyle = '#E5E7EB';
+                    ctx.fillText(ivLabel, pad + innerPad + barW - ctx.measureText(ivLabel).width, by);
+
+                    by += isPort ? 42 : 32;
+                    ctx.fillStyle = 'rgba(255,255,255,0.18)';
+                    drawRoundRect(ctx, pad + innerPad, by, barW, isPort ? 16 : 12, 8);
+                    ctx.fill();
+                    if (stats.pct > 0) {
+                        ctx.fillStyle = '#FFFFFF';
+                        drawRoundRect(ctx, pad + innerPad, by, Math.max(14, (barW * stats.pct) / 100), isPort ? 16 : 12, 8);
+                        ctx.fill();
+                    }
+                }
+
+                // 5. 底部連結與署名
+                const footY = H - pad - (isPort ? 34 : 24);
+                ctx.fillStyle = 'rgba(255,255,255,0.65)';
+                ctx.font = `500 ${isPort ? 22 : 18}px ${fontSans}`;
+                const cleanUrl = getShareUrl(`project-detail/${proj.id}`).replace(/^https?:\/\//, '');
+                ctx.fillText(`完整製作日誌 → ${cleanUrl}`, pad, footY);
+            }
+
+            function updateCardFmtBtns() {
+                const isLand = activeShareCardFormat === 'landscape';
+                $('pdCardFmtLandscape').className = isLand
+                    ? 'px-2.5 py-1 rounded-md bg-editorial-ink text-white font-medium'
+                    : 'px-2.5 py-1 rounded-md bg-white text-editorial-slate border border-editorial-border hover:text-editorial-ink';
+                $('pdCardFmtPortrait').className = !isLand
+                    ? 'px-2.5 py-1 rounded-md bg-editorial-ink text-white font-medium'
+                    : 'px-2.5 py-1 rounded-md bg-white text-editorial-slate border border-editorial-border hover:text-editorial-ink';
+            }
+
+            $('pdGenCardBtn').addEventListener('click', async () => {
+                const p = projectsData.find(x => x.id === currentDetailId);
+                if (!p) return;
+                $('pdShareCardBox').classList.remove('hidden');
+                updateCardFmtBtns();
+                await renderProjectShareCard(p, activeShareCardFormat);
+                showToast('已生成專題進度圖卡！');
+            });
+
+            $('pdCardFmtLandscape').addEventListener('click', async () => {
+                const p = projectsData.find(x => x.id === currentDetailId);
+                if (!p) return;
+                activeShareCardFormat = 'landscape';
+                updateCardFmtBtns();
+                await renderProjectShareCard(p, activeShareCardFormat);
+            });
+
+            $('pdCardFmtPortrait').addEventListener('click', async () => {
+                const p = projectsData.find(x => x.id === currentDetailId);
+                if (!p) return;
+                activeShareCardFormat = 'portrait';
+                updateCardFmtBtns();
+                await renderProjectShareCard(p, activeShareCardFormat);
+            });
+
+            $('pdDownloadCardBtn').addEventListener('click', () => {
+                const p = projectsData.find(x => x.id === currentDetailId);
+                if (!p) return;
+                try {
+                    const a = document.createElement('a');
+                    a.download = `${(p.title || 'project').slice(0, 20)}-${activeShareCardFormat}.png`;
+                    a.href = $('pdShareCardCanvas').toDataURL('image/png');
+                    a.click();
+                    showToast('圖卡已開始下載！');
+                } catch {
+                    showToast('圖片受限於外部網域，請改用 ImgBB 上載封面照');
+                }
+            });
+
+            $('pdNativeShareCardBtn').addEventListener('click', () => {
+                const p = projectsData.find(x => x.id === currentDetailId);
+                if (!p) return;
+                $('pdShareCardCanvas').toBlob(async (blob) => {
+                    if (!blob) return showToast('無法產生圖檔');
+                    const file = new File([blob], 'york-project-card.png', { type: 'image/png' });
+                    const url = getShareUrl(`project-detail/${p.id}`);
+                    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                        try {
+                            await navigator.share({
+                                files: [file],
+                                title: p.title,
+                                text: `【${p.status} ${p.percent || 0}%】${p.title}\n${url}`
+                            });
+                        } catch {}
+                    } else {
+                        showToast('此瀏覽器不支援直接分享圖檔，請點「下載圖卡」後上傳社群');
+                    }
+                }, 'image/png');
+            });
+
+            $('pdCopyCaptionBtn').addEventListener('click', () => {
+                const p = projectsData.find(x => x.id === currentDetailId);
+                if (!p) return;
+                const st = ivStats(p.interviewees);
+                const ivLine = st.total ? `\n📋 訪問對象完成度：${st.done} / ${st.total} 位 (${st.pct}%)` : '';
+                const url = getShareUrl(`project-detail/${p.id}`);
+                const caption = `【專題進度更新｜${p.status} ${p.percent || 0}%】\n《${p.title}》\n\n${p.teaser || ''}${ivLine}\n\n閱讀完整製作日誌與田調手記：\n${url}`;
+                copyText(caption, '已複製貼文文案與連結！');
+            });
+
             $('pdToggleSupportBtn').addEventListener('click', () => $('pdInlineSupportBox').classList.toggle('hidden'));
-            $('pdCopyBankBtn').addEventListener('click', () => copyText('0123-940-088168', '已複製匯款帳號'));
             $('pdGoFullSupportBtn').addEventListener('click', () => {
                 const p = projectsData.find(x => x.id === currentDetailId);
-                if (p) { $('supportProjectBannerTitle').textContent = `《${p.title}》`; $('supportProjectBanner').classList.remove('hidden'); }
+                if (p) {
+                    $('supportProjectBannerTitle').textContent = `《${p.title}》`;
+                    $('supportProjectBanner').classList.remove('hidden');
+                    $('inquiryType').value = '支持獨立報導 / 贊助洽詢';
+                    $('senderSubject').value = `[支持專題] 洽詢支持《${p.title}》`;
+                }
                 navigateTo('contact');
             });
             $('pdContactProjectBtn').addEventListener('click', () => {
@@ -1660,8 +1984,19 @@
             document.querySelectorAll('.tier-btn').forEach(b => b.addEventListener('click', () => { selectedSupportAmount = parseInt(b.dataset.amount, 10); selectedSupportLabel = b.dataset.label; $('customAmountInput').value = ''; updateSupportUI(b); }));
             $('customAmountInput').addEventListener('input', () => { const v = parseInt($('customAmountInput').value, 10); if (v > 0) { selectedSupportAmount = v; selectedSupportLabel = '自訂金額'; updateSupportUI(null); } });
             $('clearSupportProjectBtn').addEventListener('click', () => $('supportProjectBanner').classList.add('hidden'));
-            $('toggleBankInfoBtn').addEventListener('click', () => $('inlineSupportPaymentPanel').classList.toggle('hidden'));
-            $('copyBankBtn').addEventListener('click', () => copyText($('bankAccountText').textContent.trim(), '已複製匯款帳號'));
+            $('toggleBankInfoBtn').addEventListener('click', () => {
+                $('inlineSupportPaymentPanel').classList.remove('hidden');
+                const fmt = `NT$ ${Number(selectedSupportAmount).toLocaleString()}`;
+                const projTitle = !$('supportProjectBanner').classList.contains('hidden') ? $('supportProjectBannerTitle').textContent.trim() : '';
+                $('inquiryType').value = '支持獨立報導 / 贊助洽詢';
+                $('senderSubject').value = projTitle
+                    ? `[支持獨立報導] ${projTitle}（${selectedSupportLabel} ${fmt}）`
+                    : `[支持獨立報導] 洽詢支持方式（${selectedSupportLabel} ${fmt}）`;
+                $('contactForm').classList.remove('hidden');
+                $('contactSuccess').classList.add('hidden');
+                $('senderName').focus();
+                showToast('已帶入支持意向至右側表單，請直接聯絡本人');
+            });
 
             $('contactForm').addEventListener('submit', async (e) => {
                 e.preventDefault();
