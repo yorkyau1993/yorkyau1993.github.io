@@ -516,9 +516,10 @@
                                 <div><label class="block text-sm font-medium mb-1">電子信箱 *</label><input id="senderEmail" type="email" required placeholder="name@example.com" class="w-full px-4 py-2.5 rounded-xl bg-editorial-bg border border-editorial-border text-sm"><p id="emailError" class="hidden text-xs text-broadcast-red mt-1">請輸入有效信箱。</p></div>
                             </div>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div><label for="senderPhone" class="block text-sm font-medium mb-1">手機號碼 <span class="text-xs font-normal text-editorial-slate">（選填）</span></label><input id="senderPhone" type="tel" placeholder="例如：0912-345-678" class="w-full px-4 py-2.5 rounded-xl bg-editorial-bg border border-editorial-border text-sm font-mono"></div>
                                 <div><label class="block text-sm font-medium mb-1">聯絡類型</label><select id="inquiryType" class="w-full px-4 py-2.5 rounded-xl bg-editorial-bg border border-editorial-border text-sm"><option value="提供新聞線索 / 爆料">提供新聞線索 / 爆料（保密）</option><option value="支持獨立報導 / 贊助洽詢">支持獨立報導 / 贊助洽詢</option><option value="專題採訪合作">專題採訪合作</option><option value="Podcast 合作邀約">Podcast 合作邀約</option><option value="非新聞影像與商業合作">非新聞影像與商業合作</option><option value="一般留言">一般留言與讀者回饋</option></select></div>
-                                <div><label class="block text-sm font-medium mb-1">主旨 *</label><input id="senderSubject" type="text" required placeholder="請輸入聯絡主旨" class="w-full px-4 py-2.5 rounded-xl bg-editorial-bg border border-editorial-border text-sm"><p id="subjectError" class="hidden text-xs text-broadcast-red mt-1">請填寫主旨。</p></div>
                             </div>
+                            <div><label class="block text-sm font-medium mb-1">主旨 *</label><input id="senderSubject" type="text" required placeholder="請輸入聯絡主旨" class="w-full px-4 py-2.5 rounded-xl bg-editorial-bg border border-editorial-border text-sm"><p id="subjectError" class="hidden text-xs text-broadcast-red mt-1">請填寫主旨。</p></div>
                             <div><label class="block text-sm font-medium mb-1">訊息內容 *</label><textarea id="senderMessage" rows="5" required placeholder="請簡述您的新聞線索或合作需求（至少 10 字）..." class="w-full px-4 py-2.5 rounded-xl bg-editorial-bg border border-editorial-border text-sm"></textarea><p id="messageError" class="hidden text-xs text-broadcast-red mt-1">請填寫至少 10 個字。</p></div>
                             <div class="flex justify-end"><button type="submit" class="px-7 py-3 rounded-xl bg-editorial-ink hover:bg-neutral-800 text-white text-sm font-medium shadow-sm">送出訊息</button></div>
                         </form>
@@ -2000,14 +2001,14 @@
 
             $('contactForm').addEventListener('submit', async (e) => {
                 e.preventDefault();
-                const name = $('senderName').value.trim(), email = $('senderEmail').value.trim(), type = $('inquiryType').value, subject = $('senderSubject').value.trim(), message = $('senderMessage').value.trim();
+                const name = $('senderName').value.trim(), email = $('senderEmail').value.trim(), phone = $('senderPhone').value.trim(), type = $('inquiryType').value, subject = $('senderSubject').value.trim(), message = $('senderMessage').value.trim();
                 const ok = Boolean(name) && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && Boolean(subject) && message.length >= 10;
                 $('nameError').classList.toggle('hidden', Boolean(name));
                 $('emailError').classList.toggle('hidden', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email));
                 $('subjectError').classList.toggle('hidden', Boolean(subject));
                 $('messageError').classList.toggle('hidden', message.length >= 10);
                 if (!ok) return;
-                const msg = { id: `msg-${Date.now()}`, name, email, type, subject, message, read: false, createdAt: Date.now() };
+                const msg = { id: `msg-${Date.now()}`, name, email, phone, type, subject, message, read: false, createdAt: Date.now() };
                 messagesData.unshift(msg);
                 lsSet('messages', messagesData);
                 updateUnreadBadge();
@@ -2357,7 +2358,7 @@
                             <div class="flex items-center gap-2">${!m.read ? '<span class="w-2 h-2 rounded-full bg-broadcast-red"></span>' : ''}<span class="px-2 py-0.5 rounded bg-editorial-ink text-white">${escapeHtml(m.type)}</span><strong>${escapeHtml(m.subject)}</strong></div>
                             <div class="flex gap-2"><button type="button" data-rm="${escapeHtml(m.id)}" class="px-2.5 py-1 rounded border border-editorial-border bg-white">${m.read ? '標為未讀' : '標為已讀'}</button><button type="button" data-dm="${escapeHtml(m.id)}" class="px-2.5 py-1 rounded border border-red-200 text-broadcast-red bg-white">刪除</button></div>
                         </div>
-                        <p class="text-editorial-slate">寄件人：${escapeHtml(m.name)} (${escapeHtml(m.email)})</p>
+                        <p class="text-editorial-slate">寄件人：${escapeHtml(m.name)} (${escapeHtml(m.email)})${m.phone ? ` · 手機：<span class="font-mono text-editorial-ink">${escapeHtml(m.phone)}</span>` : ''}</p>
                         <p class="text-sm text-editorial-ink whitespace-pre-line bg-editorial-bg/60 p-3 rounded-lg">${escapeHtml(m.message)}</p>
                     </div>`).join('') : '<p class="text-sm text-editorial-slate py-8 text-center">目前尚無讀者來信或新聞線索。</p>';
                 $('adminMessagesList').querySelectorAll('[data-rm]').forEach(b => b.addEventListener('click', async () => {
