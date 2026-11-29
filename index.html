@@ -724,12 +724,16 @@
                             <div class="space-y-3">
                                 <h2 class="font-serif text-base font-bold border-b border-editorial-border pb-2">個人時間狀態列</h2>
                                 <form id="adminStatusForm" class="p-4 rounded-xl bg-editorial-bg/60 border border-editorial-border grid grid-cols-1 sm:grid-cols-12 gap-3">
+                                    <input id="stEditId" type="hidden">
                                     <input id="stDate" type="text" placeholder="時間（留空自動填現在）" class="sm:col-span-4 px-3 py-2 rounded-lg bg-white border border-editorial-border text-xs font-mono">
                                     <input id="stLocation" type="text" placeholder="地點 / 標籤" class="sm:col-span-4 px-3 py-2 rounded-lg bg-white border border-editorial-border text-xs">
                                     <input id="stVideoUrl" type="text" placeholder="選填：YT/FB 影片網址" class="sm:col-span-4 px-3 py-2 rounded-lg bg-white border border-editorial-border text-xs font-mono">
                                     <textarea id="stContent" rows="2" required placeholder="最新採訪或生活狀態..." class="sm:col-span-12 px-3 py-2 rounded-lg bg-white border border-editorial-border text-sm"></textarea>
-                                    <div class="sm:col-span-9 flex items-center gap-2"><label class="px-3 py-1.5 rounded-lg bg-white border border-editorial-border text-xs cursor-pointer shrink-0"><span>上載照片</span><input id="stPhotoFile" type="file" accept="image/*" class="hidden"></label><input id="stPhotoUrl" type="text" placeholder="或貼上照片網址" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-editorial-border text-xs font-mono"></div>
-                                    <button type="submit" class="sm:col-span-3 py-2 rounded-xl bg-editorial-ink text-white text-xs font-medium">+ 發佈狀態</button>
+                                    <div class="sm:col-span-8 flex items-center gap-2"><label class="px-3 py-1.5 rounded-lg bg-white border border-editorial-border text-xs cursor-pointer shrink-0"><span>上載照片</span><input id="stPhotoFile" type="file" accept="image/*" class="hidden"></label><input id="stPhotoUrl" type="text" placeholder="或貼上照片網址" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-editorial-border text-xs font-mono"></div>
+                                    <div class="sm:col-span-4 flex items-center gap-2">
+                                        <button id="stSubmitBtn" type="submit" class="flex-1 py-2 px-3 rounded-xl bg-editorial-ink text-white text-xs font-medium">+ 發佈狀態</button>
+                                        <button id="stCancelBtn" type="button" class="hidden py-2 px-3 rounded-xl bg-white border border-editorial-border text-editorial-slate text-xs font-medium">取消</button>
+                                    </div>
                                 </form>
                                 <div id="adminStatusList" class="space-y-2"></div>
                             </div>
@@ -737,11 +741,15 @@
                             <div class="space-y-3">
                                 <h2 class="font-serif text-base font-bold border-b border-editorial-border pb-2">工作經歷</h2>
                                 <form id="adminExpForm" class="p-4 rounded-xl bg-editorial-bg/60 border border-editorial-border grid grid-cols-1 sm:grid-cols-12 gap-3">
+                                    <input id="expEditId" type="hidden">
                                     <input id="expPeriod" type="text" required placeholder="期間" class="sm:col-span-3 px-3 py-2 rounded-lg bg-white border border-editorial-border text-xs font-mono">
                                     <input id="expRole" type="text" required placeholder="職稱" class="sm:col-span-4 px-3 py-2 rounded-lg bg-white border border-editorial-border text-xs">
                                     <input id="expOrg" type="text" required placeholder="單位／媒體" class="sm:col-span-5 px-3 py-2 rounded-lg bg-white border border-editorial-border text-xs">
-                                    <input id="expDesc" type="text" placeholder="經歷說明" class="sm:col-span-9 px-3 py-2 rounded-lg bg-white border border-editorial-border text-xs">
-                                    <button type="submit" class="sm:col-span-3 py-2 rounded-xl bg-editorial-ink text-white text-xs font-medium">+ 新增經歷</button>
+                                    <input id="expDesc" type="text" placeholder="經歷說明" class="sm:col-span-8 px-3 py-2 rounded-lg bg-white border border-editorial-border text-xs">
+                                    <div class="sm:col-span-4 flex items-center gap-2">
+                                        <button id="expSubmitBtn" type="submit" class="flex-1 py-2 px-3 rounded-xl bg-editorial-ink text-white text-xs font-medium">+ 新增經歷</button>
+                                        <button id="expCancelBtn" type="button" class="hidden py-2 px-3 rounded-xl bg-white border border-editorial-border text-editorial-slate text-xs font-medium">取消</button>
+                                    </div>
                                 </form>
                                 <div id="adminExpList" class="space-y-2"></div>
                             </div>
@@ -749,10 +757,14 @@
                             <div class="space-y-3">
                                 <h2 class="font-serif text-base font-bold border-b border-editorial-border pb-2">持有器材與專業背景</h2>
                                 <form id="adminGearForm" class="p-4 rounded-xl bg-editorial-bg/60 border border-editorial-border grid grid-cols-1 sm:grid-cols-12 gap-3">
-                                    <select id="gearCategory" class="sm:col-span-3 px-3 py-2 rounded-lg bg-white border border-editorial-border text-xs"><option value="相機機身">相機機身</option><option value="鏡頭群">鏡頭群</option><option value="收音與監聽">收音與監聽</option><option value="核心技能">核心技能</option><option value="外勤直播">外勤直播</option><option value="學歷背景">學歷背景</option></select>
-                                    <input id="gearName" type="text" required placeholder="型號或項目名稱" class="sm:col-span-4 px-3 py-2 rounded-lg bg-white border border-editorial-border text-xs">
+                                    <input id="gearEditId" type="hidden">
+                                    <select id="gearCategory" class="sm:col-span-3 px-3 py-2 rounded-lg bg-white border border-editorial-border text-xs"><option value="相機機身">相機機身</option><option value="鏡頭群">鏡頭群</option><option value="收音與監聽">收音與監聽</option><option value="核心技能">核心技能</option><option value="外勤直播">外勤直播</option><option value="語言專長">語言專長</option><option value="學歷背景">學歷背景</option></select>
+                                    <input id="gearName" type="text" required placeholder="型號或項目名稱" class="sm:col-span-3 px-3 py-2 rounded-lg bg-white border border-editorial-border text-xs">
                                     <input id="gearNote" type="text" placeholder="用途備註" class="sm:col-span-3 px-3 py-2 rounded-lg bg-white border border-editorial-border text-xs">
-                                    <button type="submit" class="sm:col-span-2 py-2 rounded-xl bg-editorial-ink text-white text-xs font-medium">+ 新增</button>
+                                    <div class="sm:col-span-3 flex items-center gap-2">
+                                        <button id="gearSubmitBtn" type="submit" class="flex-1 py-2 px-3 rounded-xl bg-editorial-ink text-white text-xs font-medium">+ 新增</button>
+                                        <button id="gearCancelBtn" type="button" class="hidden py-2 px-3 rounded-xl bg-white border border-editorial-border text-editorial-slate text-xs font-medium">取消</button>
+                                    </div>
                                 </form>
                                 <div id="adminGearList" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
                             </div>
@@ -760,12 +772,16 @@
                             <div class="space-y-3">
                                 <h2 class="font-serif text-base font-bold border-b border-editorial-border pb-2">獎狀、證照與榮譽</h2>
                                 <form id="adminAwardForm" class="p-4 rounded-xl bg-editorial-bg/60 border border-editorial-border grid grid-cols-1 sm:grid-cols-12 gap-3">
+                                    <input id="awEditId" type="hidden">
                                     <input id="awYear" type="text" required placeholder="年份" class="sm:col-span-2 px-3 py-2 rounded-lg bg-white border border-editorial-border text-xs font-mono">
                                     <input id="awTitle" type="text" required placeholder="獎項／證照名稱" class="sm:col-span-5 px-3 py-2 rounded-lg bg-white border border-editorial-border text-xs">
                                     <input id="awOrg" type="text" required placeholder="主辦單位" class="sm:col-span-5 px-3 py-2 rounded-lg bg-white border border-editorial-border text-xs">
-                                    <input id="awWork" type="text" placeholder="作品或備註" class="sm:col-span-5 px-3 py-2 rounded-lg bg-white border border-editorial-border text-xs">
+                                    <input id="awWork" type="text" placeholder="作品或備註" class="sm:col-span-4 px-3 py-2 rounded-lg bg-white border border-editorial-border text-xs">
                                     <div class="sm:col-span-5 flex items-center gap-2"><label class="px-2.5 py-1.5 rounded-lg bg-white border border-editorial-border text-xs cursor-pointer shrink-0"><span>獎狀照</span><input id="awPhotoFile" type="file" accept="image/*" class="hidden"></label><input id="awPhotoUrl" type="text" placeholder="或貼上網址" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-editorial-border text-xs font-mono"></div>
-                                    <button type="submit" class="sm:col-span-2 py-2 rounded-xl bg-editorial-ink text-white text-xs font-medium">+ 新增</button>
+                                    <div class="sm:col-span-3 flex items-center gap-2">
+                                        <button id="awSubmitBtn" type="submit" class="flex-1 py-2 px-3 rounded-xl bg-editorial-ink text-white text-xs font-medium">+ 新增</button>
+                                        <button id="awCancelBtn" type="button" class="hidden py-2 px-3 rounded-xl bg-white border border-editorial-border text-editorial-slate text-xs font-medium">取消</button>
+                                    </div>
                                 </form>
                                 <div id="adminAwardsList" class="space-y-2"></div>
                             </div>
@@ -1028,186 +1044,174 @@
                     fullDescHtml: '<p>主動前往花蓮水災第一線，直擊鳳凰颱風侵襲下馬太鞍溪水暴漲、明利村遭泥流漫淹對外路斷的慘況，並獨家專訪明利村民黃宏輝先生；同時深入光復鄉進行暗訪，追查災民賠償金實際發放進度，相關獨家報導攻佔公司內部新聞排行榜前五名。</p><h3>同系列延伸報導：花蓮馬太鞍溪水暴漲！明利村遭泥流漫淹災情慘重</h3><div class="my-4 rounded-xl overflow-hidden bg-black aspect-video border border-editorial-border"><iframe src="https://www.youtube.com/embed/H-7m9O83-nQ" class="w-full h-full" frameborder="0" allowfullscreen loading="lazy"></iframe></div>',
                     fieldNote: '「大水退不了、家園泡在泥流裡，村民無奈說出『我們也不能去搶』。唯有走進災區最深處，才能發揮媒體監督力量。」', currentStage: 4,
                     interviewees: [
-                        { name: '明利村民（黃宏輝先生）', role: '災區第一線獨家專訪', status: '已完成' },
-                        { name: '光復鄉受災戶代表', role: '賠償金發放暗訪查證', status: '已完成' }
+                        { name: '明利村民 黃宏輝', role: '災區第一線受訪者', status: '已完成' },
+                        { name: '花蓮光復鄉受災戶', role: '賠償金發放暗訪追蹤', status: '已完成' }
                     ]
                 },
                 {
-                    id: 'proj-iran-exclusive', order: 2, title: '獨家訪問揭真相：伊朗穩定說法遭打臉（壹新聞跨國連線）', status: '已發布', percent: 100, isOrgWork: true, orgName: '年代新聞 / 壹電視',
-                    releaseWindow: '2026.01.17 壹新聞獨家', tag: '跨國獨家連線', coverImage: 'https://image.nexttv.com.tw/material/news/img/2026/01/20260117115219E3tM.jpg', videoUrl: '',
-                    themeBg: 'from-neutral-900 via-slate-900 to-indigo-950', accentLabel: 'WORLD NEWS',
-                    teaser: '主動與國際組同仁跨部門協作，成功尋獲並促成伊朗人權組織（Iran Human Rights）國際部代表越洋視訊獨家專訪，第一手揭露當地真實局勢。',
-                    fullDescHtml: '<p>展現跨部門協作與國際資源整合能力，主動聯手國際組同仁聯繫並促成「伊朗人受訪者（Iran Human Rights / International Section）越洋連線專訪」，直接揭露當地真實處境、打臉官方穩定說法；同期間亦促成香港宏福苑火災居民獨家連線，兩度創下公司內部新聞排行榜前五名佳績。</p><p><a href="https://www.nexttv.com.tw/NextTV/News/Home/WorldNews/2026-01-17/2237182.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-broadcast-red text-white text-sm font-medium no-underline hover:bg-broadcast-darkRed">前往閱讀壹新聞完整獨家報導 →</a></p>',
-                    fieldNote: '「善用多語溝通與網路查證能力，把國際第一手聲音帶進台灣電視新聞畫面。」', currentStage: 4,
-                    interviewees: [
-                        { name: 'Iran Human Rights 國際部代表', role: '跨國視訊獨家受訪', status: '已完成' },
-                        { name: '香港宏福苑火災居民', role: '同系列跨地獨家連線', status: '已完成' }
-                    ]
+                    id: 'proj-iran-exclusive', order: 2, title: '獨家訪問揭真相：伊朗穩定說法遭打臉（跨國連線專題）', status: '已發布', percent: 100, isOrgWork: true, orgName: '年代新聞 / 壹新聞',
+                    releaseWindow: '2026.01.17 壹新聞國際組聯手', tag: '跨國獨家連線', coverImage: 'https://image.nexttv.com.tw/material/news/img/2026/01/20260117115219E3tM.jpg', videoUrl: '',
+                    themeBg: 'from-zinc-900 via-neutral-800 to-stone-900', accentLabel: 'WORLD EXCLUSIVE',
+                    teaser: '主動跨部門與國際組同仁聯手，成功尋找並促成伊朗受訪者越洋視訊連線訪問，以第一手證詞揭露現場真相，大幅提升新聞內容的國際廣度與深度。',
+                    fullDescHtml: '<p>跨組協作促成伊朗受訪者越洋連線專訪，打破單一官方說法，呈現第一手國際現場觀察。相關跨國獨家報導亦曾促成香港宏福苑火災居民連線，兩度攻佔公司內部新聞排行榜前五名。</p><p><a href="https://www.nexttv.com.tw/NextTV/News/Home/WorldNews/2026-01-17/2237182.html" target="_blank" rel="noopener noreferrer" class="text-broadcast-red underline font-medium">前往閱讀壹新聞完整報導原文 →</a></p>',
+                    fieldNote: '「資源整合與主動聯繫，讓台灣新聞攝影台也能直接接通國際現場。」', currentStage: 4,
+                    interviewees: [{ name: '伊朗受訪者', role: '越洋視訊獨家連線', status: '已完成' }]
                 },
                 {
                     id: 'proj-taipei-court-case', order: 3, title: '惡狼司機性侵乘客遭判 8 年提上訴、今開庭不道歉跑給記者追', status: '已發布', percent: 100, isOrgWork: true, orgName: '年代新聞 / 壹電視',
-                    releaseWindow: '壹電視新聞台播出', tag: '社會司法新聞', coverImage: 'https://i.ytimg.com/vi/A5pgcR5Yxhg/maxresdefault.jpg', videoUrl: 'https://www.youtube.com/watch?v=A5pgcR5Yxhg',
-                    themeBg: 'from-zinc-900 via-neutral-900 to-red-950', accentLabel: 'SOCIAL NEWS',
-                    teaser: '追蹤台北叫車平台（173 平台）司機涉嫌性侵乘客案件，針對一審遭判 8 年後提起上訴之開庭現場進行即時攝影與新聞 SOT 影音建構。',
-                    fullDescHtml: '<p>擔任社會組攝影記者期間，負責追蹤台北司法與社會治安重大案件，完整記錄開庭攻防、還原被害人向 173 叫車平台反應經過，並檢視叫車平台對乘客安全的把關機制。</p>',
-                    fieldNote: '「社會線司法報導講求精準呈現事實脈絡，同時嚴守對被害人隱私的保護分寸。」', currentStage: 4,
+                    releaseWindow: '年代新聞 / 壹電視社會組', tag: '社會司法直擊', coverImage: 'https://i.ytimg.com/vi/A5pgcR5Yxhg/maxresdefault.jpg', videoUrl: 'https://www.youtube.com/watch?v=A5pgcR5Yxhg',
+                    themeBg: 'from-neutral-900 via-zinc-900 to-slate-900', accentLabel: 'COURT REPORT',
+                    teaser: '社會組第一線法院直擊，完整拍攝並建構新聞 SOT，追蹤涉案司機上訴開庭全程與現場反應，呈現司法審理與被害人權益關注焦點。',
+                    fullDescHtml: '<p>負責台北法院現場突發影像拍攝、追訪與新聞 SOT 影音建構，完整紀錄開庭當日被告出庭動態與案件進度。</p>',
+                    fieldNote: '「社會新聞第一線講求精準卡位與冷靜應變，在混亂現場中穩穩抓住關鍵畫面。」', currentStage: 4,
+                    interviewees: []
+                },
+                {
+                    id: 'proj-0403-taroko', order: 4, title: '0403 花蓮強震太魯閣搜救現場直擊：挺進秀林鄉與砂卡礑步道', status: '已發布', percent: 100, isOrgWork: true, orgName: '筱君台灣 PLUS',
+                    releaseWindow: '2024.04.03 – 04.06 現場直播', tag: '重大災難直播', coverImage: 'https://i.ytimg.com/vi/3il_1LbczuA/maxresdefault.jpg', videoUrl: 'https://www.youtube.com/watch?v=3il_1LbczuA',
+                    themeBg: 'from-stone-900 via-neutral-900 to-zinc-800', accentLabel: '0403 LIVE',
+                    teaser: '0403 花蓮大地震當日獨自前往災區，挺進秀林鄉與太魯閣各縣市聯合指揮所，在餘震不斷與天候不佳環境下，即時傳回砂卡礑步道搜救第一手現場畫面。',
+                    fullDescHtml: '<p>擔任《筱君台灣 PLUS》唯一直播記者，於 2024 年 4 月 3 日強震發生後迅速抵達花蓮前線，單人操作現場直播、採訪與災情回報，直擊特搜隊步步驚心的救援行動。</p><h3>延伸現場直播：挺進秀林鄉直擊搜救第一現場</h3><div class="my-4 rounded-xl overflow-hidden bg-black aspect-video border border-editorial-border"><iframe src="https://www.youtube.com/embed/TXzMs7hf3hU" class="w-full h-full" frameborder="0" allowfullscreen loading="lazy"></iframe></div>',
+                    fieldNote: '「餘震不斷、落石隨時可能滑落，但在現場把正確資訊傳給全台觀眾，是記者責無旁貸的任務。」', currentStage: 4,
+                    interviewees: [{ name: '各縣市特搜隊指揮所', role: '救援進度即時連線', status: '已完成' }]
+                },
+                {
+                    id: 'proj-1229-court-live', order: 5, title: '【1229 直播】北院裁定柯文哲 7000 萬交保、電子監控全程直擊', status: '已發布', percent: 100, isOrgWork: true, orgName: '筱君台灣 PLUS',
+                    releaseWindow: '2024.12.29 單日觸及破 50 萬', tag: '重大時政直播', coverImage: 'https://i.ytimg.com/vi/KKZ0pBj-b-w/maxresdefault.jpg', videoUrl: 'https://www.youtube.com/watch?v=KKZ0pBj-b-w',
+                    themeBg: 'from-slate-900 via-zinc-900 to-neutral-900', accentLabel: '500K+ VIEWS',
+                    teaser: '全天候追蹤柯文哲政治爭議事件，橫跨記者會、台北地院現場與街頭抗議。12 月 29 日出庭裁定交保當天現場直播觸及超過 50 萬人，創下平台單日觀看高峰。',
+                    fullDescHtml: '<p>獨立負責台北地院外長時間不間斷即時連線與現場觀察，隨時向觀眾整理最新庭訊重點與裁定結果，單場直播累積觀看突破 56 萬人次。</p>',
+                    fieldNote: '「將近六小時的高壓現場直播，考驗的不只是體力，更是即時消化司法資訊與流暢口播的能力。」', currentStage: 4,
+                    interviewees: []
+                },
+                {
+                    id: 'proj-peopo-traffic', order: 6, title: '2023 PeoPo 公民新聞獎學生組入圍《馬路如虎口之台灣交通問題》', status: '已發布', percent: 100, isOrgWork: false, orgName: '',
+                    releaseWindow: '2023 PeoPo 公民新聞獎入圍', tag: '公民新聞專題', coverImage: 'https://i.ytimg.com/vi/vQPiWuJIMZA/maxresdefault.jpg', videoUrl: 'https://www.youtube.com/watch?v=vQPiWuJIMZA',
+                    themeBg: 'from-zinc-800 via-neutral-900 to-stone-900', accentLabel: 'PEOPO AWARD',
+                    teaser: '由來自香港的兩位僑生視角出發，實地走訪台北市交通黑點、紀錄行人路權活動並比較港台駕照門檻，探討外媒口中「行人地獄」背後的結構問題。',
+                    fullDescHtml: '<p>台灣與香港的民眾出行與交通秩序大相逕庭。本專題實地觀察台北市多處交通黑點，參訪關注行人道路權益的公民活動，並採訪多位僑生應考台灣機車駕照的過程，深入剖析道路設計與駕駛文化，榮獲 2023 年 PeoPo 公民新聞獎新聞專題學生組入圍肯定。</p>',
+                    fieldNote: '「以外來僑生的雙眼重新檢視台灣日常馬路，才發現習以為常的風景其實暗藏風險。」', currentStage: 4,
                     interviewees: [
-                        { name: '台北法院開庭現場直擊', role: '司法程序影音紀錄', status: '已完成' }
+                        { name: '在台港籍僑生', role: '考照與騎車經驗訪談', status: '已完成' },
+                        { name: '行人路權關注團體', role: '街頭倡議現場採訪', status: '已完成' }
                     ]
                 },
                 {
-                    id: 'proj-0403-taroko', order: 4, title: '0403 花蓮強震太魯閣搜救現場直擊：挺進秀林鄉砂卡礑步道', status: '已發布', percent: 100, isOrgWork: true, orgName: '筱君台灣 PLUS',
-                    releaseWindow: '2024.04 現場即時直播', tag: '災難現場直播', coverImage: 'https://i.ytimg.com/vi/3il_1LbczuA/maxresdefault.jpg', videoUrl: 'https://www.youtube.com/watch?v=3il_1LbczuA',
-                    themeBg: 'from-stone-900 via-neutral-900 to-emerald-950', accentLabel: '0403 LIVE',
-                    teaser: '2024 年 4 月 3 日花蓮強震當日獨自挺進秀林鄉與太魯閣砂卡礑步道搜救第一現場，即時連線回傳尋獲罹難者與山區受困失聯搜救進度。',
-                    fullDescHtml: '<p>擔任《筱君台灣 PLUS》唯一直播記者期間，於 0403 花蓮大地震當日立即單人背負直播器材挺進花蓮秀林鄉與太魯閣搜救現場，在餘震不斷的高壓環境下，持續為觀眾傳回第一手砂卡礑步道搜救與傷亡統計更新。</p><h3>同系列現場直播：記者黃天佑挺進秀林鄉直擊搜救第一現場</h3><div class="my-4 rounded-xl overflow-hidden bg-black aspect-video border border-editorial-border"><iframe src="https://www.youtube.com/embed/TXzMs7hf3hU" class="w-full h-full" frameborder="0" allowfullscreen loading="lazy"></iframe></div>',
-                    fieldNote: '「災難現場訊號微弱且餘震頻繁，單人外勤考驗的是冷靜判斷、安全意識與穩定回傳畫面的能力。」', currentStage: 4,
-                    interviewees: [
-                        { name: '花蓮秀林鄉與太魯閣特搜隊', role: '第一線即時連線紀錄', status: '已完成' }
-                    ]
-                },
-                {
-                    id: 'proj-1229-court-live', order: 5, title: '【1229 直播】北院裁定柯文哲 7,000 萬交保與電子監控（單日觸及破 50 萬）', status: '已發布', percent: 100, isOrgWork: true, orgName: '筱君台灣 PLUS',
-                    releaseWindow: '2024.12.29 單日觀看高峰', tag: '政論現場直播', coverImage: 'https://i.ytimg.com/vi/KKZ0pBj-b-w/maxresdefault.jpg', videoUrl: 'https://www.youtube.com/watch?v=KKZ0pBj-b-w&t=19000s',
-                    themeBg: 'from-slate-900 via-zinc-900 to-red-950', accentLabel: '500K+ REACH',
-                    teaser: '全天候駐守台北地方法院直播柯文哲政治爭議事件與四人加碼交保金裁定現場，單日直播觸及人數突破 50 萬，創下平台單日觀看高峰。',
-                    fullDescHtml: '<p>全天候追蹤柯文哲政治爭議事件，橫跨記者會、台北地方法院開庭、交保電子監控與街頭抗議現場，並獨立走訪全台主要選區紀錄罷免團體二階送件過程，打造具延續性的政治現場深度專題。</p>',
-                    fieldNote: '「長達十多小時的院外馬拉松直播，除了緊盯關鍵人物動線，更要隨時消化檢辯攻防重點向線上觀眾口播整理。」', currentStage: 4,
-                    interviewees: [
-                        { name: '台北地方法院現場連線', role: '全天候即時直播', status: '已完成' },
-                        { name: '全台罷免團體二階送件現場', role: '巡迴紀實採訪', status: '已完成' }
-                    ]
-                },
-                {
-                    id: 'proj-taiwan-traffic', order: 6, title: '2023 PeoPo 公民新聞獎入圍《馬路如虎口之台灣交通問題》', status: '已發布', percent: 100, isOrgWork: false, orgName: '',
-                    releaseWindow: '2023 PeoPo 公民新聞獎學生組入圍', tag: '公民新聞專題', coverImage: 'https://i.ytimg.com/vi/vQPiWuJIMZA/maxresdefault.jpg', videoUrl: 'https://www.youtube.com/watch?v=vQPiWuJIMZA',
-                    themeBg: 'from-zinc-900 via-slate-800 to-amber-950', accentLabel: 'PEOPO FINALIST',
-                    teaser: '從 CNN「行人地獄」出發，兩位來自香港的僑生實地觀察台北交通黑點、參訪行人路權活動並紀錄僑生考照過程，對照港台交通秩序與駕駛門檻。',
-                    fullDescHtml: '<p>台灣與香港的民眾出行與交通秩序大相逕庭。在台灣就學的僑生大多與台灣學生一樣學習騎乘機車，但在道路設計不周與部分用路人不守規矩的環境下，馬路往往危機四伏。</p><p>本專題實地走訪台北市交通黑點觀察、參訪關注行人道路權益的公民活動，並採訪其他僑生應考駕照的過程，榮獲 <strong>2023 PeoPo 公民新聞獎新聞專題學生組入圍</strong>。</p>',
-                    fieldNote: '「透過港台雙重生活經驗的對照，希望能讓更多用路人重新思考每天習以為常的街道安全。」', currentStage: 4,
-                    interviewees: [
-                        { name: '在台香港僑生應考者', role: '駕照考取過程跟拍', status: '已完成' },
-                        { name: '行人路權倡議活動參與者', role: '街頭現場受訪', status: '已完成' }
-                    ]
-                },
-                {
-                    id: 'proj-hkgolden-tra', order: 7, title: '【台灣花蓮台鐵現場】高登討論區頻道夜間搜救直擊', status: '已發布', percent: 100, isOrgWork: true, orgName: '香港高登 HKGolden',
-                    releaseWindow: 'HKGolden CHANNEL 播出', tag: '港媒現場連線', coverImage: 'https://i.ytimg.com/vi/KFV-hwQo_F4/maxresdefault.jpg', videoUrl: 'https://www.youtube.com/watch?v=KFV-hwQo_F4',
-                    themeBg: 'from-neutral-950 via-stone-900 to-zinc-800', accentLabel: 'HKGOLDEN LIVE',
-                    teaser: '深夜挺進台灣花蓮台鐵事故搜救現場，為香港高登討論區頻道（HKGolden CHANNEL）拍攝並回傳第一線國軍、消防與警方搶救實況。',
-                    fullDescHtml: '<p>代表香港網路媒體高登討論區頻道（HKGolden CHANNEL）深入花蓮台鐵事故夜間搶救現場，完整紀錄搜救人員與國軍挑燈夜戰的緊繃時刻，提供香港觀眾即時、客觀的台灣現場資訊。</p>',
-                    fieldNote: '「深夜事故現場光線極度不足，如何在不干擾救災動線的前提下忠實記錄現場，是記者的首要原則。」', currentStage: 4,
-                    interviewees: [
-                        { name: '花蓮台鐵夜間搜救現場', role: '第一線紀實拍攝', status: '已完成' }
-                    ]
-                },
-                {
-                    id: 'proj-pccu-storm', order: 8, title: '【橫風橫雨】文大不停課 學生怨聲載道', status: '已發布', percent: 100, isOrgWork: false, orgName: '',
-                    releaseWindow: '校園突發報導與完整作品集', tag: '校園突發報導', coverImage: '', videoUrl: '',
-                    themeBg: 'from-slate-800 via-neutral-900 to-cyan-950', accentLabel: 'CAMPUS REPORT',
-                    teaser: '陽明山強風豪雨來襲卻照常上課，實地走訪文化大學校園記錄學生在狂風暴雨中通勤的艱辛與怨聲載道現場。',
-                    fullDescHtml: '<p>就讀中國文化大學新聞系與校內實習媒體電視組期間，在陽明山遭遇強風豪雨侵襲時實地採訪受影響學生，記錄惡劣天候下校園通勤安全議題，展現敏銳的現場新聞嗅覺。</p><p class="flex flex-wrap gap-3"><a href="https://drive.google.com/open?id=1LJ9EkmNBlNgm4JdFMVGQJjmEMTyJYMzh" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 rounded-lg bg-editorial-ink text-white text-sm font-medium no-underline hover:bg-neutral-800">查看雲端影音檔案 →</a><a href="https://docs.google.com/document/d/1LU4jaPAo_7k8FcirY5N9_Z8cnCOpf15b/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 rounded-lg bg-white border border-editorial-border text-editorial-ink text-sm font-medium no-underline hover:border-editorial-ink">查看文字作品集檔案 →</a></p>',
-                    fieldNote: '「新聞就在身邊發生，陽明山的狂風暴雨是每一位文大新聞人最難忘的外景訓練場。」', currentStage: 4,
-                    interviewees: [
-                        { name: '文化大學在學學生', role: '強風豪雨現場街訪', status: '已完成' }
-                    ]
+                    id: 'proj-hkgolden-tra', order: 7, title: '【台灣花蓮台鐵現場】高登討論區頻道 HKGolden 第一線直擊', status: '已發布', percent: 100, isOrgWork: true, orgName: '香港高登 HKGolden',
+                    releaseWindow: '2021.04 花蓮現場直擊', tag: '突發災難現場', coverImage: 'https://i.ytimg.com/vi/KFV-hwQo_F4/maxresdefault.jpg', videoUrl: 'https://www.youtube.com/watch?v=KFV-hwQo_F4',
+                    themeBg: 'from-neutral-950 via-zinc-900 to-slate-900', accentLabel: 'HKGOLDEN LIVE',
+                    teaser: '於香港高登討論區頻道擔任特派直播記者，夜間直擊花蓮台鐵事故搜救現場，向香港與海外廣東語觀眾即時回報台灣第一線救援情況。',
+                    fullDescHtml: '<p>跨海透過粵語即時連線，將台灣花蓮台鐵事故現場的救援進度與現場畫面第一時間傳回香港高登討論區頻道，展現危機現場冷靜應變與獨立作業能力。</p>',
+                    fieldNote: '「黑夜裡的探照燈與救難人員的身影，讓現場連線多了一份沉重與責任。」', currentStage: 4,
+                    interviewees: []
                 }
             ];
 
             const defaultCommentaries = [
                 {
-                    id: 'comm-1', order: 1, topic: '媒體現象', date: '2026.11.22', readTime: '閱讀時間 4 分鐘',
-                    title: '先做再說，不能用當資料帶：單人外勤直播記者的現場實戰筆記', coverImage: '', videoUrl: '', likes: 48,
-                    excerpt: '從 0403 花蓮強震太魯閣搜救到北院 50 萬人即時連線，一個人扛起拍攝、收音、提問與串流，如何在高壓現場守住新聞專業？',
-                    bodyHtml: '<p>在傳統電視新聞與網路政論直播並行的時代，記者往往需要在極短時間內做出判斷。我的工作座右銘很簡單：<strong>「先做再說，能用就用，不能用當資料帶。」</strong></p><blockquote>現場不會等你準備到一百分才發生；唯有先按下錄影鍵、把人帶進現場，才有機會捕捉到最關鍵的真實瞬間。</blockquote><p>不論是突如其來的花蓮強震，或是動輒十幾個小時的法院守候，保持冷靜與備妥多重訊號方案，是單人外勤能穩定輸出報導的關鍵。</p>'
+                    id: 'comm-field-note', title: '現場筆記：當攝影機遇上突發災難，記者該如何拿捏距離？', topic: '媒體現象',
+                    date: '2026.10.22', readTime: '閱讀時間 4 分鐘', likes: 38, coverImage: '', videoUrl: '',
+                    excerpt: '從 0403 花蓮太魯閣搜救到明利部落水災暗訪，在追求第一時間畫面的同時，如何守住對受災者的尊重與媒體監督本分？',
+                    bodyHtml: '<p>跑過多次災難與突發現場後，最常被問到的問題不是「危不危險」，而是「鏡頭該靠多近」。</p><blockquote>先做再說，能用就用，不能用當資料帶；但面對受苦的人，按下錄影鍵前必須先記得自己是一個人。</blockquote><p>在花蓮明利部落與光復鄉採訪時，村民願意對著鏡頭說出真話，靠的從來不是搶拍，而是願意多留半小時聽完他們一整段無奈與訴求。</p>'
                 },
                 {
-                    id: 'comm-2', order: 2, topic: '社會觀察', date: '2026.11.09', readTime: '閱讀時間 4 分鐘',
-                    title: '從香港到台灣：用跨地視角看見街頭交通與跨國獨家新聞', coverImage: '', videoUrl: '', likes: 37,
-                    excerpt: '身為來自香港的新聞工作者，精通粵語、國語與英語不只是語言優勢，更是一把打開跨國受訪者心房與多元社會視角的鑰匙。',
-                    bodyHtml: '<p>從早期在香港高登跑突發直播、在毛城城紀錄流浪動物故事，到來台攻讀文化大學新聞系、進入央廣主持粵語節目並投入電視新聞攝影工作，跨地背景讓我對公共議題多了一份對照與敏感度。</p><p>無論是深入探討台灣行人路權的《馬路如虎口》，或是在新聞台主動促成香港宏福苑火災居民與伊朗受訪者的越洋連線，多元語系與人脈網絡都能讓台灣觀眾看見更立體的世界。</p>'
+                    id: 'comm-cross-border', title: '跨國採訪手記：從伊朗受訪者到香港宏福苑，如何促成越洋獨家連線？', topic: '社會觀察',
+                    date: '2026.02.05', readTime: '閱讀時間 5 分鐘', likes: 52, coverImage: 'https://image.nexttv.com.tw/material/news/img/2026/01/20260117115219E3tM.jpg', videoUrl: '',
+                    excerpt: '台灣電視新聞往往受限於時間與人力，但只要善用三語能力、社群脈絡與跨部門協作，也能把國際與香港的第一線聲音直接帶進攝影棚。',
+                    bodyHtml: '<p>過去在香港高登與中央廣播電臺累積的社群人脈與粵語、英語溝通經驗，成為我進入台灣電視台社會組後的獨特武器。</p><p>當國際突發事件或香港重大火災發生時，主動與國際組同仁橫向聯繫、快速查證受訪者身分並測試越洋連線，才能在分秒必爭的截稿時間內端出真正有現場感的獨家報導。</p>'
                 }
             ];
 
             const defaultPodcasts = [
                 {
-                    id: 'pod-1', order: 1, epNumber: '央廣精選', date: '2021.12.01', duration: '粵語節目',
-                    title: '《香港仔 ON AIR－埋嚟啦喂》中央廣播電臺粵語時段節目回顧', coverImage: '', audioPlayer: '', videoUrl: '',
-                    summary: '擔任中央廣播電臺約聘主持人期間，結合港台時事、社會議題與香港在地文化，與來賓進行深度粵語對談，連結港台兩地聽眾。',
-                    bodyHtml: '<h3>節目特色</h3><ul><li>全台少數粵語時段廣播節目，服務在台港人與海內外廣東語聽眾。</li><li>獨立完成主題策劃、開場與訪談綱要撰寫、現場主持與錄音剪輯校稿。</li><li>另於 2020 年擔任《中華民國 109 年度雙十國慶大典》粵語全程轉播。</li></ul>'
+                    id: 'pod-109-national-day', epNumber: 'SPECIAL', date: '2020.10.10', duration: '全程粵語轉播',
+                    title: '《中華民國 109 年度雙十國慶大典》中央廣播電臺粵語即時轉播',
+                    audioPlayer: '', videoUrl: 'https://www.youtube.com/watch?v=0iSUOiRP9MY',
+                    coverImage: 'https://i.ytimg.com/vi/0iSUOiRP9MY/maxresdefault.jpg',
+                    summary: '代表中央廣播電臺擔任 109 年度雙十國慶大典粵語轉播主持，向全球廣東語聽眾與在台港人即時口播慶典流程與新聞背景。',
+                    bodyHtml: '<p>於財團法人中央廣播電臺任職期間，負責《中華民國 109 年度雙十國慶大典》廣東語即時轉播，完整呈現總統府前慶典盛況與即時翻譯評述。</p>'
                 },
                 {
-                    id: 'pod-2', order: 2, epNumber: 'EP.01', date: '2026.11.15', duration: '幕後對談',
-                    title: '從香港高登直播到台灣電視新聞台：新聞攝影記者的跨界實錄', coverImage: '', audioPlayer: '', videoUrl: '',
-                    summary: '分享從香港網路媒體、央廣播音室一路走到台灣政論直播與電視台社會組攝影記者的心路歷程，以及如何用數位工具輔助新聞採訪。',
-                    bodyHtml: '<p>聊一聊不同媒體型態的節奏差異：網媒講求社群輿情與速度、廣播講求聲音陪伴與深度，而電視新聞攝影與現場直播則考驗即時判斷與畫面敘事。</p>'
+                    id: 'pod-hk-on-air', epNumber: 'SERIES', date: '2020 – 2021', duration: '每集 30–45 分鐘',
+                    title: '中央廣播電臺《香港仔 ON AIR－埋嚟啦喂》粵語節目主持回顧',
+                    audioPlayer: '', videoUrl: '', coverImage: '',
+                    summary: '全台少數粵語廣播時段節目之一，結合台灣時事、香港在地文化與移居故事，負責節目策劃、訪綱撰寫、來賓深度對談與錄音後製剪輯。',
+                    bodyHtml: '<p>2020 年 7 月至 2021 年 12 月擔任中央廣播電臺約聘主持人，在有限預算下策劃多場港台文化交流與時事對談，成功開拓香港移民與廣東語聽眾族群。（可於後台直接貼入 Spotify / Apple Podcasts / Firstory 播放器網址即可線上收聽）</p>'
                 }
             ];
 
             const defaultCreativeWorks = [
                 {
-                    id: 'cr-1', order: 1, category: '影像創作', year: '2017', title: '【動人故事】保護遺棄動物協會（SAA）不殺不棄 20 年', coverImage: 'https://i.ytimg.com/vi/x9MQ_F60G9U/maxresdefault.jpg', videoUrl: 'https://www.youtube.com/watch?v=x9MQ_F60G9U',
-                    summary: '於毛城城 MOCITY 任職期間深入香港保護遺棄動物協會（1997 年成立）採訪拍攝，紀錄創辦人堅持「愛護動物、尊重生命、不殺不棄」陪毛孩走完最後一程的溫暖故事。',
-                    bodyHtml: '<p>如果世界上多一點關愛，毛小孩就不用再流浪。養寵物是一世的承諾，但香港每年仍有不少動物遭到遺棄。香港保護遺棄動物協會（SAA）自 1997 年成立以來，始終抱持「愛護動物，尊重生命，不殺不棄」的宗旨，即使動物老去，依然陪伴牠們有尊嚴地走過最後一段路。</p>'
+                    id: 'cr-saa-20', title: '【動人故事】保護遺棄動物協會（SAA）不殺不棄 20 年', category: '影像創作', year: '2017',
+                    coverImage: 'https://i.ytimg.com/vi/x9MQ_F60G9U/maxresdefault.jpg', videoUrl: 'https://www.youtube.com/watch?v=x9MQ_F60G9U',
+                    summary: '毛城城 MOCITY 時期企劃與採訪拍攝，深入香港保護遺棄動物協會（SAA），記錄創辦人與義工 20 年來「愛護動物、尊重生命、不殺不棄」的堅持。',
+                    bodyHtml: '<p>如果世界上多一點關愛，毛小孩就不用再流浪。保護遺棄動物協會（SAA）於 1997 年在香港成立，創辦人強調每隻動物都值得有尊嚴地過活，即使老去也要陪牠們走過最後一段路。</p>'
                 },
                 {
-                    id: 'cr-2', order: 2, category: '影像創作', year: '2019', title: '【盂蘭節專訪】訪問紙紮師歐陽秉志 歐陽：紮紮下撞鬼', coverImage: 'https://i.ytimg.com/vi/LerZHbQWp10/maxresdefault.jpg', videoUrl: 'https://www.youtube.com/watch?v=LerZHbQWp10',
-                    summary: '農曆七月盂蘭節前夕專訪專門製作紙紮品的歐陽秉志先生，介紹其傳統紙紮創作經驗，以及師傅口中「紮紮下撞鬼」的難忘親身經歷。',
-                    bodyHtml: '<p>農曆七月盂蘭節前夕，深入走訪香港傳統紙紮師歐陽秉志先生的工作室，記錄精緻紙紮品的製作技藝與當代轉型，並以輕鬆生動的人物訪談呈現香港民俗文化與師傅的奇聞軼事。</p>'
+                    id: 'cr-paper-craft', title: '【盂蘭節專訪】訪問香港紙紮師歐陽秉志：紮紮下撞鬼？', category: '影像創作', year: '2019',
+                    coverImage: 'https://i.ytimg.com/vi/LerZHbQWp10/maxresdefault.jpg', videoUrl: 'https://www.youtube.com/watch?v=LerZHbQWp10',
+                    summary: '農曆七月盂蘭節前夕專訪香港知名紙紮師歐陽秉志先生，探索傳統扎作工藝如何轉化為當代藝術與背後的奇聞趣事。',
+                    bodyHtml: '<p>於香港高登時期製作之文化人物專訪，帶領觀眾一窺傳統紙紮工藝的精細與職人故事。</p>'
                 },
                 {
-                    id: 'cr-3', order: 3, category: '影像創作', year: '2020', title: '《中華民國 109 年度雙十國慶大典》粵語全程轉播', coverImage: 'https://i.ytimg.com/vi/0iSUOiRP9MY/maxresdefault.jpg', videoUrl: 'https://www.youtube.com/watch?v=0iSUOiRP9MY',
-                    summary: '代表中央廣播電臺擔任總統府前雙十國慶大典粵語即時轉播主持，將台灣年度盛事以流利廣東話即時傳遞給港台及海外粵語受眾。',
-                    bodyHtml: '<p>擔任中央廣播電臺粵語主持期間，負責《中華民國 109 年度雙十國慶大典》全程粵語轉播，展現即時口播、新聞背景掌握與三語跨文化傳播實力。</p>'
+                    id: 'cr-pccu-rain', title: '【橫風橫雨】文大不停課 學生怨聲載道（校園影音紀實）', category: '平面攝影', year: '2023',
+                    coverImage: '', videoUrl: '',
+                    summary: '就讀中國文化大學新聞學系實習媒體電視組期間製作，紀錄陽明山強風豪雨下校園通勤與學生心聲。',
+                    bodyHtml: '<p>實地紀錄陽明山天候劇變下的校園現場與學生訪談，同時收錄個人文字與影音作品集彙整。</p><ul class="space-y-2 mt-4"><li><a href="https://drive.google.com/open?id=1LJ9EkmNBlNgm4JdFMVGQJjmEMTyJYMzh&authuser=yorkyau1993%40gmail.com&usp=drive_fs" target="_blank" rel="noopener noreferrer" class="text-broadcast-red underline font-medium">查看《【橫風橫雨】文大不停課》雲端影音檔 →</a></li><li><a href="https://docs.google.com/document/d/1LU4jaPAo_7k8FcirY5N9_Z8cnCOpf15b/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="text-broadcast-red underline font-medium">檢視完整履歷文字作品集 (Google Docs) →</a></li></ul>'
                 },
                 {
-                    id: 'cr-4', order: 4, category: '商業專案', year: '2025', title: '新聞作業流程優化數位工具與個人作品網開發', coverImage: '', videoUrl: '',
-                    summary: '結合新聞實務經驗與勞動部丙級電腦軟體應用技術士背景，自主開發能優化採訪進度管理、社群圖卡生成與跨平台發稿的輕量數位工具。',
-                    bodyHtml: '<p>閒暇時致力於結合電腦科技與一線新聞實務，透過網頁自動化、ImgBB 圖床與 Google Apps Script 雲端試算表整合，減少記者在整理資料帶、追蹤受訪名單與發佈社群預告時的重複性工作。</p><p><a href="https://docs.google.com/document/d/1LU4jaPAo_7k8FcirY5N9_Z8cnCOpf15b/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 rounded-lg bg-editorial-ink text-white text-sm font-medium no-underline hover:bg-neutral-800">檢視完整個人作品集文件 →</a></p>'
+                    id: 'cr-news-tools', title: '新聞作業流程優化數位工具開發', category: '商業專案', year: '2025–2026',
+                    coverImage: '', videoUrl: '',
+                    summary: '結合丙級電腦軟體應用技術士背景與第一線採訪實務，利用閒暇時間開發優化新聞上稿、資料整理與個人媒體發布的輕量級數位工具。',
+                    bodyHtml: '<p>本作品網本身即為結合 HTML5、Google Apps Script 試算表資料庫、ImgBB 圖床 API 與社群圖卡生成器的單檔全端實作範例，無需付費伺服器即可完整管理新聞作品、影音與線索信箱。</p>'
                 }
             ];
 
-            /* 2. 本機與 GAS 雲端同步狀態 */
-            const LS_PREFIX = 'york_news_v10_';
+            /* 2. 本機與雲端 (GAS) 資料儲存核心 */
             function loadLocal(key, fallback) {
-                try {
-                    const raw = localStorage.getItem(LS_PREFIX + key);
-                    return raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(fallback));
-                } catch { return JSON.parse(JSON.stringify(fallback)); }
+                try { const raw = localStorage.getItem('york_' + key); return raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(fallback)); }
+                catch { return JSON.parse(JSON.stringify(fallback)); }
             }
-            function saveLocal(key, val) {
-                try { localStorage.setItem(LS_PREFIX + key, JSON.stringify(val)); } catch {}
-            }
+            function saveLocal(key, val) { try { localStorage.setItem('york_' + key, JSON.stringify(val)); } catch {} }
 
-            let siteConfig = { ...defaultSiteConfig, ...loadLocal('siteConfig', defaultSiteConfig) };
-            siteConfig.tabs = { ...defaultSiteConfig.tabs, ...(siteConfig.tabs || {}) };
+            let rawCfg = loadLocal('siteConfig', defaultSiteConfig);
+            const isFreshLocal = rawCfg && rawCfg.dataVersion === 'resume-v5';
+            let siteConfig = isFreshLocal
+                ? { ...defaultSiteConfig, ...rawCfg, tabs: { ...defaultSiteConfig.tabs, ...(rawCfg.tabs || {}) } }
+                : JSON.parse(JSON.stringify(defaultSiteConfig));
             if (!siteConfig.gasUrl && DEFAULT_GAS_URL) siteConfig.gasUrl = DEFAULT_GAS_URL;
             if (!siteConfig.imgbbKey && DEFAULT_IMGBB_KEY) siteConfig.imgbbKey = DEFAULT_IMGBB_KEY;
 
-            let projectsData = loadLocal('projects', defaultProjects);
-            let commentaryData = loadLocal('commentaries', defaultCommentaries);
-            let podcastData = loadLocal('podcasts', defaultPodcasts);
-            let creativeData = loadLocal('creativeWorks', defaultCreativeWorks);
+            let projectsData = isFreshLocal ? loadLocal('projects', defaultProjects) : JSON.parse(JSON.stringify(defaultProjects));
+            let commentaryData = isFreshLocal ? loadLocal('commentaries', defaultCommentaries) : JSON.parse(JSON.stringify(defaultCommentaries));
+            let podcastData = isFreshLocal ? loadLocal('podcasts', defaultPodcasts) : JSON.parse(JSON.stringify(defaultPodcasts));
+            let creativeData = isFreshLocal ? loadLocal('creativeWorks', defaultCreativeWorks) : JSON.parse(JSON.stringify(defaultCreativeWorks));
             let messagesData = loadLocal('messages', []);
 
-            let currentPage = 'about', currentDetailId = null;
-            let activeProjectFilter = '全部', activeCommentaryTopic = '全部', activeCreativeCategory = '全部';
-            let likedCommentaries = new Set();
-            let selectedSupportAmount = 300, selectedSupportLabel = '獨立採訪基金', selectedSupportProjectTitle = null;
-            let isAdminLoggedIn = false, activeAdminTab = 'interface', cloudReady = false;
+            let cloudReady = false;
+            let isAdminLoggedIn = false;
+            let activeAdminTab = 'interface';
+            let currentPage = 'about';
+            let currentDetailId = null;
+            let activeProjectFilter = '全部';
+            let activeCommentaryTopic = '全部';
+            let activeCreativeCategory = '全部';
             let activeCardRatio = 'landscape';
+            const likedCommentaries = new Set();
+            let selectedSupportAmount = 300;
+            let selectedSupportLabel = '獨立採訪基金';
+            let selectedSupportProjectTitle = null;
 
+            function getGasUrl() { return (siteConfig.gasUrl || DEFAULT_GAS_URL || '').trim(); }
+            function getImgbbKey() { return (siteConfig.imgbbKey || DEFAULT_IMGBB_KEY || '').trim(); }
             function setSyncIndicator(ok, text) {
                 const el = document.getElementById('cloudSyncIndicator');
                 if (el) el.innerHTML = `<span class="w-2 h-2 rounded-full ${ok ? 'bg-green-400' : 'bg-amber-400'}"></span><span>${escapeHtml(text)}</span>`;
             }
 
-            function getGasUrl() { return (siteConfig.gasUrl || DEFAULT_GAS_URL || '').trim(); }
-            function getImgbbKey() { return (siteConfig.imgbbKey || DEFAULT_IMGBB_KEY || '').trim(); }
-
             async function gasPost(payload) {
                 const url = getGasUrl();
-                if (!url) return { ok: false, localOnly: true };
+                if (!url) return { ok: false, error: '尚未設定 GAS 網址' };
                 try {
                     const res = await fetch(url, {
                         method: 'POST',
@@ -2164,6 +2168,24 @@
                 applySiteConfig(); await saveCollectionKey('siteConfig', siteConfig); showToast('已儲存介面與雲端設定！');
             });
 
+            function setInlineEditMode(formId, hiddenId, submitBtnId, cancelBtnId, defaultLabel, isEditing) {
+                const btn = document.getElementById(submitBtnId);
+                const cancel = document.getElementById(cancelBtnId);
+                if (!isEditing) {
+                    document.getElementById(formId).reset();
+                    document.getElementById(hiddenId).value = '';
+                }
+                btn.textContent = isEditing ? '儲存修改' : defaultLabel;
+                btn.classList.toggle('bg-broadcast-red', isEditing);
+                btn.classList.toggle('bg-editorial-ink', !isEditing);
+                cancel.classList.toggle('hidden', !isEditing);
+            }
+
+            document.getElementById('stCancelBtn').addEventListener('click', () => setInlineEditMode('adminStatusForm', 'stEditId', 'stSubmitBtn', 'stCancelBtn', '+ 發佈狀態', false));
+            document.getElementById('expCancelBtn').addEventListener('click', () => setInlineEditMode('adminExpForm', 'expEditId', 'expSubmitBtn', 'expCancelBtn', '+ 新增經歷', false));
+            document.getElementById('gearCancelBtn').addEventListener('click', () => setInlineEditMode('adminGearForm', 'gearEditId', 'gearSubmitBtn', 'gearCancelBtn', '+ 新增', false));
+            document.getElementById('awCancelBtn').addEventListener('click', () => setInlineEditMode('adminAwardForm', 'awEditId', 'awSubmitBtn', 'awCancelBtn', '+ 新增', false));
+
             function populateProfileAdmin() {
                 document.getElementById('cfgHeroEyebrow').value = siteConfig.heroEyebrow || '';
                 document.getElementById('cfgHeroTitle').value = siteConfig.heroTitle || '';
@@ -2172,17 +2194,78 @@
                 setImgPrev('cfgHeroPhotoPreview', 'cfgHeroPhotoEmpty', siteConfig.heroPhoto || '');
                 rteAbout.setHtml(siteConfig.heroBioHtml || '');
 
-                document.getElementById('adminStatusList').innerHTML = (siteConfig.statusUpdates || []).map(s => `<div class="p-3 rounded-xl border border-editorial-border bg-white flex justify-between gap-3 text-xs"><div><strong class="font-mono">${escapeHtml(s.date)}</strong> ${escapeHtml(s.location || '')}<p class="mt-1">${escapeHtml(s.content)}</p></div><button type="button" data-del-st="${escapeHtml(s.id)}" class="text-broadcast-red shrink-0">刪除</button></div>`).join('');
-                document.querySelectorAll('[data-del-st]').forEach(b => b.addEventListener('click', async () => { siteConfig.statusUpdates = siteConfig.statusUpdates.filter(x => x.id !== b.dataset.delSt); renderAboutSections(); populateProfileAdmin(); await saveCollectionKey('siteConfig', siteConfig); }));
+                // 個人時間狀態列（單項編輯／刪除）
+                document.getElementById('adminStatusList').innerHTML = (siteConfig.statusUpdates || []).map(s => `<div class="p-3 rounded-xl border border-editorial-border bg-white flex justify-between items-start gap-3 text-xs"><div class="min-w-0"><strong class="font-mono">${escapeHtml(s.date)}</strong> ${escapeHtml(s.location || '')}<p class="mt-1 whitespace-pre-line">${escapeHtml(s.content)}</p></div><div class="flex items-center gap-2 shrink-0"><button type="button" data-edit-st="${escapeHtml(s.id)}" class="px-2.5 py-1 rounded-lg border border-editorial-border hover:border-editorial-ink text-editorial-ink">編輯</button><button type="button" data-del-st="${escapeHtml(s.id)}" class="px-2.5 py-1 rounded-lg border border-red-200 text-broadcast-red">刪除</button></div></div>`).join('');
+                document.querySelectorAll('[data-edit-st]').forEach(b => b.addEventListener('click', () => {
+                    const s = (siteConfig.statusUpdates || []).find(x => x.id === b.dataset.editSt); if (!s) return;
+                    document.getElementById('stEditId').value = s.id;
+                    document.getElementById('stDate').value = s.date || '';
+                    document.getElementById('stLocation').value = s.location || '';
+                    document.getElementById('stVideoUrl').value = s.videoUrl || '';
+                    document.getElementById('stContent').value = s.content || '';
+                    document.getElementById('stPhotoUrl').value = s.photo || '';
+                    setInlineEditMode('adminStatusForm', 'stEditId', 'stSubmitBtn', 'stCancelBtn', '+ 發佈狀態', true);
+                    document.getElementById('adminStatusForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }));
+                document.querySelectorAll('[data-del-st]').forEach(b => b.addEventListener('click', async () => {
+                    if (document.getElementById('stEditId').value === b.dataset.delSt) setInlineEditMode('adminStatusForm', 'stEditId', 'stSubmitBtn', 'stCancelBtn', '+ 發佈狀態', false);
+                    siteConfig.statusUpdates = siteConfig.statusUpdates.filter(x => x.id !== b.dataset.delSt); renderAboutSections(); populateProfileAdmin(); await saveCollectionKey('siteConfig', siteConfig); showToast('已刪除狀態');
+                }));
 
-                document.getElementById('adminExpList').innerHTML = (siteConfig.experiences || []).map(x => `<div class="p-3 rounded-xl border border-editorial-border bg-white flex justify-between gap-3 text-xs"><div><span class="font-mono text-broadcast-red font-bold mr-2">${escapeHtml(x.period)}</span><strong>${escapeHtml(x.role)}</strong> · ${escapeHtml(x.org)}</div><button type="button" data-del-exp="${escapeHtml(x.id)}" class="text-broadcast-red shrink-0">刪除</button></div>`).join('');
-                document.querySelectorAll('[data-del-exp]').forEach(b => b.addEventListener('click', async () => { siteConfig.experiences = siteConfig.experiences.filter(x => x.id !== b.dataset.delExp); renderAboutSections(); populateProfileAdmin(); await saveCollectionKey('siteConfig', siteConfig); }));
+                // 工作經歷（單項編輯／刪除）
+                document.getElementById('adminExpList').innerHTML = (siteConfig.experiences || []).map(x => `<div class="p-3 rounded-xl border border-editorial-border bg-white flex justify-between items-start gap-3 text-xs"><div class="min-w-0"><span class="font-mono text-broadcast-red font-bold mr-2">${escapeHtml(x.period)}</span><strong>${escapeHtml(x.role)}</strong> · ${escapeHtml(x.org)}${x.desc ? `<p class="mt-1 text-editorial-slate line-clamp-2">${escapeHtml(x.desc)}</p>` : ''}</div><div class="flex items-center gap-2 shrink-0"><button type="button" data-edit-exp="${escapeHtml(x.id)}" class="px-2.5 py-1 rounded-lg border border-editorial-border hover:border-editorial-ink text-editorial-ink">編輯</button><button type="button" data-del-exp="${escapeHtml(x.id)}" class="px-2.5 py-1 rounded-lg border border-red-200 text-broadcast-red">刪除</button></div></div>`).join('');
+                document.querySelectorAll('[data-edit-exp]').forEach(b => b.addEventListener('click', () => {
+                    const x = (siteConfig.experiences || []).find(item => item.id === b.dataset.editExp); if (!x) return;
+                    document.getElementById('expEditId').value = x.id;
+                    document.getElementById('expPeriod').value = x.period || '';
+                    document.getElementById('expRole').value = x.role || '';
+                    document.getElementById('expOrg').value = x.org || '';
+                    document.getElementById('expDesc').value = x.desc || '';
+                    setInlineEditMode('adminExpForm', 'expEditId', 'expSubmitBtn', 'expCancelBtn', '+ 新增經歷', true);
+                    document.getElementById('adminExpForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }));
+                document.querySelectorAll('[data-del-exp]').forEach(b => b.addEventListener('click', async () => {
+                    if (document.getElementById('expEditId').value === b.dataset.delExp) setInlineEditMode('adminExpForm', 'expEditId', 'expSubmitBtn', 'expCancelBtn', '+ 新增經歷', false);
+                    siteConfig.experiences = siteConfig.experiences.filter(x => x.id !== b.dataset.delExp); renderAboutSections(); populateProfileAdmin(); await saveCollectionKey('siteConfig', siteConfig); showToast('已刪除經歷');
+                }));
 
-                document.getElementById('adminGearList').innerHTML = (siteConfig.gearList || []).map(x => `<div class="p-3 rounded-xl border border-editorial-border bg-white flex justify-between gap-2 text-xs"><div><span class="text-broadcast-red font-bold mr-1">[${escapeHtml(x.category)}]</span><strong>${escapeHtml(x.name)}</strong></div><button type="button" data-del-g="${escapeHtml(x.id)}" class="text-broadcast-red shrink-0">刪除</button></div>`).join('');
-                document.querySelectorAll('[data-del-g]').forEach(b => b.addEventListener('click', async () => { siteConfig.gearList = siteConfig.gearList.filter(x => x.id !== b.dataset.delG); renderAboutSections(); populateProfileAdmin(); await saveCollectionKey('siteConfig', siteConfig); }));
+                // 持有器材與專業背景（單項編輯／刪除）
+                document.getElementById('adminGearList').innerHTML = (siteConfig.gearList || []).map(x => `<div class="p-3 rounded-xl border border-editorial-border bg-white flex justify-between items-start gap-2 text-xs"><div class="min-w-0"><span class="text-broadcast-red font-bold mr-1">[${escapeHtml(x.category)}]</span><strong>${escapeHtml(x.name)}</strong>${x.note ? `<p class="mt-0.5 text-editorial-slate">${escapeHtml(x.note)}</p>` : ''}</div><div class="flex items-center gap-1.5 shrink-0"><button type="button" data-edit-g="${escapeHtml(x.id)}" class="px-2 py-1 rounded-lg border border-editorial-border hover:border-editorial-ink text-editorial-ink">編輯</button><button type="button" data-del-g="${escapeHtml(x.id)}" class="px-2 py-1 rounded-lg border border-red-200 text-broadcast-red">刪除</button></div></div>`).join('');
+                document.querySelectorAll('[data-edit-g]').forEach(b => b.addEventListener('click', () => {
+                    const x = (siteConfig.gearList || []).find(item => item.id === b.dataset.editG); if (!x) return;
+                    const catSel = document.getElementById('gearCategory');
+                    if (x.category && !Array.from(catSel.options).some(o => o.value === x.category)) {
+                        const opt = document.createElement('option'); opt.value = x.category; opt.textContent = x.category; catSel.appendChild(opt);
+                    }
+                    document.getElementById('gearEditId').value = x.id;
+                    catSel.value = x.category || '核心技能';
+                    document.getElementById('gearName').value = x.name || '';
+                    document.getElementById('gearNote').value = x.note || '';
+                    setInlineEditMode('adminGearForm', 'gearEditId', 'gearSubmitBtn', 'gearCancelBtn', '+ 新增', true);
+                    document.getElementById('adminGearForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }));
+                document.querySelectorAll('[data-del-g]').forEach(b => b.addEventListener('click', async () => {
+                    if (document.getElementById('gearEditId').value === b.dataset.delG) setInlineEditMode('adminGearForm', 'gearEditId', 'gearSubmitBtn', 'gearCancelBtn', '+ 新增', false);
+                    siteConfig.gearList = siteConfig.gearList.filter(x => x.id !== b.dataset.delG); renderAboutSections(); populateProfileAdmin(); await saveCollectionKey('siteConfig', siteConfig); showToast('已刪除項目');
+                }));
 
-                document.getElementById('adminAwardsList').innerHTML = (siteConfig.awards || []).map(x => `<div class="p-3 rounded-xl border border-editorial-border bg-white flex justify-between gap-3 text-xs"><div><span class="font-mono font-bold mr-2">${escapeHtml(x.year)}</span><strong>${escapeHtml(x.title)}</strong></div><button type="button" data-del-aw="${escapeHtml(x.id)}" class="text-broadcast-red shrink-0">刪除</button></div>`).join('');
-                document.querySelectorAll('[data-del-aw]').forEach(b => b.addEventListener('click', async () => { siteConfig.awards = siteConfig.awards.filter(x => x.id !== b.dataset.delAw); renderAboutSections(); populateProfileAdmin(); await saveCollectionKey('siteConfig', siteConfig); }));
+                // 獎狀、證照與榮譽（單項編輯／刪除）
+                document.getElementById('adminAwardsList').innerHTML = (siteConfig.awards || []).map(x => `<div class="p-3 rounded-xl border border-editorial-border bg-white flex justify-between items-start gap-3 text-xs"><div class="min-w-0"><span class="font-mono font-bold mr-2">${escapeHtml(x.year)}</span><strong>${escapeHtml(x.title)}</strong>${x.org ? `<span class="text-editorial-slate ml-1">· ${escapeHtml(x.org)}</span>` : ''}${x.work ? `<p class="mt-0.5 text-broadcast-red">${escapeHtml(x.work)}</p>` : ''}</div><div class="flex items-center gap-2 shrink-0"><button type="button" data-edit-aw="${escapeHtml(x.id)}" class="px-2.5 py-1 rounded-lg border border-editorial-border hover:border-editorial-ink text-editorial-ink">編輯</button><button type="button" data-del-aw="${escapeHtml(x.id)}" class="px-2.5 py-1 rounded-lg border border-red-200 text-broadcast-red">刪除</button></div></div>`).join('');
+                document.querySelectorAll('[data-edit-aw]').forEach(b => b.addEventListener('click', () => {
+                    const x = (siteConfig.awards || []).find(item => item.id === b.dataset.editAw); if (!x) return;
+                    document.getElementById('awEditId').value = x.id;
+                    document.getElementById('awYear').value = x.year || '';
+                    document.getElementById('awTitle').value = x.title || '';
+                    document.getElementById('awOrg').value = x.org || '';
+                    document.getElementById('awWork').value = x.work || '';
+                    document.getElementById('awPhotoUrl').value = x.photo || '';
+                    setInlineEditMode('adminAwardForm', 'awEditId', 'awSubmitBtn', 'awCancelBtn', '+ 新增', true);
+                    document.getElementById('adminAwardForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }));
+                document.querySelectorAll('[data-del-aw]').forEach(b => b.addEventListener('click', async () => {
+                    if (document.getElementById('awEditId').value === b.dataset.delAw) setInlineEditMode('adminAwardForm', 'awEditId', 'awSubmitBtn', 'awCancelBtn', '+ 新增', false);
+                    siteConfig.awards = siteConfig.awards.filter(x => x.id !== b.dataset.delAw); renderAboutSections(); populateProfileAdmin(); await saveCollectionKey('siteConfig', siteConfig); showToast('已刪除榮譽');
+                }));
             }
 
             document.getElementById('adminAboutForm').addEventListener('submit', async (e) => {
@@ -2196,24 +2279,44 @@
             });
             document.getElementById('adminStatusForm').addEventListener('submit', async (e) => {
                 e.preventDefault();
+                const editId = document.getElementById('stEditId').value.trim();
                 const d = new Date(), defDate = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
-                siteConfig.statusUpdates.unshift({ id: `st-${Date.now()}`, date: document.getElementById('stDate').value.trim() || defDate, location: document.getElementById('stLocation').value.trim(), content: document.getElementById('stContent').value.trim(), photo: document.getElementById('stPhotoUrl').value.trim(), videoUrl: document.getElementById('stVideoUrl').value.trim() });
-                e.target.reset(); renderAboutSections(); populateProfileAdmin(); await saveCollectionKey('siteConfig', siteConfig); showToast('已發佈狀態更新');
+                const item = { id: editId || `st-${Date.now()}`, date: document.getElementById('stDate').value.trim() || defDate, location: document.getElementById('stLocation').value.trim(), content: document.getElementById('stContent').value.trim(), photo: document.getElementById('stPhotoUrl').value.trim(), videoUrl: document.getElementById('stVideoUrl').value.trim() };
+                const idx = editId ? siteConfig.statusUpdates.findIndex(x => x.id === editId) : -1;
+                if (idx >= 0) siteConfig.statusUpdates[idx] = item; else siteConfig.statusUpdates.unshift(item);
+                setInlineEditMode('adminStatusForm', 'stEditId', 'stSubmitBtn', 'stCancelBtn', '+ 發佈狀態', false);
+                renderAboutSections(); populateProfileAdmin(); await saveCollectionKey('siteConfig', siteConfig);
+                showToast(idx >= 0 ? '已更新個人狀態！' : '已發佈狀態更新');
             });
             document.getElementById('adminExpForm').addEventListener('submit', async (e) => {
                 e.preventDefault();
-                siteConfig.experiences.unshift({ id: `exp-${Date.now()}`, period: document.getElementById('expPeriod').value.trim(), role: document.getElementById('expRole').value.trim(), org: document.getElementById('expOrg').value.trim(), desc: document.getElementById('expDesc').value.trim() });
-                e.target.reset(); renderAboutSections(); populateProfileAdmin(); await saveCollectionKey('siteConfig', siteConfig); showToast('已新增經歷');
+                const editId = document.getElementById('expEditId').value.trim();
+                const item = { id: editId || `exp-${Date.now()}`, period: document.getElementById('expPeriod').value.trim(), role: document.getElementById('expRole').value.trim(), org: document.getElementById('expOrg').value.trim(), desc: document.getElementById('expDesc').value.trim() };
+                const idx = editId ? siteConfig.experiences.findIndex(x => x.id === editId) : -1;
+                if (idx >= 0) siteConfig.experiences[idx] = item; else siteConfig.experiences.unshift(item);
+                setInlineEditMode('adminExpForm', 'expEditId', 'expSubmitBtn', 'expCancelBtn', '+ 新增經歷', false);
+                renderAboutSections(); populateProfileAdmin(); await saveCollectionKey('siteConfig', siteConfig);
+                showToast(idx >= 0 ? '已更新工作經歷！' : '已新增經歷');
             });
             document.getElementById('adminGearForm').addEventListener('submit', async (e) => {
                 e.preventDefault();
-                siteConfig.gearList.push({ id: `g-${Date.now()}`, category: document.getElementById('gearCategory').value, name: document.getElementById('gearName').value.trim(), note: document.getElementById('gearNote').value.trim() });
-                e.target.reset(); renderAboutSections(); populateProfileAdmin(); await saveCollectionKey('siteConfig', siteConfig); showToast('已新增項目');
+                const editId = document.getElementById('gearEditId').value.trim();
+                const item = { id: editId || `g-${Date.now()}`, category: document.getElementById('gearCategory').value, name: document.getElementById('gearName').value.trim(), note: document.getElementById('gearNote').value.trim() };
+                const idx = editId ? siteConfig.gearList.findIndex(x => x.id === editId) : -1;
+                if (idx >= 0) siteConfig.gearList[idx] = item; else siteConfig.gearList.push(item);
+                setInlineEditMode('adminGearForm', 'gearEditId', 'gearSubmitBtn', 'gearCancelBtn', '+ 新增', false);
+                renderAboutSections(); populateProfileAdmin(); await saveCollectionKey('siteConfig', siteConfig);
+                showToast(idx >= 0 ? '已更新器材／背景項目！' : '已新增項目');
             });
             document.getElementById('adminAwardForm').addEventListener('submit', async (e) => {
                 e.preventDefault();
-                siteConfig.awards.unshift({ id: `aw-${Date.now()}`, year: document.getElementById('awYear').value.trim(), title: document.getElementById('awTitle').value.trim(), org: document.getElementById('awOrg').value.trim(), work: document.getElementById('awWork').value.trim(), photo: document.getElementById('awPhotoUrl').value.trim() });
-                e.target.reset(); renderAboutSections(); populateProfileAdmin(); await saveCollectionKey('siteConfig', siteConfig); showToast('已新增榮譽');
+                const editId = document.getElementById('awEditId').value.trim();
+                const item = { id: editId || `aw-${Date.now()}`, year: document.getElementById('awYear').value.trim(), title: document.getElementById('awTitle').value.trim(), org: document.getElementById('awOrg').value.trim(), work: document.getElementById('awWork').value.trim(), photo: document.getElementById('awPhotoUrl').value.trim() };
+                const idx = editId ? siteConfig.awards.findIndex(x => x.id === editId) : -1;
+                if (idx >= 0) siteConfig.awards[idx] = item; else siteConfig.awards.unshift(item);
+                setInlineEditMode('adminAwardForm', 'awEditId', 'awSubmitBtn', 'awCancelBtn', '+ 新增', false);
+                renderAboutSections(); populateProfileAdmin(); await saveCollectionKey('siteConfig', siteConfig);
+                showToast(idx >= 0 ? '已更新獎狀／榮譽！' : '已新增榮譽');
             });
 
             // 作品 CRUD
