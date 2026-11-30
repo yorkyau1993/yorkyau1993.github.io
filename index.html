@@ -1361,23 +1361,7 @@
 
             function getShareUrl(route = '') {
                 const base = `${window.location.origin}${window.location.pathname}`;
-                const targetUrl = route ? `${base}#/${route}` : base;
-                const gasUrl = (siteConfig?.gasUrl || DEFAULT_GAS_URL || '').trim();
-                const isHttp = /^https?:\/\//i.test(base) && !/localhost|127\.0\.0\.1/i.test(base);
-                if (route && gasUrl && isHttp) {
-                    const [pageType, itemId] = route.split('/');
-                    const typeMap = {
-                        'project-detail': 'project',
-                        'commentary-detail': 'commentary',
-                        'podcast-detail': 'podcast',
-                        'creative-detail': 'creative'
-                    };
-                    const t = typeMap[pageType];
-                    if (t && itemId) {
-                        return `${gasUrl}?action=share&type=${encodeURIComponent(t)}&id=${encodeURIComponent(itemId)}&redirect=${encodeURIComponent(targetUrl)}`;
-                    }
-                }
-                return targetUrl;
+                return route ? `${base}#/${route}` : base;
             }
 
             /* 影片解析器（支援 YouTube 各種網址與 Facebook 影片） */
