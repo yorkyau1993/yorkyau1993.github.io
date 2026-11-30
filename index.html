@@ -5,13 +5,15 @@
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>YORK | 黃天佑 新聞與紀實作品網</title>
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="YORK | 黃天佑 新聞與紀實作品網">
     <meta id="ogTitleMeta" property="og:title" content="YORK | 黃天佑 新聞與紀實作品網">
     <meta id="ogDescMeta" property="og:description" content="先做再說，能用就用，不能用當資料帶。黃天佑 YORK 新聞攝影、突發現場直播、粵語廣播與紀實作品平台。">
-    <meta id="ogImageMeta" property="og:image" content="">
+    <meta id="ogImageMeta" property="og:image" content="https://i.ytimg.com/vi/3il_1LbczuA/maxresdefault.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <meta id="twTitleMeta" name="twitter:title" content="YORK | 黃天佑 新聞與紀實作品網">
     <meta id="twDescMeta" name="twitter:description" content="先做再說，能用就用，不能用當資料帶。黃天佑 YORK 新聞攝影、突發現場直播、粵語廣播與紀實作品平台。">
-    <meta id="twImageMeta" name="twitter:image" content="">
+    <meta id="twImageMeta" name="twitter:image" content="https://i.ytimg.com/vi/3il_1LbczuA/maxresdefault.jpg">
     <link id="siteFavicon" rel="icon" href="">
 
     <!-- Google Fonts: Inter + 思源宋體 + 思源黑體 (含 900 特粗體) + JetBrains Mono -->
@@ -130,10 +132,7 @@
                 </span>
                 <div class="min-w-0">
                     <div id="headerSiteTitle" class="font-serif font-bold text-sm sm:text-base tracking-tight text-editorial-ink truncate group-hover:text-broadcast-red transition-colors">YORK | 黃天佑 新聞與紀實作品網</div>
-                    <div class="flex items-center gap-1.5 text-[11px] font-mono text-editorial-slate">
-                        <span id="cloudStatusDot" class="w-2 h-2 rounded-full bg-amber-400 inline-block"></span>
-                        <span id="cloudStatusText">連線檢查中...</span>
-                    </div>
+                    <div class="text-[11px] font-mono text-editorial-slate truncate">PHOTOJOURNALISM · BROADCAST · ARCHIVE</div>
                 </div>
             </button>
 
@@ -145,16 +144,24 @@
                 <button type="button" data-nav="podcast" class="nav-link px-3 py-2 rounded-xl transition-colors">Podcast</button>
                 <button type="button" data-nav="creative" class="nav-link px-3 py-2 rounded-xl transition-colors">非新聞作品集</button>
                 <button type="button" data-nav="contact" class="nav-link px-3 py-2 rounded-xl transition-colors">聯絡支持</button>
+                <button id="openAdminBtn" type="button" class="ml-2 px-3 py-1.5 rounded-xl border border-editorial-border hover:border-editorial-ink text-xs font-mono text-editorial-slate hover:text-editorial-ink transition-colors">管理後台</button>
             </nav>
 
-            <!-- 右側後台入口與手機選單按鈕 -->
-            <div class="flex items-center gap-2 shrink-0">
-                <button id="openAdminBtn" type="button" class="px-3 py-1.5 rounded-xl bg-editorial-ink hover:bg-broadcast-red text-white text-xs font-medium transition-colors">
-                    後台管理
-                </button>
-                <button id="mobileMenuBtn" type="button" aria-label="開啟選單" class="lg:hidden p-2 rounded-xl border border-editorial-border bg-white text-editorial-ink">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-                </button>
+            <!-- 手機版漢堡選單鈕 -->
+            <button id="mobileMenuBtn" type="button" class="lg:hidden px-3 py-2 rounded-xl border border-editorial-border text-xs font-bold">
+                選單
+            </button>
+        </div>
+            <!-- 代表影音快覽（支援自選多支現場報導與節目精選影片） -->
+            <div id="heroVideoSection" class="hidden bg-white rounded-3xl border border-editorial-border p-6 sm:p-8 shadow-sm space-y-5">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <span class="text-xs font-mono text-broadcast-red font-bold uppercase tracking-wider">FEATURED REEL</span>
+                        <h2 class="font-serif text-lg sm:text-xl font-bold mt-0.5">代表現場報導與節目精選</h2>
+                    </div>
+                    <span id="heroVideoCountBadge" class="text-xs font-mono text-editorial-slate"></span>
+                </div>
+                <div id="heroVideoContainer" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
             </div>
         </div>
 
@@ -636,8 +643,14 @@
             <div id="adminDashboard" class="hidden space-y-6">
                 <div class="bg-white rounded-2xl border border-editorial-border p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
                     <div>
-                        <h1 class="font-serif text-xl font-bold">YORK 網站內容與雲端管理後台</h1>
-                        <p class="text-xs text-editorial-slate">所有儲存皆會同步至本機與 Google Apps Script 試算表資料庫。</p>
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <h1 class="font-serif text-xl font-bold">YORK 網站內容與雲端管理後台</h1>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-editorial-bg border border-editorial-border text-[11px] font-mono text-editorial-slate">
+                                <span id="cloudStatusDot" class="w-2 h-2 rounded-full bg-amber-400 inline-block"></span>
+                                <span id="cloudStatusText">連線檢查中...</span>
+                            </span>
+                        </div>
+                        <p class="text-xs text-editorial-slate mt-1">所有儲存皆會同步至本機與 Google Apps Script 試算表資料庫。</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
                         <button id="pushAllGasBtn" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium">
@@ -820,15 +833,15 @@
                             </div>
                         </div>
 
-                        <!-- GAS 雲端資料庫、ImgBB 與管理密碼 -->
+                        <!-- 雲端連線與後台安全密碼 -->
                         <div class="space-y-4">
-                            <h2 class="font-serif text-base font-bold border-b border-editorial-border pb-2">雲端連線（GAS + ImgBB）與管理密碼</h2>
+                            <h2 class="font-serif text-base font-bold border-b border-editorial-border pb-2">Google Apps Script 資料庫與 ImgBB 圖床設定</h2>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div class="sm:col-span-2">
-                                    <label class="block text-xs font-medium mb-1">Google Apps Script (GAS) 網頁應用程式網址</label>
+                                    <label class="block text-xs font-medium mb-1">Google Apps Script Web App 網址 (GAS URL)</label>
                                     <div class="flex gap-2">
-                                        <input id="cfgGasUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 px-3 py-2 rounded-lg bg-editorial-bg border border-editorial-border text-xs font-mono">
-                                        <button id="testGasBtn" type="button" class="px-3.5 py-2 rounded-lg bg-editorial-ink text-white text-xs font-medium shrink-0">測試 GAS 連線</button>
+                                        <input id="cfgGasUrl" type="text" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 px-3 py-2 rounded-lg bg-editorial-bg border border-editorial-border text-xs font-mono">
+                                        <button id="testGasBtn" type="button" class="px-3.5 py-2 rounded-lg bg-editorial-ink text-white text-xs font-medium shrink-0">測試連線</button>
                                     </div>
                                 </div>
                                 <div>
@@ -836,14 +849,85 @@
                                     <input id="cfgImgbbKey" type="text" class="w-full px-3 py-2 rounded-lg bg-editorial-bg border border-editorial-border text-xs font-mono">
                                 </div>
                                 <div>
-                                    <label class="block text-xs font-medium mb-1">修改管理員密碼</label>
+                                    <label class="block text-xs font-medium mb-1">管理後台登入密碼</label>
                                     <input id="cfgAdminPasscode" type="text" class="w-full px-3 py-2 rounded-lg bg-editorial-bg border border-editorial-border text-xs font-mono">
                                 </div>
                             </div>
                         </div>
 
                         <div class="flex justify-end">
-                            <button type="submit" class="px-6 py-2.5 rounded-xl bg-broadcast-red hover:bg-broadcast-darkRed text-white text-sm font-medium shadow-sm">儲存介面、字體與雲端設定</button>
+                            <button type="submit" class="px-6 py-2.5 rounded-xl bg-broadcast-red text-white text-xs sm:text-sm font-bold shadow-sm">儲存介面、字體、頁尾與雲端設定</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- 分頁 2: 個人介紹 / 履歷器材獎狀（支援全部單項修改） -->
+                <div id="admin-tab-profile" class="admin-panel hidden space-y-6">
+                    <!-- 個人簡介與主視覺 -->
+                    <form id="adminHeroForm" class="bg-white rounded-3xl border border-editorial-border p-6 sm:p-8 shadow-sm space-y-4">
+                        <h2 class="font-serif text-lg font-bold border-b border-editorial-border pb-2">個人介紹主視覺與大頭照</h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-medium mb-1">頂部標籤文字</label>
+                                <input id="cfgHeroEyebrow" type="text" class="w-full px-3 py-2 rounded-lg bg-editorial-bg border border-editorial-border text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium mb-1">主標題</label>
+                                <input id="cfgHeroTitle" type="text" class="w-full px-3 py-2 rounded-lg bg-editorial-bg border border-editorial-border text-sm">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-medium mb-1">個人座右銘</label>
+                                <input id="cfgHeroMotto" type="text" class="w-full px-3 py-2 rounded-lg bg-editorial-bg border border-editorial-border text-sm">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-medium mb-1">個人自傳與專業簡介</label>
+                                <textarea id="cfgHeroBio" rows="4" class="w-full px-3 py-2 rounded-lg bg-editorial-bg border border-editorial-border text-sm"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium mb-1">觀景窗右上角標示</label>
+                                <input id="cfgHeroCamTop" type="text" class="w-full px-3 py-2 rounded-lg bg-editorial-bg border border-editorial-border text-xs font-mono">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium mb-1">觀景窗右下角標示</label>
+                                <input id="cfgHeroCamBottom" type="text" class="w-full px-3 py-2 rounded-lg bg-editorial-bg border border-editorial-border text-xs font-mono">
+                            </div>
+                            <div class="sm:col-span-2 flex flex-col sm:flex-row items-start sm:items-center gap-4 p-4 rounded-xl bg-editorial-bg/60 border border-editorial-border">
+                                <div class="w-28 aspect-[4/3] rounded-lg bg-editorial-ink overflow-hidden flex items-center justify-center shrink-0">
+                                    <img id="cfgHeroPhotoPreview" src="" alt="Hero" class="hidden w-full h-full object-cover">
+                                    <span id="cfgHeroPhotoEmpty" class="text-[11px] text-neutral-400">未上傳照片</span>
+                                </div>
+                                <div class="flex-1 w-full space-y-2">
+                                    <div class="flex gap-2">
+                                        <label class="px-3 py-1.5 rounded-lg bg-white border border-editorial-border text-xs font-medium cursor-pointer"><span>上載記者形象照</span><input id="cfgHeroPhotoFile" type="file" accept="image/*" class="hidden"></label>
+                                        <button id="clearHeroPhotoBtn" type="button" class="text-xs text-broadcast-red hover:underline">移除照片</button>
+                                    </div>
+                                    <input id="cfgHeroPhotoUrl" type="text" placeholder="或貼上形象照網址" class="w-full px-3 py-1.5 rounded-lg bg-white border border-editorial-border text-xs font-mono">
+                                </div>
+                            </div>
+                            <div class="sm:col-span-2 p-4 rounded-2xl bg-editorial-bg/60 border border-editorial-border space-y-3">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <div>
+                                        <h3 class="font-serif font-bold text-sm text-editorial-ink">代表現場報導與節目精選（可自選多支影片）</h3>
+                                        <p class="text-[11px] text-editorial-slate">可從現有作品庫挑選，或直接輸入 YouTube / Facebook 影片連結加入首頁精選。</p>
+                                    </div>
+                                </div>
+                                <div class="flex flex-col sm:flex-row gap-2">
+                                    <select id="featVideoPicker" class="flex-1 px-3 py-2 rounded-lg bg-white border border-editorial-border text-xs">
+                                        <option value="">— 從現有作品庫挑選影片加入精選 —</option>
+                                    </select>
+                                    <button id="addPickedFeatVideoBtn" type="button" class="px-3.5 py-2 rounded-lg bg-editorial-ink text-white text-xs font-medium shrink-0">+ 加入選取影片</button>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 pt-1">
+                                    <input id="customFeatVideoTag" type="text" placeholder="標籤，如：獨家直擊" class="sm:col-span-3 px-3 py-2 rounded-lg bg-white border border-editorial-border text-xs">
+                                    <input id="customFeatVideoTitle" type="text" placeholder="自訂影片標題" class="sm:col-span-4 px-3 py-2 rounded-lg bg-white border border-editorial-border text-xs">
+                                    <input id="customFeatVideoUrl" type="text" placeholder="YouTube / FB 影片網址" class="sm:col-span-3 px-3 py-2 rounded-lg bg-white border border-editorial-border text-xs font-mono">
+                                    <button id="addCustomFeatVideoBtn" type="button" class="sm:col-span-2 px-3 py-2 rounded-lg bg-white border border-editorial-border hover:border-editorial-ink text-xs font-medium">+ 新增網址</button>
+                                </div>
+                                <div id="adminFeaturedVideosList" class="space-y-2"></div>
+                            </div>
+                        </div>
+                        <div class="flex justify-end">
+                            <button type="submit" class="px-5 py-2.5 rounded-xl bg-broadcast-red text-white text-xs sm:text-sm font-medium">儲存個人介紹與精選影片</button>
                         </div>
                     </form>
                 </div>
@@ -1340,7 +1424,23 @@
 
             function getShareUrl(route = '') {
                 const base = `${window.location.origin}${window.location.pathname}`;
-                return route ? `${base}#/${route}` : base;
+                const targetUrl = route ? `${base}#/${route}` : base;
+                const gasUrl = (siteConfig?.gasUrl || DEFAULT_GAS_URL || '').trim();
+                const isHttp = /^https?:\/\//i.test(base) && !/localhost|127\.0\.0\.1/i.test(base);
+                if (route && gasUrl && isHttp) {
+                    const [pageType, itemId] = route.split('/');
+                    const typeMap = {
+                        'project-detail': 'project',
+                        'commentary-detail': 'commentary',
+                        'podcast-detail': 'podcast',
+                        'creative-detail': 'creative'
+                    };
+                    const t = typeMap[pageType];
+                    if (t && itemId) {
+                        return `${gasUrl}?action=share&type=${encodeURIComponent(t)}&id=${encodeURIComponent(itemId)}&redirect=${encodeURIComponent(targetUrl)}`;
+                    }
+                }
+                return targetUrl;
             }
 
             /* 影片解析器（支援 YouTube 各種網址與 Facebook 影片） */
@@ -1454,6 +1554,18 @@
                 heroPhoto: '',
                 ogImage: 'https://i.ytimg.com/vi/3il_1LbczuA/maxresdefault.jpg',
                 heroVideoUrl: 'https://www.youtube.com/watch?v=3il_1LbczuA',
+                featuredVideos: [
+                    {
+                        title: '0403 花蓮強震太魯閣搜救現場直擊：砂卡礑步道搶救失聯民眾',
+                        tag: '0403 花蓮強震',
+                        url: 'https://www.youtube.com/watch?v=3il_1LbczuA'
+                    },
+                    {
+                        title: '鳳凰重創明利部落 大水退不了對外路斷「如孤島」',
+                        tag: '災難現場獨家',
+                        url: 'https://www.youtube.com/watch?v=jq7Oe0vMAJo'
+                    }
+                ],
                 podcastChannelPlayer: '',
                 shareCard: {
                     theme: 'dark-red',
@@ -2018,24 +2130,42 @@
                 document.getElementById('heroTitle').textContent = siteConfig.heroTitle || defaultSiteConfig.heroTitle;
                 document.getElementById('heroMotto').textContent = siteConfig.heroMotto || defaultSiteConfig.heroMotto;
                 document.getElementById('heroBio').textContent = siteConfig.heroBio || defaultSiteConfig.heroBio;
-                document.getElementById('heroCamTopRight').textContent = siteConfig.heroCamTop || '新聞攝影 · 現場直播';
-                document.getElementById('heroCamBottomRight').textContent = siteConfig.heroCamBottom || '粵 / 國 / 英 三語';
+                document.getElementById('heroCamTopRight').textContent = siteConfig.heroCamTop || defaultSiteConfig.heroCamTop;
+                document.getElementById('heroCamBottomRight').textContent = siteConfig.heroCamBottom || defaultSiteConfig.heroCamBottom;
 
-                const heroImg = document.getElementById('heroPhotoImg');
-                const heroPh = document.getElementById('heroPhotoPlaceholder');
-                if (siteConfig.heroPhoto) {
-                    heroImg.src = siteConfig.heroPhoto;
-                    heroImg.classList.remove('hidden');
-                    heroPh.classList.add('hidden');
+                const hPhoto = (siteConfig.heroPhoto || '').trim();
+                const hpImg = document.getElementById('heroPhotoImg');
+                const hpPh = document.getElementById('heroPhotoPlaceholder');
+                if (hPhoto) {
+                    hpImg.src = hPhoto;
+                    hpImg.classList.remove('hidden');
+                    hpPh.classList.add('hidden');
                 } else {
-                    heroImg.classList.add('hidden');
-                    heroPh.classList.remove('hidden');
+                    hpImg.classList.add('hidden');
+                    hpPh.classList.remove('hidden');
                 }
 
+                if (!Array.isArray(siteConfig.featuredVideos)) {
+                    siteConfig.featuredVideos = siteConfig.heroVideoUrl
+                        ? [{ title: '代表現場報導與節目精選', tag: 'FEATURED', url: siteConfig.heroVideoUrl }]
+                        : [];
+                }
                 const hvSec = document.getElementById('heroVideoSection');
                 const hvCon = document.getElementById('heroVideoContainer');
-                if (siteConfig.heroVideoUrl) {
-                    hvCon.innerHTML = buildVideoEmbedHtml(siteConfig.heroVideoUrl);
+                const hvBadge = document.getElementById('heroVideoCountBadge');
+                const featList = siteConfig.featuredVideos.filter(v => v && v.url);
+                if (featList.length > 0) {
+                    hvCon.className = featList.length === 1 ? 'grid grid-cols-1 gap-6' : 'grid grid-cols-1 md:grid-cols-2 gap-6';
+                    if (hvBadge) hvBadge.textContent = `${featList.length} 支精選報導`;
+                    hvCon.innerHTML = featList.map(v => `
+                        <div class="space-y-2.5 flex flex-col">
+                            ${buildVideoEmbedHtml(v.url)}
+                            <div class="space-y-1 pt-0.5">
+                                ${v.tag ? `<span class="inline-block px-2 py-0.5 rounded bg-red-50 text-broadcast-red text-[11px] font-mono font-bold">${escapeHtml(v.tag)}</span>` : ''}
+                                ${v.title ? `<h3 class="font-serif font-bold text-sm sm:text-base text-editorial-ink leading-snug">${escapeHtml(v.title)}</h3>` : ''}
+                            </div>
+                        </div>
+                    `).join('');
                     hvSec.classList.remove('hidden');
                 } else {
                     hvCon.innerHTML = '';
@@ -3063,6 +3193,98 @@
             });
 
             /* 個人介紹 / 狀態 / 經歷 / 器材 / 獎狀（全部支援單項修改） */
+            function renderFeaturedVideosAdmin() {
+                if (!Array.isArray(siteConfig.featuredVideos)) siteConfig.featuredVideos = [];
+                const picker = document.getElementById('featVideoPicker');
+                const candidates = [];
+                (projectsData || []).forEach(p => {
+                    if (p.videoUrl && /youtube\.com|youtu\.be|facebook\.com|fb\.watch/i.test(p.videoUrl)) {
+                        candidates.push({ title: p.title, tag: p.tag || '新聞報導', url: p.videoUrl });
+                    }
+                });
+                (commentaryData || []).forEach(c => {
+                    if (c.videoUrl) candidates.push({ title: c.title, tag: c.topic || '時事評論', url: c.videoUrl });
+                });
+                (podcastData || []).forEach(p => {
+                    if (p.videoUrl) candidates.push({ title: p.title, tag: p.epNumber || 'Podcast', url: p.videoUrl });
+                });
+                (creativeData || []).forEach(c => {
+                    if (c.videoUrl && /youtube\.com|youtu\.be|facebook\.com|fb\.watch/i.test(c.videoUrl)) {
+                        candidates.push({ title: c.title, tag: c.category || '作品集', url: c.videoUrl });
+                    }
+                });
+
+                picker.innerHTML = `<option value="">— 從現有作品庫挑選影片加入精選（共 ${candidates.length} 支可用）—</option>` +
+                    candidates.map((item, idx) => `<option value="${idx}">【${escapeHtml(item.tag)}】${escapeHtml(item.title)}</option>`).join('');
+                picker._candidates = candidates;
+
+                const listEl = document.getElementById('adminFeaturedVideosList');
+                if (!siteConfig.featuredVideos.length) {
+                    listEl.innerHTML = `<div class="text-xs text-editorial-slate py-2">尚未選擇任何首頁精選影片。</div>`;
+                    return;
+                }
+                listEl.innerHTML = siteConfig.featuredVideos.map((v, idx) => `
+                    <div class="p-3 rounded-xl bg-white border border-editorial-border flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5 text-[11px] font-mono">
+                                <span class="px-1.5 py-0.5 rounded bg-editorial-ink text-white font-bold">#${idx + 1}</span>
+                                <span class="text-broadcast-red font-bold">${escapeHtml(v.tag || '精選')}</span>
+                            </div>
+                            <div class="font-bold text-xs sm:text-sm truncate mt-0.5">${escapeHtml(v.title || v.url)}</div>
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0">
+                            <button type="button" data-fv-up="${idx}" class="px-2 py-1 rounded border border-editorial-border text-xs" ${idx === 0 ? 'disabled opacity-40' : ''}>↑</button>
+                            <button type="button" data-fv-down="${idx}" class="px-2 py-1 rounded border border-editorial-border text-xs" ${idx === siteConfig.featuredVideos.length - 1 ? 'disabled opacity-40' : ''}>↓</button>
+                            <button type="button" data-fv-del="${idx}" class="px-2.5 py-1 rounded border border-red-200 text-broadcast-red text-xs">移除</button>
+                        </div>
+                    </div>
+                `).join('');
+
+                listEl.querySelectorAll('[data-fv-up]').forEach(b => b.addEventListener('click', () => {
+                    const i = Number(b.dataset.fvUp);
+                    if (i <= 0) return;
+                    [siteConfig.featuredVideos[i - 1], siteConfig.featuredVideos[i]] = [siteConfig.featuredVideos[i], siteConfig.featuredVideos[i - 1]];
+                    renderFeaturedVideosAdmin();
+                }));
+                listEl.querySelectorAll('[data-fv-down]').forEach(b => b.addEventListener('click', () => {
+                    const i = Number(b.dataset.fvDown);
+                    if (i >= siteConfig.featuredVideos.length - 1) return;
+                    [siteConfig.featuredVideos[i + 1], siteConfig.featuredVideos[i]] = [siteConfig.featuredVideos[i], siteConfig.featuredVideos[i + 1]];
+                    renderFeaturedVideosAdmin();
+                }));
+                listEl.querySelectorAll('[data-fv-del]').forEach(b => b.addEventListener('click', () => {
+                    siteConfig.featuredVideos.splice(Number(b.dataset.fvDel), 1);
+                    renderFeaturedVideosAdmin();
+                }));
+            }
+
+            document.getElementById('addPickedFeatVideoBtn').addEventListener('click', () => {
+                const picker = document.getElementById('featVideoPicker');
+                const idx = picker.value;
+                if (idx === '' || !picker._candidates) return showToast('請先從下拉選單選擇一支影片');
+                const chosen = picker._candidates[Number(idx)];
+                if (!chosen) return;
+                if (!Array.isArray(siteConfig.featuredVideos)) siteConfig.featuredVideos = [];
+                siteConfig.featuredVideos.push({ ...chosen });
+                picker.value = '';
+                renderFeaturedVideosAdmin();
+                showToast('已加入精選清單（請記得按下方儲存按鈕）');
+            });
+
+            document.getElementById('addCustomFeatVideoBtn').addEventListener('click', () => {
+                const url = document.getElementById('customFeatVideoUrl').value.trim();
+                if (!url) return showToast('請輸入 YouTube 或 Facebook 影片連結');
+                const title = document.getElementById('customFeatVideoTitle').value.trim() || '現場報導精選';
+                const tag = document.getElementById('customFeatVideoTag').value.trim() || '現場報導';
+                if (!Array.isArray(siteConfig.featuredVideos)) siteConfig.featuredVideos = [];
+                siteConfig.featuredVideos.push({ title, tag, url });
+                document.getElementById('customFeatVideoUrl').value = '';
+                document.getElementById('customFeatVideoTitle').value = '';
+                document.getElementById('customFeatVideoTag').value = '';
+                renderFeaturedVideosAdmin();
+                showToast('已加入自訂精選影片（請記得按下方儲存按鈕）');
+            });
+
             function populateProfileAdmin() {
                 document.getElementById('cfgHeroEyebrow').value = siteConfig.heroEyebrow || '';
                 document.getElementById('cfgHeroTitle').value = siteConfig.heroTitle || '';
@@ -3072,13 +3294,13 @@
                 document.getElementById('cfgHeroCamBottom').value = siteConfig.heroCamBottom || '';
                 document.getElementById('cfgHeroPhotoUrl').value = siteConfig.heroPhoto || '';
                 setImgPrev('cfgHeroPhotoPreview', 'cfgHeroPhotoEmpty', siteConfig.heroPhoto || '');
-                document.getElementById('cfgHeroVideoUrl').value = siteConfig.heroVideoUrl || '';
+                renderFeaturedVideosAdmin();
 
-                // 狀態列表
+                // 個人時間狀態列
                 const stEl = document.getElementById('adminStatusList');
-                stEl.innerHTML = (siteConfig.statuses || []).map((s, i) => `
+                stEl.innerHTML = (siteConfig.statuses || []).map((st, i) => `
                     <div class="p-3 rounded-xl border border-editorial-border bg-editorial-bg/40 flex items-center justify-between gap-2">
-                        <div class="min-w-0"><span class="text-xs font-mono text-broadcast-red font-bold">${escapeHtml(s.date)} · ${escapeHtml(s.badge)}</span><div class="font-bold text-xs sm:text-sm truncate">${escapeHtml(s.title)}</div></div>
+                        <div class="min-w-0"><span class="text-xs font-mono text-broadcast-red font-bold">${escapeHtml(st.badge)}</span> · <span class="text-xs font-mono text-editorial-slate">${escapeHtml(st.date)}</span><div class="font-bold text-xs sm:text-sm truncate">${escapeHtml(st.title)}</div></div>
                         <div class="flex gap-1.5 shrink-0">
                             <button type="button" data-est="${i}" class="px-2.5 py-1 rounded-lg bg-white border border-editorial-border text-xs">編輯</button>
                             <button type="button" data-dst="${i}" class="px-2.5 py-1 rounded-lg bg-white border border-red-200 text-broadcast-red text-xs">刪除</button>
@@ -3087,15 +3309,15 @@
                 `).join('');
                 stEl.querySelectorAll('[data-est]').forEach(b => b.addEventListener('click', () => {
                     const idx = Number(b.dataset.est);
-                    const s = siteConfig.statuses[idx];
-                    if (!s) return;
+                    const st = siteConfig.statuses[idx];
+                    if (!st) return;
                     document.getElementById('stEditIdx').value = String(idx);
-                    document.getElementById('stDate').value = s.date || '';
-                    document.getElementById('stBadge').value = s.badge || '';
-                    document.getElementById('stTitle').value = s.title || '';
-                    document.getElementById('stDetail').value = s.detail || '';
-                    document.getElementById('stPhotoUrl').value = s.photo || '';
-                    document.getElementById('stVideoUrl').value = s.videoUrl || '';
+                    document.getElementById('stDate').value = st.date || '';
+                    document.getElementById('stBadge').value = st.badge || '';
+                    document.getElementById('stTitle').value = st.title || '';
+                    document.getElementById('stDetail').value = st.detail || '';
+                    document.getElementById('stPhotoUrl').value = st.photo || '';
+                    document.getElementById('stVideoUrl').value = st.videoUrl || '';
                     document.getElementById('stSubmitBtn').textContent = '儲存修改';
                     document.getElementById('stSubmitBtn').className = 'px-4 py-2 rounded-lg bg-broadcast-red text-white text-xs font-bold';
                     document.getElementById('stCancelBtn').classList.remove('hidden');
@@ -3104,10 +3326,10 @@
                     siteConfig.statuses.splice(Number(b.dataset.dst), 1);
                     renderAboutSections(); populateProfileAdmin();
                     await saveCollectionKey('siteConfig', siteConfig);
-                    showToast('已刪除該筆動態');
+                    showToast('已刪除該項狀態動態');
                 }));
 
-                // 經歷列表
+                // 工作經驗列表
                 const expEl = document.getElementById('adminExpList');
                 expEl.innerHTML = (siteConfig.experiences || []).map((ex, i) => `
                     <div class="p-3 rounded-xl border border-editorial-border bg-editorial-bg/40 flex items-center justify-between gap-2">
@@ -3135,14 +3357,14 @@
                     siteConfig.experiences.splice(Number(b.dataset.dexp), 1);
                     renderAboutSections(); populateProfileAdmin();
                     await saveCollectionKey('siteConfig', siteConfig);
-                    showToast('已刪除該筆經歷');
+                    showToast('已刪除該項工作經驗');
                 }));
 
                 // 器材與專長列表
                 const gearEl = document.getElementById('adminGearList');
                 gearEl.innerHTML = (siteConfig.gear || []).map((g, i) => `
                     <div class="p-3 rounded-xl border border-editorial-border bg-editorial-bg/40 flex items-center justify-between gap-2">
-                        <div class="min-w-0"><span class="text-xs font-mono text-broadcast-red font-bold">${escapeHtml(g.category)}</span><div class="text-xs truncate">${escapeHtml(g.items)}</div></div>
+                        <div class="min-w-0"><span class="text-xs font-mono text-broadcast-red font-bold">${escapeHtml(g.category)}</span><div class="text-xs sm:text-sm truncate">${escapeHtml(g.items)}</div></div>
                         <div class="flex gap-1.5 shrink-0">
                             <button type="button" data-egear="${i}" class="px-2.5 py-1 rounded-lg bg-white border border-editorial-border text-xs">編輯</button>
                             <button type="button" data-dgear="${i}" class="px-2.5 py-1 rounded-lg bg-white border border-red-200 text-broadcast-red text-xs">刪除</button>
@@ -3154,13 +3376,14 @@
                     const g = siteConfig.gear[idx];
                     if (!g) return;
                     document.getElementById('gearEditIdx').value = String(idx);
-                    const sel = document.getElementById('gearCat');
-                    if (!Array.from(sel.options).some(o => o.value === g.category)) {
+                    const catSel = document.getElementById('gearCat');
+                    if (!Array.from(catSel.options).some(o => o.value === g.category)) {
                         const opt = document.createElement('option');
-                        opt.value = g.category; opt.textContent = g.category;
-                        sel.appendChild(opt);
+                        opt.value = g.category;
+                        opt.textContent = g.category;
+                        catSel.appendChild(opt);
                     }
-                    sel.value = g.category;
+                    catSel.value = g.category || '採訪與直播';
                     document.getElementById('gearItems').value = g.items || '';
                     document.getElementById('gearSubmitBtn').textContent = '儲存修改';
                     document.getElementById('gearSubmitBtn').className = 'px-4 py-2 rounded-lg bg-broadcast-red text-white text-xs font-bold';
@@ -3214,10 +3437,10 @@
                 siteConfig.heroCamTop = document.getElementById('cfgHeroCamTop').value.trim();
                 siteConfig.heroCamBottom = document.getElementById('cfgHeroCamBottom').value.trim();
                 siteConfig.heroPhoto = document.getElementById('cfgHeroPhotoUrl').value.trim();
-                siteConfig.heroVideoUrl = document.getElementById('cfgHeroVideoUrl').value.trim();
+                siteConfig.heroVideoUrl = (siteConfig.featuredVideos && siteConfig.featuredVideos[0]) ? siteConfig.featuredVideos[0].url : '';
                 applySiteConfig();
                 await saveCollectionKey('siteConfig', siteConfig);
-                showToast('已儲存個人介紹主視覺！');
+                showToast('已儲存個人介紹與首頁精選影片！');
             });
 
             function resetStForm() {
