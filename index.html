@@ -152,18 +152,6 @@
                 選單
             </button>
         </div>
-            <!-- 代表影音快覽（支援自選多支現場報導與節目精選影片） -->
-            <div id="heroVideoSection" class="hidden bg-white rounded-3xl border border-editorial-border p-6 sm:p-8 shadow-sm space-y-5">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <span class="text-xs font-mono text-broadcast-red font-bold uppercase tracking-wider">FEATURED REEL</span>
-                        <h2 class="font-serif text-lg sm:text-xl font-bold mt-0.5">代表現場報導與節目精選</h2>
-                    </div>
-                    <span id="heroVideoCountBadge" class="text-xs font-mono text-editorial-slate"></span>
-                </div>
-                <div id="heroVideoContainer" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
-            </div>
-        </div>
 
         <!-- 手機版下拉導覽列 -->
         <div id="mobileNavPanel" class="hidden lg:hidden border-t border-editorial-border bg-white px-4 py-3 space-y-1">
@@ -237,13 +225,16 @@
                 </div>
             </div>
 
-            <!-- 代表影音快覽（若首頁有設定影片） -->
-            <div id="heroVideoSection" class="hidden bg-white rounded-3xl border border-editorial-border p-6 sm:p-8 shadow-sm space-y-4">
+            <!-- 代表影音快覽（支援自選多支現場報導與節目精選影片，隨頁面正常捲動） -->
+            <div id="heroVideoSection" class="hidden bg-white rounded-3xl border border-editorial-border p-6 sm:p-8 shadow-sm space-y-5">
                 <div class="flex items-center justify-between">
-                    <h2 class="font-serif text-lg sm:text-xl font-bold">代表現場報導與節目精選</h2>
-                    <span class="text-xs font-mono text-editorial-slate">FEATURED REEL</span>
+                    <div>
+                        <span class="text-xs font-mono text-broadcast-red font-bold uppercase tracking-wider">FEATURED REEL</span>
+                        <h2 class="font-serif text-lg sm:text-xl font-bold mt-0.5">代表現場報導與節目精選</h2>
+                    </div>
+                    <span id="heroVideoCountBadge" class="text-xs font-mono text-editorial-slate"></span>
                 </div>
-                <div id="heroVideoContainer"></div>
+                <div id="heroVideoContainer" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
             </div>
 
             <!-- 個人時間狀態列 -->
@@ -928,60 +919,6 @@
                         </div>
                         <div class="flex justify-end">
                             <button type="submit" class="px-5 py-2.5 rounded-xl bg-broadcast-red text-white text-xs sm:text-sm font-medium">儲存個人介紹與精選影片</button>
-                        </div>
-                    </form>
-                </div>
-
-                <!-- 分頁 2: 個人介紹 / 履歷器材獎狀（支援全部單項修改） -->
-                <div id="admin-tab-profile" class="admin-panel hidden space-y-6">
-                    <!-- 個人簡介與主視覺 -->
-                    <form id="adminHeroForm" class="bg-white rounded-3xl border border-editorial-border p-6 sm:p-8 shadow-sm space-y-4">
-                        <h2 class="font-serif text-lg font-bold border-b border-editorial-border pb-2">個人介紹主視覺與大頭照</h2>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label class="block text-xs font-medium mb-1">頂部標籤文字</label>
-                                <input id="cfgHeroEyebrow" type="text" class="w-full px-3 py-2 rounded-lg bg-editorial-bg border border-editorial-border text-sm">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-medium mb-1">主標題</label>
-                                <input id="cfgHeroTitle" type="text" class="w-full px-3 py-2 rounded-lg bg-editorial-bg border border-editorial-border text-sm">
-                            </div>
-                            <div class="sm:col-span-2">
-                                <label class="block text-xs font-medium mb-1">個人座右銘</label>
-                                <input id="cfgHeroMotto" type="text" class="w-full px-3 py-2 rounded-lg bg-editorial-bg border border-editorial-border text-sm">
-                            </div>
-                            <div class="sm:col-span-2">
-                                <label class="block text-xs font-medium mb-1">個人自傳與專業簡介</label>
-                                <textarea id="cfgHeroBio" rows="4" class="w-full px-3 py-2 rounded-lg bg-editorial-bg border border-editorial-border text-sm"></textarea>
-                            </div>
-                            <div>
-                                <label class="block text-xs font-medium mb-1">觀景窗右上角標示</label>
-                                <input id="cfgHeroCamTop" type="text" class="w-full px-3 py-2 rounded-lg bg-editorial-bg border border-editorial-border text-xs font-mono">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-medium mb-1">觀景窗右下角標示</label>
-                                <input id="cfgHeroCamBottom" type="text" class="w-full px-3 py-2 rounded-lg bg-editorial-bg border border-editorial-border text-xs font-mono">
-                            </div>
-                            <div class="sm:col-span-2 flex flex-col sm:flex-row items-start sm:items-center gap-4 p-4 rounded-xl bg-editorial-bg/60 border border-editorial-border">
-                                <div class="w-28 aspect-[4/3] rounded-lg bg-editorial-ink overflow-hidden flex items-center justify-center shrink-0">
-                                    <img id="cfgHeroPhotoPreview" src="" alt="Hero" class="hidden w-full h-full object-cover">
-                                    <span id="cfgHeroPhotoEmpty" class="text-[11px] text-neutral-400">未上傳照片</span>
-                                </div>
-                                <div class="flex-1 w-full space-y-2">
-                                    <div class="flex gap-2">
-                                        <label class="px-3 py-1.5 rounded-lg bg-white border border-editorial-border text-xs font-medium cursor-pointer"><span>上載記者形象照</span><input id="cfgHeroPhotoFile" type="file" accept="image/*" class="hidden"></label>
-                                        <button id="clearHeroPhotoBtn" type="button" class="text-xs text-broadcast-red hover:underline">移除照片</button>
-                                    </div>
-                                    <input id="cfgHeroPhotoUrl" type="text" placeholder="或貼上形象照網址" class="w-full px-3 py-1.5 rounded-lg bg-white border border-editorial-border text-xs font-mono">
-                                </div>
-                            </div>
-                            <div class="sm:col-span-2">
-                                <label class="block text-xs font-medium mb-1">首頁精選影片網址（YouTube / Facebook，留空不顯示）</label>
-                                <input id="cfgHeroVideoUrl" type="text" placeholder="https://www.youtube.com/watch?v=..." class="w-full px-3 py-2 rounded-lg bg-editorial-bg border border-editorial-border text-xs font-mono">
-                            </div>
-                        </div>
-                        <div class="flex justify-end">
-                            <button type="submit" class="px-5 py-2.5 rounded-xl bg-broadcast-red text-white text-xs sm:text-sm font-medium">儲存個人介紹主視覺</button>
                         </div>
                     </form>
 
