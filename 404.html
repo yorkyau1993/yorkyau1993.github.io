@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <title>YORK | 黃天佑 新聞與紀實作品網</title>
+    <script>
+        (function () {
+            var path = window.location.pathname || '/';
+            var match = path.match(/^(.*?)(\/(?:about|projects|project-detail|commentary|commentary-detail|podcast|podcast-detail|creative|creative-detail|contact|admin)(?:\/[^/]+)?)\/?$/);
+            if (match) {
+                var base = match[1] ? (match[1] + '/') : '/';
+                var route = match[2].replace(/^\/+/, '');
+                window.location.replace(base + '?route=' + encodeURIComponent(route));
+            } else {
+                window.location.replace('/');
+            }
+        })();
+    </script>
+</head>
+<body></body>
+</html>
