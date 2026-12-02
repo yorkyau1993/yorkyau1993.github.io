@@ -140,7 +140,7 @@
             <nav class="hidden lg:flex items-center gap-1 text-sm font-medium">
                 <button type="button" data-nav="about" class="nav-link px-3 py-2 rounded-xl transition-colors">個人介紹</button>
                 <button type="button" data-nav="projects" class="nav-link px-3 py-2 rounded-xl transition-colors">作品進度</button>
-                <button type="button" data-nav="commentary" class="nav-link px-3 py-2 rounded-xl transition-colors">時事評論</button>
+                <button type="button" data-nav="commentary" class="nav-link px-3 py-2 rounded-xl transition-colors">採訪筆記</button>
                 <button type="button" data-nav="podcast" class="nav-link px-3 py-2 rounded-xl transition-colors">Podcast</button>
                 <button type="button" data-nav="creative" class="nav-link px-3 py-2 rounded-xl transition-colors">非新聞作品集</button>
                 <button type="button" data-nav="contact" class="nav-link px-3 py-2 rounded-xl transition-colors">聯絡支持</button>
@@ -157,7 +157,7 @@
         <div id="mobileNavPanel" class="hidden lg:hidden border-t border-editorial-border bg-white px-4 py-3 space-y-1">
             <button type="button" data-nav="about" class="nav-link block w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium">個人介紹</button>
             <button type="button" data-nav="projects" class="nav-link block w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium">作品進度</button>
-            <button type="button" data-nav="commentary" class="nav-link block w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium">時事評論</button>
+            <button type="button" data-nav="commentary" class="nav-link block w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium">採訪筆記</button>
             <button type="button" data-nav="podcast" class="nav-link block w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium">Podcast</button>
             <button type="button" data-nav="creative" class="nav-link block w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium">非新聞作品集</button>
             <button type="button" data-nav="contact" class="nav-link block w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium">聯絡支持</button>
@@ -184,7 +184,7 @@
                             「先做再說，能用就用，不能用當資料帶。」
                         </blockquote>
                         <p id="heroBio" class="text-sm sm:text-base text-editorial-slate leading-relaxed">
-                            黃天佑（YORK），具備電視新聞攝影採訪、政論節目第一線直播、央廣粵語節目主持與社群輿情編輯經驗。曾獨立挺進 0403 花蓮強震與馬太鞍溪水災現場、全天候追蹤重大司法與政治事件。同時具備電腦軟體應用與數位開發思維，結合實務經驗打造新聞作業優化工具。
+                            黃天佑（YORK），具備電視新聞攝影採訪、政論節目第一線直播、央廣粵語節目主持與社群輿情編輯經驗。曾獨立採訪 0403 花蓮強震、花蓮明利部落水災、柯文哲政治爭議事件與全台罷免運動。同時具備電腦軟體應用與數位開發思維，閒暇時致力於結合電腦科技與實務經驗，開發優化新聞作業流程的工具。
                         </p>
                         <div class="flex flex-wrap items-center gap-3 pt-1">
                             <button type="button" data-nav="projects" class="px-5 py-2.5 rounded-xl bg-broadcast-red hover:bg-broadcast-darkRed text-white text-sm font-medium transition-colors shadow-sm">
@@ -237,15 +237,29 @@
                 <div id="heroVideoContainer" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
             </div>
 
-            <!-- 個人時間狀態列 -->
+            <!-- 區塊 A：採訪現場（重點採訪經驗） -->
             <div class="space-y-4">
                 <div class="flex items-end justify-between">
                     <div>
-                        <span class="text-xs font-mono text-broadcast-red font-bold uppercase tracking-wider">FIELD LOG & STATUS</span>
-                        <h2 class="font-serif text-xl sm:text-2xl font-bold mt-0.5">採訪現場與近期動態</h2>
+                        <span class="text-xs font-mono text-broadcast-red font-bold uppercase tracking-wider">FIELD REPORTING HIGHLIGHTS</span>
+                        <h2 class="font-serif text-xl sm:text-2xl font-bold mt-0.5">採訪現場 · 重點採訪經驗</h2>
                     </div>
                 </div>
-                <div id="statusTimelineList" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+                <div id="fieldHighlightsList" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+            </div>
+
+            <!-- 區塊 B：近期動態（融合採訪筆記，取代舊時事評論） -->
+            <div class="space-y-4">
+                <div class="flex flex-wrap items-end justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-mono text-broadcast-red font-bold uppercase tracking-wider">RECENT UPDATES & FIELD NOTES</span>
+                        <h2 class="font-serif text-xl sm:text-2xl font-bold mt-0.5">近期動態與採訪筆記</h2>
+                    </div>
+                    <button type="button" data-nav="commentary" class="text-xs sm:text-sm font-bold text-editorial-ink hover:text-broadcast-red transition-colors">
+                        進入完整採訪筆記專區 →
+                    </button>
+                </div>
+                <div id="homeFieldNotesList" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
             </div>
 
             <!-- 工作經歷與學歷背景 -->
@@ -417,20 +431,20 @@
             </article>
         </section>
 
-        <!-- 3. 時事評論頁 (#view-commentary) -->
+        <!-- 3. 採訪筆記與近期動態頁 (#view-commentary) -->
         <section id="view-commentary" class="page-view hidden space-y-6">
             <div class="border-b border-editorial-border pb-5">
-                <span class="text-xs font-mono text-broadcast-red font-bold uppercase tracking-wider">COMMENTARY & COLUMNS</span>
-                <h1 class="font-serif text-2xl sm:text-3xl font-bold mt-1">時事評論與採訪手記</h1>
-                <p class="text-sm text-editorial-slate mt-1">現場觀察、兩岸三地社會脈動與新聞實務省思。</p>
+                <span class="text-xs font-mono text-broadcast-red font-bold uppercase tracking-wider">FIELD NOTES & RECENT UPDATES</span>
+                <h1 class="font-serif text-2xl sm:text-3xl font-bold mt-1">採訪筆記與近期動態</h1>
+                <p class="text-sm text-editorial-slate mt-1">第一線外勤手記、近期採訪動態紀錄、港台社會觀察與新聞實務省思。</p>
             </div>
             <div id="commentaryList" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
         </section>
 
-        <!-- 3B. 時事評論閱讀頁 (#view-commentary-detail) -->
+        <!-- 3B. 採訪筆記閱讀頁 (#view-commentary-detail) -->
         <section id="view-commentary-detail" class="page-view hidden space-y-6">
             <button type="button" data-nav="commentary" class="inline-flex items-center gap-1.5 text-sm font-medium text-editorial-slate hover:text-editorial-ink">
-                ← 返回時事評論列表
+                ← 返回採訪筆記列表
             </button>
             <article class="bg-white rounded-3xl border border-editorial-border overflow-hidden shadow-sm">
                 <div id="cdCoverWrap" class="hidden aspect-[21/9] bg-editorial-ink overflow-hidden">
@@ -448,7 +462,7 @@
                     <div id="cdBody" class="article-body text-editorial-ink text-sm sm:text-base"></div>
                     <div class="pt-5 border-t border-editorial-border flex flex-wrap items-center justify-between gap-4">
                         <button id="cdLikeBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-broadcast-red text-xs sm:text-sm font-bold transition-colors">
-                            <span>♥ 推薦這篇評論</span>
+                            <span>♥ 推薦這篇筆記</span>
                             <span id="cdLikeCount" class="font-mono">0</span>
                         </button>
                         <div id="cdShareBar" class="flex flex-wrap items-center gap-2"></div>
@@ -656,9 +670,9 @@
                 <!-- 後台 7 大分頁切換鈕 -->
                 <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1" id="adminTabBar">
                     <button type="button" data-admin-tab="ui" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-editorial-ink text-white shrink-0">介面、字體、頁尾與雲端</button>
-                    <button type="button" data-admin-tab="profile" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-white border border-editorial-border shrink-0">個人介紹 / 履歷器材獎狀</button>
+                    <button type="button" data-admin-tab="profile" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-white border border-editorial-border shrink-0">個人介紹 / 採訪現場與履歷</button>
                     <button type="button" data-admin-tab="projects" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-white border border-editorial-border shrink-0">作品進度管理</button>
-                    <button type="button" data-admin-tab="commentary" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-white border border-editorial-border shrink-0">時事評論管理</button>
+                    <button type="button" data-admin-tab="commentary" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-white border border-editorial-border shrink-0">採訪筆記與動態管理</button>
                     <button type="button" data-admin-tab="podcast" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-white border border-editorial-border shrink-0">Podcast 管理</button>
                     <button type="button" data-admin-tab="creative" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-white border border-editorial-border shrink-0">非新聞作品集</button>
                     <button type="button" data-admin-tab="inbox" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-white border border-editorial-border shrink-0">線索信箱 <span id="inboxUnreadBadge" class="ml-1 px-1.5 py-0.5 rounded-full bg-broadcast-red text-white text-[10px]">0</span></button>
@@ -852,7 +866,7 @@
                     </form>
                 </div>
 
-                <!-- 分頁 2: 個人介紹 / 履歷器材獎狀（支援全部單項修改） -->
+                <!-- 分頁 2: 個人介紹 / 採訪現場與履歷（支援全部單項修改） -->
                 <div id="admin-tab-profile" class="admin-panel hidden space-y-6">
                     <!-- 個人簡介與主視覺 -->
                     <form id="adminHeroForm" class="bg-white rounded-3xl border border-editorial-border p-6 sm:p-8 shadow-sm space-y-4">
@@ -922,23 +936,26 @@
                         </div>
                     </form>
 
-                    <!-- 個人時間狀態列（支援單項編輯） -->
+                    <!-- 採訪現場管理（重點採訪經驗，支援單項編輯） -->
                     <div class="bg-white rounded-3xl border border-editorial-border p-6 sm:p-8 shadow-sm space-y-4">
-                        <h2 class="font-serif text-lg font-bold border-b border-editorial-border pb-2">個人時間狀態列管理（支援單項編輯）</h2>
+                        <div>
+                            <h2 class="font-serif text-lg font-bold border-b border-editorial-border pb-2">採訪現場管理（首頁重點採訪經驗，支援單項編輯）</h2>
+                            <p class="text-xs text-editorial-slate mt-1">獨立呈現重大新聞現場採訪與代表性報道實績；若要發布「近期動態」，請至「採訪筆記與動態管理」分頁新增，首頁將自動同步顯示最新 3 則。</p>
+                        </div>
                         <form id="adminStatusForm" class="grid grid-cols-1 sm:grid-cols-12 gap-3 p-4 rounded-2xl bg-editorial-bg/70 border border-editorial-border">
                             <input id="stEditIdx" type="hidden" value="">
-                            <div class="sm:col-span-3"><input id="stDate" type="text" required placeholder="日期，如 2026.02" class="w-full px-3 py-2 rounded-lg bg-white border border-editorial-border text-xs"></div>
-                            <div class="sm:col-span-3"><input id="stBadge" type="text" required placeholder="標籤，如 現場連線" class="w-full px-3 py-2 rounded-lg bg-white border border-editorial-border text-xs"></div>
-                            <div class="sm:col-span-6"><input id="stTitle" type="text" required placeholder="動態標題 *" class="w-full px-3 py-2 rounded-lg bg-white border border-editorial-border text-xs"></div>
-                            <div class="sm:col-span-12"><textarea id="stDetail" rows="2" required placeholder="動態細節描述 *" class="w-full px-3 py-2 rounded-lg bg-white border border-editorial-border text-xs"></textarea></div>
+                            <div class="sm:col-span-3"><input id="stDate" type="text" required placeholder="時間／年份，如 2024.04" class="w-full px-3 py-2 rounded-lg bg-white border border-editorial-border text-xs"></div>
+                            <div class="sm:col-span-3"><input id="stBadge" type="text" required placeholder="現場標籤，如 災難第一線" class="w-full px-3 py-2 rounded-lg bg-white border border-editorial-border text-xs"></div>
+                            <div class="sm:col-span-6"><input id="stTitle" type="text" required placeholder="採訪現場標題 *" class="w-full px-3 py-2 rounded-lg bg-white border border-editorial-border text-xs"></div>
+                            <div class="sm:col-span-12"><textarea id="stDetail" rows="2" required placeholder="重點採訪經驗與現場描述 *" class="w-full px-3 py-2 rounded-lg bg-white border border-editorial-border text-xs"></textarea></div>
                             <div class="sm:col-span-6 flex items-center gap-2">
-                                <label class="px-2.5 py-2 rounded-lg bg-white border border-editorial-border text-xs cursor-pointer shrink-0"><span>附圖</span><input id="stPhotoFile" type="file" accept="image/*" class="hidden"></label>
-                                <input id="stPhotoUrl" type="text" placeholder="附圖網址（選填）" class="w-full px-2.5 py-2 rounded-lg bg-white border border-editorial-border text-xs font-mono">
+                                <label class="px-2.5 py-2 rounded-lg bg-white border border-editorial-border text-xs cursor-pointer shrink-0"><span>現場附圖</span><input id="stPhotoFile" type="file" accept="image/*" class="hidden"></label>
+                                <input id="stPhotoUrl" type="text" placeholder="現場附圖網址（選填）" class="w-full px-2.5 py-2 rounded-lg bg-white border border-editorial-border text-xs font-mono">
                             </div>
-                            <div class="sm:col-span-6"><input id="stVideoUrl" type="text" placeholder="YouTube / FB 影片連結（選填）" class="w-full px-3 py-2 rounded-lg bg-white border border-editorial-border text-xs font-mono"></div>
+                            <div class="sm:col-span-6"><input id="stVideoUrl" type="text" placeholder="相關報導 / YouTube 連結（選填，點擊卡片可直接開啟）" class="w-full px-3 py-2 rounded-lg bg-white border border-editorial-border text-xs font-mono"></div>
                             <div class="sm:col-span-12 flex justify-end gap-2">
                                 <button id="stCancelBtn" type="button" class="hidden px-4 py-2 rounded-lg bg-white border border-editorial-border text-xs">取消</button>
-                                <button id="stSubmitBtn" type="submit" class="px-4 py-2 rounded-lg bg-editorial-ink text-white text-xs font-medium">+ 新增動態</button>
+                                <button id="stSubmitBtn" type="submit" class="px-4 py-2 rounded-lg bg-editorial-ink text-white text-xs font-medium">+ 新增採訪現場</button>
                             </div>
                         </form>
                         <div id="adminStatusList" class="space-y-2.5"></div>
@@ -1071,15 +1088,20 @@
                             <label class="px-3 py-1.5 rounded-lg bg-editorial-bg border border-editorial-border text-xs cursor-pointer shrink-0"><span>上載封面</span><input id="editProjCoverFile" type="file" accept="image/*" class="hidden"></label>
                             <input id="editProjCoverUrl" type="text" placeholder="或貼上封面網址" class="w-full px-2.5 py-1.5 rounded-lg bg-editorial-bg border border-editorial-border text-xs font-mono">
                         </div>
-                        <div class="sm:col-span-2 p-3 rounded-xl bg-white border border-editorial-border space-y-2">
+                        <!-- 自訂社群分享標題、文字與縮圖 -->
+                        <div class="sm:col-span-2 p-3.5 rounded-xl bg-white border border-editorial-border space-y-2.5">
                             <div class="flex flex-wrap items-center justify-between gap-2">
-                                <span class="text-xs font-bold text-editorial-ink">社群分享縮圖 (OG Image)</span>
+                                <span class="text-xs font-bold text-editorial-ink">社群分享專屬設定（留空自動帶入作品標題與摘要）</span>
                                 <div class="flex flex-wrap items-center gap-2">
                                     <label class="px-2.5 py-1 rounded-lg bg-editorial-bg border border-editorial-border text-xs cursor-pointer"><span>自訂上傳縮圖</span><input id="editProjOgFile" type="file" accept="image/*" class="hidden"></label>
                                     <button id="genProjOgCardBtn" type="button" class="px-2.5 py-1 rounded-lg bg-editorial-ink hover:bg-broadcast-red text-white text-xs font-medium transition-colors">✨ 生成進度圖卡作縮圖</button>
                                 </div>
                             </div>
-                            <input id="editProjOgUrl" type="text" placeholder="留空時：若已開啟自動模式，儲存將自動生成進度圖卡上傳作為分享縮圖" class="w-full px-2.5 py-1.5 rounded-lg bg-editorial-bg border border-editorial-border text-xs font-mono">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                <input id="editProjShareTitle" type="text" placeholder="選填：自訂社群分享標題（留空用作品標題）" class="w-full px-2.5 py-1.5 rounded-lg bg-editorial-bg border border-editorial-border text-xs">
+                                <input id="editProjOgUrl" type="text" placeholder="選填：分享縮圖網址（或按右上生成圖卡）" class="w-full px-2.5 py-1.5 rounded-lg bg-editorial-bg border border-editorial-border text-xs font-mono">
+                            </div>
+                            <textarea id="editProjShareText" rows="2" placeholder="選填：自訂社群分享導言文字（留空自動帶入作品摘要）" class="w-full px-2.5 py-1.5 rounded-lg bg-editorial-bg border border-editorial-border text-xs"></textarea>
                         </div>
                         <div class="sm:col-span-2 p-3.5 rounded-xl bg-white border border-editorial-border space-y-2">
                             <div class="flex justify-between items-center">
@@ -1097,25 +1119,28 @@
                     <div id="adminProjectsList" class="space-y-3"></div>
                 </div>
 
-                <!-- 分頁 4: 時事評論管理 -->
+                <!-- 分頁 4: 採訪筆記與近期動態管理 -->
                 <div id="admin-tab-commentary" class="admin-panel hidden bg-white rounded-3xl border border-editorial-border p-6 sm:p-8 shadow-sm space-y-5">
-                    <div class="flex items-center justify-between">
-                        <h2 class="font-serif text-lg font-bold">時事評論文章管理</h2>
-                        <button id="adminNewCommBtn" type="button" class="px-4 py-2 rounded-xl bg-broadcast-red text-white text-xs font-bold">+ 撰寫新評論</button>
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h2 class="font-serif text-lg font-bold">採訪筆記與近期動態管理</h2>
+                            <p class="text-xs text-editorial-slate mt-0.5">在此新增或修改的文章，會同步顯示於「採訪筆記」專區與首頁「近期動態」區塊。</p>
+                        </div>
+                        <button id="adminNewCommBtn" type="button" class="px-4 py-2 rounded-xl bg-broadcast-red text-white text-xs font-bold">+ 撰寫新採訪筆記 / 動態</button>
                     </div>
                     <form id="adminCommForm" class="hidden p-5 rounded-2xl bg-editorial-bg/70 border border-editorial-border grid grid-cols-1 sm:grid-cols-3 gap-4">
                         <input id="editCommId" type="hidden">
                         <div class="sm:col-span-3">
-                            <label class="block text-xs font-medium mb-1">文章標題 *</label>
+                            <label class="block text-xs font-medium mb-1">文章 / 動態標題 *</label>
                             <input id="editCommTitle" type="text" required class="w-full px-3 py-2 rounded-lg bg-white border border-editorial-border text-sm">
                         </div>
                         <div>
                             <label class="block text-xs font-medium mb-1">分類主題</label>
                             <select id="editCommTopic" class="w-full px-3 py-2 rounded-lg bg-white border border-editorial-border text-sm">
-                                <option value="新聞現場觀察">新聞現場觀察</option>
+                                <option value="近期採訪動態">近期採訪動態</option>
+                                <option value="採訪現場筆記">採訪現場筆記</option>
                                 <option value="港台社會脈動">港台社會脈動</option>
                                 <option value="媒體與數位轉型">媒體與數位轉型</option>
-                                <option value="公共政策評論">公共政策評論</option>
                             </select>
                         </div>
                         <div>
@@ -1130,25 +1155,32 @@
                             <label class="px-3 py-1.5 rounded-lg bg-editorial-bg border border-editorial-border text-xs cursor-pointer shrink-0"><span>封面照</span><input id="editCommCoverFile" type="file" accept="image/*" class="hidden"></label>
                             <input id="editCommCoverUrl" type="text" placeholder="或貼上網址" class="w-full px-2.5 py-1.5 rounded-lg bg-editorial-bg border border-editorial-border text-xs font-mono">
                         </div>
-                        <div class="sm:col-span-3 flex items-center gap-3 p-3 rounded-xl bg-white border border-editorial-border">
-                            <label class="px-3 py-1.5 rounded-lg bg-editorial-bg border border-editorial-border text-xs cursor-pointer shrink-0"><span>社群分享縮圖</span><input id="editCommOgFile" type="file" accept="image/*" class="hidden"></label>
-                            <input id="editCommOgUrl" type="text" placeholder="選填：自訂此文章分享縮圖網址（留空沿用封面照）" class="w-full px-2.5 py-1.5 rounded-lg bg-editorial-bg border border-editorial-border text-xs font-mono">
+                        <div class="sm:col-span-3 p-3.5 rounded-xl bg-white border border-editorial-border space-y-2">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="text-xs font-bold text-editorial-ink">社群分享專屬設定（留空自動帶入文章標題與摘要）</span>
+                                <label class="px-2.5 py-1 rounded-lg bg-editorial-bg border border-editorial-border text-xs cursor-pointer shrink-0"><span>自訂上傳縮圖</span><input id="editCommOgFile" type="file" accept="image/*" class="hidden"></label>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                <input id="editCommShareTitle" type="text" placeholder="選填：自訂社群分享標題（留空用文章標題）" class="w-full px-2.5 py-1.5 rounded-lg bg-editorial-bg border border-editorial-border text-xs">
+                                <input id="editCommOgUrl" type="text" placeholder="選填：自訂分享縮圖網址（留空沿用封面照）" class="w-full px-2.5 py-1.5 rounded-lg bg-editorial-bg border border-editorial-border text-xs font-mono">
+                            </div>
+                            <textarea id="editCommShareText" rows="2" placeholder="選填：自訂社群分享導言文字（留空自動帶入導言摘要）" class="w-full px-2.5 py-1.5 rounded-lg bg-editorial-bg border border-editorial-border text-xs"></textarea>
                         </div>
                         <div class="sm:col-span-3">
                             <label class="block text-xs font-medium mb-1">嵌入影片網址 (YT/FB)</label>
                             <input id="editCommVideoUrl" type="text" class="w-full px-3 py-2 rounded-lg bg-white border border-editorial-border text-xs font-mono">
                         </div>
                         <div class="sm:col-span-3">
-                            <label class="block text-xs font-medium mb-1">文章導言摘要 *</label>
+                            <label class="block text-xs font-medium mb-1">動態導言摘要 *</label>
                             <textarea id="editCommExcerpt" rows="2" required class="w-full px-3 py-2 rounded-lg bg-white border border-editorial-border text-sm"></textarea>
                         </div>
                         <div class="sm:col-span-3">
-                            <label class="block text-xs font-medium mb-1">評論正文</label>
+                            <label class="block text-xs font-medium mb-1">採訪筆記正文</label>
                             <div id="rteCommContainer"></div>
                         </div>
                         <div class="sm:col-span-3 flex justify-end gap-2">
                             <button id="cancelCommEditBtn" type="button" class="px-4 py-2 rounded-xl bg-white border border-editorial-border text-xs">取消</button>
-                            <button type="submit" class="px-5 py-2 rounded-xl bg-broadcast-red text-white text-xs font-bold">儲存時事評論</button>
+                            <button type="submit" class="px-5 py-2 rounded-xl bg-broadcast-red text-white text-xs font-bold">儲存採訪筆記</button>
                         </div>
                     </form>
                     <div id="adminCommsList" class="space-y-3"></div>
@@ -1199,9 +1231,16 @@
                             <label class="px-3 py-1.5 rounded-lg bg-editorial-bg border border-editorial-border text-xs cursor-pointer shrink-0"><span>單集封面</span><input id="editPodCoverFile" type="file" accept="image/*" class="hidden"></label>
                             <input id="editPodCoverUrl" type="text" placeholder="或貼上網址" class="w-full px-2.5 py-1.5 rounded-lg bg-editorial-bg border border-editorial-border text-xs font-mono">
                         </div>
-                        <div class="sm:col-span-3 flex items-center gap-3 p-3 rounded-xl bg-white border border-editorial-border">
-                            <label class="px-3 py-1.5 rounded-lg bg-editorial-bg border border-editorial-border text-xs cursor-pointer shrink-0"><span>社群分享縮圖</span><input id="editPodOgFile" type="file" accept="image/*" class="hidden"></label>
-                            <input id="editPodOgUrl" type="text" placeholder="選填：自訂此單集分享縮圖網址（留空沿用單集封面）" class="w-full px-2.5 py-1.5 rounded-lg bg-editorial-bg border border-editorial-border text-xs font-mono">
+                        <div class="sm:col-span-3 p-3.5 rounded-xl bg-white border border-editorial-border space-y-2">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="text-xs font-bold text-editorial-ink">社群分享專屬設定（留空自動帶入單集標題與簡介）</span>
+                                <label class="px-2.5 py-1 rounded-lg bg-editorial-bg border border-editorial-border text-xs cursor-pointer shrink-0"><span>自訂上傳縮圖</span><input id="editPodOgFile" type="file" accept="image/*" class="hidden"></label>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                <input id="editPodShareTitle" type="text" placeholder="選填：自訂社群分享標題（留空用單集標題）" class="w-full px-2.5 py-1.5 rounded-lg bg-editorial-bg border border-editorial-border text-xs">
+                                <input id="editPodOgUrl" type="text" placeholder="選填：自訂分享縮圖網址（留空沿用單集封面）" class="w-full px-2.5 py-1.5 rounded-lg bg-editorial-bg border border-editorial-border text-xs font-mono">
+                            </div>
+                            <textarea id="editPodShareText" rows="2" placeholder="選填：自訂社群分享導言文字（留空自動帶入單集簡介）" class="w-full px-2.5 py-1.5 rounded-lg bg-editorial-bg border border-editorial-border text-xs"></textarea>
                         </div>
                         <div class="sm:col-span-3">
                             <label class="block text-xs font-medium mb-1">簡介 *</label>
@@ -1253,9 +1292,16 @@
                             <label class="px-3 py-1.5 rounded-lg bg-editorial-bg border border-editorial-border text-xs cursor-pointer shrink-0"><span>作品封面</span><input id="editCrCoverFile" type="file" accept="image/*" class="hidden"></label>
                             <input id="editCrCoverUrl" type="text" placeholder="或貼上網址" class="w-full px-2.5 py-1.5 rounded-lg bg-editorial-bg border border-editorial-border text-xs font-mono">
                         </div>
-                        <div class="sm:col-span-3 flex items-center gap-3 p-3 rounded-xl bg-white border border-editorial-border">
-                            <label class="px-3 py-1.5 rounded-lg bg-editorial-bg border border-editorial-border text-xs cursor-pointer shrink-0"><span>社群分享縮圖</span><input id="editCrOgFile" type="file" accept="image/*" class="hidden"></label>
-                            <input id="editCrOgUrl" type="text" placeholder="選填：自訂此作品分享縮圖網址（留空沿用作品封面）" class="w-full px-2.5 py-1.5 rounded-lg bg-editorial-bg border border-editorial-border text-xs font-mono">
+                        <div class="sm:col-span-3 p-3.5 rounded-xl bg-white border border-editorial-border space-y-2">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="text-xs font-bold text-editorial-ink">社群分享專屬設定（留空自動帶入作品標題與摘要）</span>
+                                <label class="px-2.5 py-1 rounded-lg bg-editorial-bg border border-editorial-border text-xs cursor-pointer shrink-0"><span>自訂上傳縮圖</span><input id="editCrOgFile" type="file" accept="image/*" class="hidden"></label>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                <input id="editCrShareTitle" type="text" placeholder="選填：自訂社群分享標題（留空用作品標題）" class="w-full px-2.5 py-1.5 rounded-lg bg-editorial-bg border border-editorial-border text-xs">
+                                <input id="editCrOgUrl" type="text" placeholder="選填：自訂分享縮圖網址（留空沿用作品封面）" class="w-full px-2.5 py-1.5 rounded-lg bg-editorial-bg border border-editorial-border text-xs font-mono">
+                            </div>
+                            <textarea id="editCrShareText" rows="2" placeholder="選填：自訂社群分享導言文字（留空自動帶入作品摘要）" class="w-full px-2.5 py-1.5 rounded-lg bg-editorial-bg border border-editorial-border text-xs"></textarea>
                         </div>
                         <div class="sm:col-span-3">
                             <label class="block text-xs font-medium mb-1">摘要 *</label>
@@ -1308,7 +1354,7 @@
                 <div class="flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium">
                     <button type="button" data-nav="about" class="footer-nav-link hover:text-white transition-colors">個人介紹</button>
                     <button type="button" data-nav="projects" class="footer-nav-link hover:text-white transition-colors">作品進度</button>
-                    <button type="button" data-nav="commentary" class="footer-nav-link hover:text-white transition-colors">時事評論</button>
+                    <button type="button" data-nav="commentary" class="footer-nav-link hover:text-white transition-colors">採訪筆記</button>
                     <button type="button" data-nav="podcast" class="footer-nav-link hover:text-white transition-colors">Podcast</button>
                     <button type="button" data-nav="creative" class="footer-nav-link hover:text-white transition-colors">非新聞作品集</button>
                     <button type="button" data-nav="contact" class="footer-nav-link hover:text-white transition-colors">聯絡支持</button>
@@ -1458,7 +1504,7 @@
 
             /* 3. 預設資料（完整整合黃天佑 YORK 104 履歷與真實影音作品集） */
             const defaultSiteConfig = {
-                dataVersion: 'resume-v6',
+                dataVersion: 'resume-v7',
                 siteTitle: 'YORK | 黃天佑 新聞與紀實作品網',
                 logoText: 'Y',
                 logoImage: '',
@@ -1506,35 +1552,35 @@
                 tabs: {
                     about: { label: '個人介紹', show: true },
                     projects: { label: '作品進度', show: true },
-                    commentary: { label: '時事評論', show: true },
+                    commentary: { label: '採訪筆記', show: true },
                     podcast: { label: 'Podcast', show: true },
                     creative: { label: '非新聞作品集', show: true },
                     contact: { label: '聯絡支持', show: true }
                 },
                 statuses: [
                     {
-                        date: '2026 · 在職線上',
-                        badge: '社會組採訪',
-                        title: '年代新聞社會組｜突發現場與深度調查報導',
-                        detail: '負責社會與突發新聞動態影像拍攝、SOT 建構與跨國連線，曾深入花蓮光復鄉明利部落追查水災災情與賠償金發放，並促成伊朗受訪者與香港宏福苑火災居民獨家連線。',
+                        date: '花蓮光復 · 明利部落',
+                        badge: '災難深度調查',
+                        title: '挺進花蓮水災孤島與光復鄉暗訪追查災民賠償',
+                        detail: '鳳凰颱風重創花蓮萬榮與光復鄉，徒步深入聯外道路中斷的明利部落直擊災情，並於光復鄉進行暗訪追查災民賠償金實際發放狀況，發揮媒體監督力量。',
                         photo: 'https://i.ytimg.com/vi/jq7Oe0vMAJo/maxresdefault.jpg',
                         videoUrl: 'https://www.youtube.com/watch?v=jq7Oe0vMAJo'
                     },
                     {
-                        date: '2024 — 2025',
-                        badge: '直播記者',
-                        title: '《筱君台灣 PLUS》重大時政與災難第一線直播',
-                        detail: '擔任節目唯一直播記者，獨自走訪全台各縣市追蹤罷免運動二階送件、柯文哲出庭現場直播（單日觸及突破 50 萬人次），並於 0403 花蓮強震當日挺進太魯閣搜救現場。',
-                        photo: 'https://i.ytimg.com/vi/3il_1LbczuA/maxresdefault.jpg',
-                        videoUrl: 'https://www.youtube.com/watch?v=3il_1LbczuA'
+                        date: '跨國獨家 · 國際連線',
+                        badge: '新聞排行前五',
+                        title: '促成伊朗受訪者與香港宏福苑火災居民越洋獨家連線',
+                        detail: '與年代新聞國際組跨部門協作，發揮三語溝通與人脈整合能力，成功促成伊朗人受訪者揭露當地實況及香港宏福苑火災居民獨家連線，兩度攻佔公司內部新聞排行榜前五名。',
+                        photo: 'https://image.nexttv.com.tw/material/news/img/2026/01/20260117115219E3tM.jpg',
+                        videoUrl: 'https://www.nexttv.com.tw/NextTV/News/Home/WorldNews/2026-01-17/2237182.html'
                     },
                     {
-                        date: '持續開發',
-                        badge: '新聞科技',
-                        title: '採編流程優化工具與多媒體工作流開發',
-                        detail: '結合新聞外勤實務與丙級電腦軟體應用技術士背景，設計輕量化新聞資料整理、現場即時圖卡與採訪腳本輔助工具。',
-                        photo: '',
-                        videoUrl: ''
+                        date: '0403 強震 · 太魯閣',
+                        badge: '單兵直播第一線',
+                        title: '0403 花蓮強震當日獨自挺進太魯閣與秀林鄉搜救現場',
+                        detail: '強震發生當日單人攜帶直播與攝影設備趕赴災區，在餘震與落石風險中守候砂卡礑步道搜救前進指揮所，傳回第一手現場畫面；亦曾創下北院交保現場直播單日觸及破 50 萬紀錄。',
+                        photo: 'https://i.ytimg.com/vi/3il_1LbczuA/maxresdefault.jpg',
+                        videoUrl: 'https://www.youtube.com/watch?v=3il_1LbczuA'
                     }
                 ],
                 experiences: [
@@ -1599,6 +1645,8 @@
                     fieldNote: '目前已完成台北與新北 4 位受訪者跟拍，下階段將前往花蓮與高雄補拍外勤工作日常。',
                     coverImage: 'https://i.ytimg.com/vi/vQPiWuJIMZA/maxresdefault.jpg',
                     shareImage: '',
+                    shareTitle: '',
+                    shareText: '',
                     interviewees: [
                         { name: '駐台港籍文字記者 A', role: '國際與兩岸線記者', status: '已完成' },
                         { name: '獨立紀錄片導演 B', role: '影像創作者', status: '已完成' },
@@ -1621,6 +1669,8 @@
                     fieldNote: '山區泥流厚重且通訊不穩，徒步進入部落完成村民第一手訪問與現場畫面回傳。',
                     coverImage: 'https://i.ytimg.com/vi/jq7Oe0vMAJo/maxresdefault.jpg',
                     shareImage: 'https://i.ytimg.com/vi/jq7Oe0vMAJo/maxresdefault.jpg',
+                    shareTitle: '',
+                    shareText: '',
                     interviewees: []
                 },
                 {
@@ -1638,6 +1688,8 @@
                     fieldNote: '與地方居民同步守在堤防邊觀察水位變化，搶在道路完全封閉前完成連線。',
                     coverImage: 'https://i.ytimg.com/vi/H-7m9O83-nQ/maxresdefault.jpg',
                     shareImage: 'https://i.ytimg.com/vi/H-7m9O83-nQ/maxresdefault.jpg',
+                    shareTitle: '',
+                    shareText: '',
                     interviewees: []
                 },
                 {
@@ -1655,6 +1707,8 @@
                     fieldNote: '克服時差與跨國網路限制完成視訊測試與三語溝通協調。',
                     coverImage: 'https://image.nexttv.com.tw/material/news/img/2026/01/20260117115219E3tM.jpg',
                     shareImage: 'https://image.nexttv.com.tw/material/news/img/2026/01/20260117115219E3tM.jpg',
+                    shareTitle: '',
+                    shareText: '',
                     interviewees: []
                 },
                 {
@@ -1672,6 +1726,8 @@
                     fieldNote: '餘震頻繁落石聲不斷，在特搜隊警戒線外完成長時間現場紀錄與連線。',
                     coverImage: 'https://i.ytimg.com/vi/3il_1LbczuA/maxresdefault.jpg',
                     shareImage: 'https://i.ytimg.com/vi/3il_1LbczuA/maxresdefault.jpg',
+                    shareTitle: '',
+                    shareText: '',
                     interviewees: []
                 },
                 {
@@ -1689,6 +1745,8 @@
                     fieldNote: '單兵作業同時兼顧攝影構圖、收音與現場口播報導。',
                     coverImage: 'https://i.ytimg.com/vi/TXzMs7hf3hU/maxresdefault.jpg',
                     shareImage: 'https://i.ytimg.com/vi/TXzMs7hf3hU/maxresdefault.jpg',
+                    shareTitle: '',
+                    shareText: '',
                     interviewees: []
                 },
                 {
@@ -1706,6 +1764,8 @@
                     fieldNote: '長達數小時的法院外守候與即時新聞資訊消化口播。',
                     coverImage: 'https://i.ytimg.com/vi/KKZ0pBj-b-w/maxresdefault.jpg',
                     shareImage: 'https://i.ytimg.com/vi/KKZ0pBj-b-w/maxresdefault.jpg',
+                    shareTitle: '',
+                    shareText: '',
                     interviewees: []
                 },
                 {
@@ -1723,6 +1783,8 @@
                     fieldNote: '法院門口動態跟拍，考驗攝影記者移動穩定度與即時提問反應。',
                     coverImage: 'https://i.ytimg.com/vi/A5pgcR5Yxhg/maxresdefault.jpg',
                     shareImage: 'https://i.ytimg.com/vi/A5pgcR5Yxhg/maxresdefault.jpg',
+                    shareTitle: '',
+                    shareText: '',
                     interviewees: []
                 },
                 {
@@ -1740,6 +1802,8 @@
                     fieldNote: '夜間事故現場保持冷靜與克制，以不干擾救災為最高原則進行報導。',
                     coverImage: 'https://i.ytimg.com/vi/KFV-hwQo_F4/maxresdefault.jpg',
                     shareImage: 'https://i.ytimg.com/vi/KFV-hwQo_F4/maxresdefault.jpg',
+                    shareTitle: '',
+                    shareText: '',
                     interviewees: []
                 },
                 {
@@ -1757,6 +1821,8 @@
                     fieldNote: '結合港台兩地駕駛與行人經驗對照，讓台灣觀眾從外部視角重新看見習以為常的道路問題。',
                     coverImage: 'https://i.ytimg.com/vi/vQPiWuJIMZA/maxresdefault.jpg',
                     shareImage: 'https://i.ytimg.com/vi/vQPiWuJIMZA/maxresdefault.jpg',
+                    shareTitle: '',
+                    shareText: '',
                     interviewees: [
                         { name: '行人路權倡議團體代表', role: '交通改革倡議者', status: '已完成' },
                         { name: '在台香港僑生騎士', role: '考照與通勤受訪者', status: '已完成' },
@@ -1769,11 +1835,13 @@
                 {
                     id: 'comm-solo-live',
                     title: '一個人就是一組 SNG：單兵直播記者在災難與政治現場的判斷力',
-                    topic: '新聞現場觀察',
+                    topic: '採訪現場筆記',
                     date: '2026.02.18',
                     readTime: '閱讀時間 5 分鐘',
                     coverImage: 'https://i.ytimg.com/vi/TXzMs7hf3hU/maxresdefault.jpg',
                     shareImage: '',
+                    shareTitle: '',
+                    shareText: '',
                     videoUrl: '',
                     excerpt: '從 0403 太魯閣餘震現場到北院外長達數小時的政治攻防直播，當攝影機、收音、網路訊號與即時口播全集中在一人身上時，記者如何守住事實底線？',
                     bodyHtml: '<p>傳統電視新聞外勤往往有文字記者、攝影記者與工程人員分工合作；但在新媒體與即時直播時代，越來越常出現「單人外勤」的作業型態。</p><blockquote>「先做再說，能用就用，不能用當資料帶。」這句話在突發現場尤其真實——但前提是不能為了搶快而犧牲查證。</blockquote><p>無論是在花蓮秀林鄉的山區落石旁，還是在法院外的人群推擠中，單兵記者必須同時當自己的導播與安全官：一邊確認畫面構圖與網路頻寬，一邊在腦中過濾未經證實的傳言，只把親眼所見與官方／當事人明確說法傳遞給觀眾。</p>'
@@ -1786,18 +1854,22 @@
                     readTime: '閱讀時間 4 分鐘',
                     coverImage: 'https://image.nexttv.com.tw/material/news/img/2026/01/20260117115219E3tM.jpg',
                     shareImage: '',
+                    shareTitle: '',
+                    shareText: '',
                     videoUrl: '',
                     excerpt: '在香港做網路媒體、在央廣主持粵語節目、再到台灣電視台跑社會與政治線，語言與文化背景的切換，反而成為打通跨國獨家連線的關鍵鑰匙。',
                     bodyHtml: '<p>許多人問我，從香港來到台灣做新聞，最大的挑戰是什麼？其實不只是口音或在地政治脈絡的累積，而是要學會用台灣觀眾聽得懂的語言，去轉譯更廣闊的世界。</p><p>當香港發生重大火災、或國際局勢劇烈變動時，過去在香港媒體圈累積的人脈與粵語、英語溝通能力，讓我能第一時間協助國際組聯繫上受訪者，促成第一手越洋連線。新聞沒有地域之分，真誠與專業永遠是跨文化採訪最好的通行證。</p>'
                 },
                 {
                     id: 'comm-news-tools',
-                    title: '當記者開始寫程式：為什麼新聞人需要懂一點數位工具開發？',
-                    topic: '媒體與數位轉型',
-                    date: '2025.12.10',
+                    title: '近期動態｜當記者開始寫程式：打造新聞作業優化工具的採編日常',
+                    topic: '近期採訪動態',
+                    date: '2026.02.28',
                     readTime: '閱讀時間 4 分鐘',
                     coverImage: '',
                     shareImage: '',
+                    shareTitle: '',
+                    shareText: '',
                     videoUrl: '',
                     excerpt: '每日面對海量採訪逐字稿、議題摘要與多平台貼文排程，把電腦軟體應用思維帶進採編室，能為記者省下更多時間回到現場。',
                     bodyHtml: '<p>在新聞業每天與截稿時間賽跑的環境裡，許多重複性的資料整理、稿件格式轉換與社群圖卡製作，其實都能透過輕量化的網頁工具與自動化腳本解決。</p><p>考取電腦軟體應用證照並嘗試自己開發新聞輔助工具後，我更確信：科技不會取代跑在第一線的記者，但善用數位工具的記者，能把寶貴的時間留給真正需要面對面傾聽的受訪者。</p>'
@@ -1815,6 +1887,8 @@
                     videoUrl: '',
                     coverImage: '',
                     shareImage: '',
+                    shareTitle: '',
+                    shareText: '',
                     summary: '擔任財團法人中央廣播電臺粵語節目約聘主持人期間，策劃並主持港台時事、社會議題與香港在地文化專題，連結港台兩地聽眾。',
                     bodyHtml: '<p>《香港仔 ON AIR — 埋嚟啦喂》為全台少數粵語廣播時段節目之一。在擔任主持人期間，從節目主題企劃、開場與訪談綱要撰寫、現場與來賓即時互動，到錄音節目剪輯校稿皆全程參與，希望透過親切道地的廣東話，陪伴在台港人與喜愛香港文化的聽眾。</p><p><em>（註：可隨時於管理後台「Podcast 管理」貼入 Spotify、Apple Podcasts、Firstory/SoundOn iframe 或 MP3 音檔直連，即可於此頁直接播放。）</em></p>'
                 },
@@ -1828,6 +1902,8 @@
                     videoUrl: 'https://www.youtube.com/watch?v=0iSUOiRP9MY',
                     coverImage: 'https://i.ytimg.com/vi/0iSUOiRP9MY/maxresdefault.jpg',
                     shareImage: 'https://i.ytimg.com/vi/0iSUOiRP9MY/maxresdefault.jpg',
+                    shareTitle: '',
+                    shareText: '',
                     summary: '參與中央廣播電臺雙十國慶大典粵語轉播任務，向全球廣東語聽眾即時口譯並解說總統府前國慶典禮儀程與展演。',
                     bodyHtml: '<p>代表中央廣播電臺粵語組執行 109 年度雙十國慶大會現場粵語轉播，精準掌握典禮流程、外賓介紹與國防禮炮／空中分列式解說，向海外華語及粵語社群傳遞現場實況。</p>'
                 }
@@ -1842,6 +1918,8 @@
                     videoUrl: 'https://www.youtube.com/watch?v=x9MQ_F60G9U',
                     coverImage: 'https://i.ytimg.com/vi/x9MQ_F60G9U/maxresdefault.jpg',
                     shareImage: 'https://i.ytimg.com/vi/x9MQ_F60G9U/maxresdefault.jpg',
+                    shareTitle: '',
+                    shareText: '',
                     summary: '深入香港保護遺棄動物協會（SAA）收容中心，專訪創辦人與志工二十年來堅持「愛護動物、尊重生命、不殺不棄」的動人歷程。',
                     bodyHtml: '<p>如果世界上多一點關愛，毛小孩就不用再流浪。香港保護遺棄動物協會（SAA）自 1997 年成立以來，始終秉持「不殺不棄」宗旨，陪伴年老與傷病動物走完最後一程。</p><p>本片透過實地走訪收容中心與深度訪談，記錄志工與創辦人對生命的尊重與堅持。</p>'
                 },
@@ -1853,6 +1931,8 @@
                     videoUrl: 'https://www.youtube.com/watch?v=LerZHbQWp10',
                     coverImage: 'https://i.ytimg.com/vi/LerZHbQWp10/maxresdefault.jpg',
                     shareImage: 'https://i.ytimg.com/vi/LerZHbQWp10/maxresdefault.jpg',
+                    shareTitle: '',
+                    shareText: '',
                     summary: '農曆七月盂蘭節前夕，專訪香港傳統紙紮師歐陽秉志先生，探索傳統紮作手藝背後的匠心、文化記憶與職人奇聞。',
                     bodyHtml: '<p>在農曆七月盂蘭節前夕走進傳統紙紮舖，專訪專門製作紙紮工藝品的歐陽秉志師傅，從竹篾骨架、糊紙上色談到當代紙紮藝術的創新與民間信仰故事。</p>'
                 },
@@ -1864,6 +1944,8 @@
                     videoUrl: 'https://docs.google.com/document/d/1LU4jaPAo_7k8FcirY5N9_Z8cnCOpf15b/edit?usp=sharing',
                     coverImage: '',
                     shareImage: '',
+                    shareTitle: '',
+                    shareText: '',
                     summary: '文化大學新聞學系期間實習媒體與深度文字採訪作品集，記錄陽明山強風豪雨不停課爭議與多篇校園及社會調查報導。',
                     bodyHtml: '<p>就讀中國文化大學新聞學系與校內實習媒體電視組期間，針對陽明山特殊氣候與學生通勤安全製作《橫風橫雨》專題報導，並彙整多篇深度文字採訪與影音腳本作品集。</p>'
                 }
@@ -1881,7 +1963,7 @@
             }
 
             let rawCfg = loadLocal('siteConfig', defaultSiteConfig);
-            const isFreshLocal = rawCfg && rawCfg.dataVersion === 'resume-v6';
+            const isFreshLocal = rawCfg && rawCfg.dataVersion === 'resume-v7';
             let siteConfig = isFreshLocal
                 ? {
                     ...defaultSiteConfig,
@@ -1954,7 +2036,7 @@
                     const json = await resp.json();
                     if (json && json.ok && json.data) {
                         const d = json.data;
-                        const isLatestVersion = d.siteConfig && d.siteConfig.dataVersion === 'resume-v6';
+                        const isLatestVersion = d.siteConfig && d.siteConfig.dataVersion === 'resume-v7';
                         if (isLatestVersion) {
                             siteConfig = {
                                 ...defaultSiteConfig,
@@ -2109,8 +2191,8 @@
             }
 
             function renderAboutSections() {
-                // 個人狀態列
-                document.getElementById('statusTimelineList').innerHTML = (siteConfig.statuses || []).map(st => `
+                // 1. 採訪現場（重點採訪經驗）
+                document.getElementById('fieldHighlightsList').innerHTML = (siteConfig.statuses || []).map(st => `
                     <div class="bg-white rounded-2xl border border-editorial-border p-5 shadow-sm flex flex-col justify-between space-y-3">
                         <div class="space-y-2.5">
                             <div class="flex items-center justify-between gap-2">
@@ -2120,9 +2202,38 @@
                             <h3 class="font-serif font-bold text-base leading-snug">${escapeHtml(st.title)}</h3>
                             <p class="text-xs sm:text-sm text-editorial-slate leading-relaxed">${escapeHtml(st.detail)}</p>
                         </div>
-                        ${st.photo ? `<img src="${escapeHtml(st.photo)}" alt="" class="w-full h-36 object-cover rounded-xl border border-editorial-border">` : ''}
+                        <div class="space-y-2">
+                            ${st.photo ? `<img src="${escapeHtml(st.photo)}" alt="" class="w-full h-36 object-cover rounded-xl border border-editorial-border">` : ''}
+                            ${st.videoUrl ? `<a href="${escapeHtml(st.videoUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold text-broadcast-red hover:underline">觀看現場報導影像 ↗</a>` : ''}
+                        </div>
                     </div>
                 `).join('');
+
+                // 2. 近期動態（融合採訪筆記，同步取最新 3 篇採訪筆記）
+                const homeNotesEl = document.getElementById('homeFieldNotesList');
+                const latestNotes = (commentaryData || []).slice(0, 3);
+                homeNotesEl.innerHTML = latestNotes.length
+                    ? latestNotes.map(c => `
+                        <div data-open-home-note="${escapeHtml(c.id)}" class="group cursor-pointer bg-white rounded-2xl border border-editorial-border p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-3">
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between gap-2 text-xs font-mono">
+                                    <span class="px-2.5 py-0.5 rounded bg-editorial-ink text-white font-bold">${escapeHtml(c.topic || '採訪筆記')}</span>
+                                    <span class="text-editorial-slate">${escapeHtml(c.date || '')}</span>
+                                </div>
+                                <h3 class="font-serif font-bold text-base leading-snug group-hover:text-broadcast-red transition-colors line-clamp-2">${escapeHtml(c.title)}</h3>
+                                <p class="text-xs sm:text-sm text-editorial-slate line-clamp-3 leading-relaxed">${escapeHtml(c.excerpt || '')}</p>
+                            </div>
+                            <div class="pt-2 border-t border-editorial-border flex items-center justify-between text-xs">
+                                <span class="text-editorial-slate font-mono">${escapeHtml(c.readTime || '')}</span>
+                                <span class="font-bold text-editorial-ink group-hover:text-broadcast-red">閱讀筆記 →</span>
+                            </div>
+                        </div>
+                    `).join('')
+                    : `<div class="col-span-full p-6 text-center text-xs text-editorial-slate bg-white rounded-2xl border border-editorial-border">尚無近期採訪筆記。</div>`;
+
+                homeNotesEl.querySelectorAll('[data-open-home-note]').forEach(el => {
+                    el.addEventListener('click', () => navigateTo('commentary-detail', el.dataset.openHomeNote));
+                });
 
                 // 工作經驗
                 document.getElementById('experienceList').innerHTML = (siteConfig.experiences || []).map(ex => `
@@ -2257,7 +2368,7 @@
                         </div>
                         <div class="px-6 pb-5 pt-3 border-t border-editorial-border flex items-center justify-between text-xs text-editorial-slate">
                             <span>${escapeHtml(c.readTime || '閱讀時間 4 分鐘')} · ♥ ${Number(c.likes) || 0}</span>
-                            <span class="font-bold text-editorial-ink group-hover:text-broadcast-red">閱讀全文 →</span>
+                            <span class="font-bold text-editorial-ink group-hover:text-broadcast-red">閱讀筆記 →</span>
                         </div>
                     </div>
                 `).join('');
@@ -2318,24 +2429,28 @@
                 });
             }
 
-            /* 通用社群分享按鈕列 */
-            function renderShareBar(container, title, route) {
+            /* 通用社群分享按鈕列（支援自訂社群分享標題與導言文字，未自訂則帶入文章/作品標題） */
+            function renderShareBar(container, defaultTitle, route, customShareTitle = '', customShareText = '') {
                 const url = getShareUrl(route);
-                const text = `${title}｜${siteConfig.siteTitle}`;
+                const effectiveTitle = (customShareTitle && customShareTitle.trim()) ? customShareTitle.trim() : defaultTitle;
+                const headline = `${effectiveTitle}｜${siteConfig.siteTitle}`;
+                const postBody = (customShareText && customShareText.trim())
+                    ? `${headline}\n${customShareText.trim()}\n${url}`
+                    : `${headline}\n${url}`;
                 container.innerHTML = `
                     <span class="text-xs font-mono text-editorial-slate mr-1">分享：</span>
-                    <a href="https://www.threads.net/intent/post?text=${encodeURIComponent(text + ' ' + url)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-editorial-bg border border-editorial-border hover:border-editorial-ink text-xs font-medium">Threads</a>
+                    <a href="https://www.threads.net/intent/post?text=${encodeURIComponent(postBody)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-editorial-bg border border-editorial-border hover:border-editorial-ink text-xs font-medium">Threads</a>
                     <a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-editorial-bg border border-editorial-border hover:border-editorial-ink text-xs font-medium">Facebook</a>
-                    <a href="https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(url)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-editorial-bg border border-editorial-border hover:border-editorial-ink text-xs font-medium">LINE</a>
-                    <button type="button" class="copy-share-link-btn px-3 py-1.5 rounded-lg bg-editorial-ink text-white text-xs font-medium">複製連結</button>
+                    <a href="https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(url)}&text=${encodeURIComponent(headline)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-editorial-bg border border-editorial-border hover:border-editorial-ink text-xs font-medium">LINE</a>
+                    <button type="button" class="copy-share-link-btn px-3 py-1.5 rounded-lg bg-editorial-ink text-white text-xs font-medium">複製標題與連結</button>
                 `;
                 container.querySelector('.copy-share-link-btn').addEventListener('click', () => {
-                    copyTextFallback(url);
-                    showToast('已複製本頁分享連結！');
+                    copyTextFallback(postBody);
+                    showToast('已複製作品／文章標題與分享連結！');
                 });
             }
 
-            /* 詳情頁渲染：專題、評論、Podcast、非新聞作品集 */
+            /* 詳情頁渲染：專題、採訪筆記、Podcast、非新聞作品集 */
             function renderProjectDetail(id) {
                 const p = projectsData.find(x => x.id === id);
                 if (!p) return navigateTo('projects');
@@ -2375,7 +2490,6 @@
                     vWrap.classList.add('hidden');
                 }
 
-                // 外部報導連結（非 YT/FB 時提供按鈕）
                 const extWrap = document.getElementById('pdExternalLinkWrap');
                 if (p.videoUrl) {
                     document.getElementById('pdExternalLink').href = p.videoUrl;
@@ -2384,7 +2498,6 @@
                     extWrap.classList.add('hidden');
                 }
 
-                // 工作機構作品隱藏個人完成度與里程碑進度
                 const progSec = document.getElementById('pdProgressSection');
                 if (p.isOrgWork) {
                     progSec.classList.add('hidden');
@@ -2402,7 +2515,6 @@
                     }).join('');
                 }
 
-                // 受訪對象清單
                 const ivSec = document.getElementById('pdInterviewSection');
                 const ivStats = getIvStats(p.interviewees);
                 if (ivStats.total > 0) {
@@ -2431,11 +2543,13 @@
                     noteWrap.classList.add('hidden');
                 }
 
+                const shareTitle = (p.shareTitle && p.shareTitle.trim()) ? p.shareTitle.trim() : p.title;
+                const shareDesc = (p.shareText && p.shareText.trim()) ? p.shareText.trim() : (p.teaser || siteConfig.footerDesc);
                 document.getElementById('pdShareCardPanel').classList.add('hidden');
-                renderShareBar(document.getElementById('pdShareBar'), p.title, `project-detail/${p.id}`);
+                renderShareBar(document.getElementById('pdShareBar'), p.title, `project-detail/${p.id}`, p.shareTitle, p.shareText);
                 updateSocialMeta({
-                    title: `${p.title} | ${siteConfig.siteTitle}`,
-                    description: p.teaser || siteConfig.footerDesc,
+                    title: `${shareTitle} | ${siteConfig.siteTitle}`,
+                    description: shareDesc,
                     image: p.shareImage || p.coverImage || siteConfig.ogImage
                 });
             }
@@ -2447,7 +2561,7 @@
                 const cov = document.getElementById('cdCoverWrap');
                 if (c.coverImage) { document.getElementById('cdCoverImg').src = c.coverImage; cov.classList.remove('hidden'); }
                 else cov.classList.add('hidden');
-                document.getElementById('cdTopic').textContent = c.topic || '時事評論';
+                document.getElementById('cdTopic').textContent = c.topic || '採訪筆記';
                 document.getElementById('cdDate').textContent = c.date || '';
                 document.getElementById('cdReadTime').textContent = c.readTime || '';
                 document.getElementById('cdTitle').textContent = c.title;
@@ -2456,10 +2570,12 @@
                 else { vWrap.innerHTML = ''; vWrap.classList.add('hidden'); }
                 document.getElementById('cdBody').innerHTML = c.bodyHtml || `<p>${escapeHtml(c.excerpt)}</p>`;
                 document.getElementById('cdLikeCount').textContent = Number(c.likes) || 0;
-                renderShareBar(document.getElementById('cdShareBar'), c.title, `commentary-detail/${c.id}`);
+                const shareTitle = (c.shareTitle && c.shareTitle.trim()) ? c.shareTitle.trim() : c.title;
+                const shareDesc = (c.shareText && c.shareText.trim()) ? c.shareText.trim() : (c.excerpt || siteConfig.footerDesc);
+                renderShareBar(document.getElementById('cdShareBar'), c.title, `commentary-detail/${c.id}`, c.shareTitle, c.shareText);
                 updateSocialMeta({
-                    title: `${c.title} | ${siteConfig.siteTitle}`,
-                    description: c.excerpt || siteConfig.footerDesc,
+                    title: `${shareTitle} | ${siteConfig.siteTitle}`,
+                    description: shareDesc,
                     image: c.shareImage || c.coverImage || siteConfig.ogImage
                 });
             }
@@ -2479,10 +2595,12 @@
                 if (p.videoUrl) { vWrap.innerHTML = buildVideoEmbedHtml(p.videoUrl); vWrap.classList.remove('hidden'); }
                 else { vWrap.innerHTML = ''; vWrap.classList.add('hidden'); }
                 document.getElementById('podBody').innerHTML = p.bodyHtml || `<p>${escapeHtml(p.summary)}</p>`;
-                renderShareBar(document.getElementById('podShareBar'), p.title, `podcast-detail/${p.id}`);
+                const shareTitle = (p.shareTitle && p.shareTitle.trim()) ? p.shareTitle.trim() : p.title;
+                const shareDesc = (p.shareText && p.shareText.trim()) ? p.shareText.trim() : (p.summary || siteConfig.footerDesc);
+                renderShareBar(document.getElementById('podShareBar'), p.title, `podcast-detail/${p.id}`, p.shareTitle, p.shareText);
                 updateSocialMeta({
-                    title: `${p.title} | ${siteConfig.siteTitle}`,
-                    description: p.summary || siteConfig.footerDesc,
+                    title: `${shareTitle} | ${siteConfig.siteTitle}`,
+                    description: shareDesc,
                     image: p.shareImage || p.coverImage || siteConfig.ogImage
                 });
             }
@@ -2501,10 +2619,12 @@
                 if (c.videoUrl) { vWrap.innerHTML = buildVideoEmbedHtml(c.videoUrl); vWrap.classList.remove('hidden'); }
                 else { vWrap.innerHTML = ''; vWrap.classList.add('hidden'); }
                 document.getElementById('crBody').innerHTML = c.bodyHtml || `<p>${escapeHtml(c.summary)}</p>`;
-                renderShareBar(document.getElementById('crShareBar'), c.title, `creative-detail/${c.id}`);
+                const shareTitle = (c.shareTitle && c.shareTitle.trim()) ? c.shareTitle.trim() : c.title;
+                const shareDesc = (c.shareText && c.shareText.trim()) ? c.shareText.trim() : (c.summary || siteConfig.footerDesc);
+                renderShareBar(document.getElementById('crShareBar'), c.title, `creative-detail/${c.id}`, c.shareTitle, c.shareText);
                 updateSocialMeta({
-                    title: `${c.title} | ${siteConfig.siteTitle}`,
-                    description: c.summary || siteConfig.footerDesc,
+                    title: `${shareTitle} | ${siteConfig.siteTitle}`,
+                    description: shareDesc,
                     image: c.shareImage || c.coverImage || siteConfig.ogImage
                 });
             }
@@ -2644,11 +2764,14 @@
                 ctx.font = '600 20px "Noto Sans TC", sans-serif';
                 ctx.fillText(`${proj.tag || '深度專題'} · ${proj.releaseWindow || ''}`, pad + 168, pad + 28);
 
-                // 標題與摘要
+                // 標題與摘要（優先套用自訂分享標題與文字）
+                const cardTitle = (proj.shareTitle && proj.shareTitle.trim()) ? proj.shareTitle.trim() : proj.title;
+                const cardTeaser = (proj.shareText && proj.shareText.trim()) ? proj.shareText.trim() : proj.teaser;
+
                 ctx.fillStyle = th.ink;
                 const titleSize = useRatio === 'portrait' ? 54 : 44;
                 ctx.font = `900 ${titleSize}px "Noto Sans TC", sans-serif`;
-                const titleLines = wrapCanvasText(ctx, proj.title, W - pad * 2, useRatio === 'portrait' ? 4 : 2);
+                const titleLines = wrapCanvasText(ctx, cardTitle, W - pad * 2, useRatio === 'portrait' ? 4 : 2);
                 let curY = pad + 110;
                 titleLines.forEach(line => {
                     ctx.fillText(line, pad, curY);
@@ -2657,7 +2780,7 @@
 
                 ctx.fillStyle = th.sub;
                 ctx.font = '400 24px "Noto Sans TC", sans-serif';
-                const teaserLines = wrapCanvasText(ctx, proj.teaser, W - pad * 2, useRatio === 'portrait' ? 5 : 2);
+                const teaserLines = wrapCanvasText(ctx, cardTeaser, W - pad * 2, useRatio === 'portrait' ? 5 : 2);
                 curY += 12;
                 teaserLines.forEach(line => {
                     ctx.fillText(line, pad, curY);
@@ -2764,9 +2887,11 @@
                 if (!proj) return;
                 const url = await uploadDataUrlToImgbb(document.getElementById('projectShareCanvas').toDataURL('image/png'), false);
                 proj.shareImage = url;
+                const shareTitle = (proj.shareTitle && proj.shareTitle.trim()) ? proj.shareTitle.trim() : proj.title;
+                const shareDesc = (proj.shareText && proj.shareText.trim()) ? proj.shareText.trim() : (proj.teaser || siteConfig.footerDesc);
                 updateSocialMeta({
-                    title: `${proj.title} | ${siteConfig.siteTitle}`,
-                    description: proj.teaser || siteConfig.footerDesc,
+                    title: `${shareTitle} | ${siteConfig.siteTitle}`,
+                    description: shareDesc,
                     image: url
                 });
                 await saveCollectionKey('projects', projectsData);
@@ -2777,18 +2902,20 @@
                 const proj = projectsData.find(p => p.id === currentDetailId);
                 if (!proj) return;
                 const canvas = document.getElementById('projectShareCanvas');
+                const shareTitle = (proj.shareTitle && proj.shareTitle.trim()) ? proj.shareTitle.trim() : proj.title;
+                const shareDesc = (proj.shareText && proj.shareText.trim()) ? proj.shareText.trim() : proj.teaser;
                 canvas.toBlob(async (blob) => {
                     const url = getShareUrl(`project-detail/${proj.id}`);
                     if (blob && navigator.share && navigator.canShare) {
                         const file = new File([blob], 'york-project.png', { type: 'image/png' });
                         if (navigator.canShare({ files: [file] })) {
                             try {
-                                await navigator.share({ title: proj.title, text: `${proj.title}｜${proj.teaser}`, url, files: [file] });
+                                await navigator.share({ title: shareTitle, text: `${shareTitle}｜${shareDesc}`, url, files: [file] });
                                 return;
                             } catch (e) {}
                         }
                     }
-                    copyTextFallback(`${proj.title}\n${proj.teaser}\n${url}`);
+                    copyTextFallback(`${shareTitle}\n${shareDesc}\n${url}`);
                     showToast('已複製貼文與連結，請下載圖卡一併分享！');
                 }, 'image/png');
             });
@@ -2797,14 +2924,16 @@
                 const proj = projectsData.find(p => p.id === currentDetailId);
                 if (!proj) return;
                 const url = getShareUrl(`project-detail/${proj.id}`);
+                const shareTitle = (proj.shareTitle && proj.shareTitle.trim()) ? proj.shareTitle.trim() : proj.title;
+                const shareDesc = (proj.shareText && proj.shareText.trim()) ? proj.shareText.trim() : proj.teaser;
                 const statusInfo = proj.isOrgWork
                     ? `【${proj.orgName || '工作機構報導'} · ${proj.status}】`
                     : `【專題進度 · ${proj.status} ${proj.percent}%】`;
-                copyTextFallback(`${statusInfo} ${proj.title}\n${proj.teaser}\n閱讀詳情：${url}`);
+                copyTextFallback(`${statusInfo} ${shareTitle}\n${shareDesc}\n閱讀詳情：${url}`);
                 showToast('已複製社群貼文文案與連結！');
             });
 
-            /* 8. 互動按鈕：支持洽詢、評論按讚、聯絡表單送出 */
+            /* 8. 互動按鈕：支持洽詢、筆記按讚、聯絡表單送出 */
             document.querySelectorAll('.support-tier-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
                     selectedSupportTier = btn.dataset.tier;
@@ -3113,7 +3242,7 @@
                 showToast('全站資料已成功覆蓋同步至 Google 試算表！');
             });
 
-            /* 個人介紹 / 狀態 / 經歷 / 器材 / 獎狀（全部支援單項修改） */
+            /* 個人介紹 / 採訪現場 / 經歷 / 器材 / 獎狀（全部支援單項修改） */
             function renderFeaturedVideosAdmin() {
                 if (!Array.isArray(siteConfig.featuredVideos)) siteConfig.featuredVideos = [];
                 const picker = document.getElementById('featVideoPicker');
@@ -3124,7 +3253,7 @@
                     }
                 });
                 (commentaryData || []).forEach(c => {
-                    if (c.videoUrl) candidates.push({ title: c.title, tag: c.topic || '時事評論', url: c.videoUrl });
+                    if (c.videoUrl) candidates.push({ title: c.title, tag: c.topic || '採訪筆記', url: c.videoUrl });
                 });
                 (podcastData || []).forEach(p => {
                     if (p.videoUrl) candidates.push({ title: p.title, tag: p.epNumber || 'Podcast', url: p.videoUrl });
@@ -3217,7 +3346,7 @@
                 setImgPrev('cfgHeroPhotoPreview', 'cfgHeroPhotoEmpty', siteConfig.heroPhoto || '');
                 renderFeaturedVideosAdmin();
 
-                // 個人時間狀態列
+                // 採訪現場（重點採訪經驗）
                 const stEl = document.getElementById('adminStatusList');
                 stEl.innerHTML = (siteConfig.statuses || []).map((st, i) => `
                     <div class="p-3 rounded-xl border border-editorial-border bg-editorial-bg/40 flex items-center justify-between gap-2">
@@ -3247,7 +3376,7 @@
                     siteConfig.statuses.splice(Number(b.dataset.dst), 1);
                     renderAboutSections(); populateProfileAdmin();
                     await saveCollectionKey('siteConfig', siteConfig);
-                    showToast('已刪除該項狀態動態');
+                    showToast('已刪除該項採訪現場');
                 }));
 
                 // 工作經驗列表
@@ -3367,7 +3496,7 @@
             function resetStForm() {
                 document.getElementById('adminStatusForm').reset();
                 document.getElementById('stEditIdx').value = '';
-                document.getElementById('stSubmitBtn').textContent = '+ 新增動態';
+                document.getElementById('stSubmitBtn').textContent = '+ 新增採訪現場';
                 document.getElementById('stSubmitBtn').className = 'px-4 py-2 rounded-lg bg-editorial-ink text-white text-xs font-medium';
                 document.getElementById('stCancelBtn').classList.add('hidden');
             }
@@ -3387,7 +3516,7 @@
                 else siteConfig.statuses.unshift(obj);
                 resetStForm(); renderAboutSections(); populateProfileAdmin();
                 await saveCollectionKey('siteConfig', siteConfig);
-                showToast(editIdx !== '' ? '已更新狀態動態！' : '已新增狀態動態！');
+                showToast(editIdx !== '' ? '已更新採訪現場！' : '已新增採訪現場！');
             });
 
             function resetExpForm() {
@@ -3460,7 +3589,7 @@
                 showToast(editIdx !== '' ? '已更新獎狀/榮譽！' : '已新增獎狀/榮譽！');
             });
 
-            /* 作品進度 CRUD（支援工作機構模式、自動置頂、圖卡縮圖生成） */
+            /* 作品進度 CRUD（支援工作機構模式、自動置頂、自訂分享標題文字與圖卡縮圖） */
             const projForm = document.getElementById('adminProjectForm');
             const editProjIsOrgWorkEl = document.getElementById('editProjIsOrgWork');
             const ivListEl = document.getElementById('editProjIntervieweesList');
@@ -3521,6 +3650,8 @@
                     releaseWindow: document.getElementById('editProjRelease').value.trim(),
                     teaser: document.getElementById('editProjTeaser').value.trim(),
                     coverImage: document.getElementById('editProjCoverUrl').value.trim(),
+                    shareTitle: document.getElementById('editProjShareTitle').value.trim(),
+                    shareText: document.getElementById('editProjShareText').value.trim(),
                     interviewees
                 };
                 const url = await generateProjectCardImageUrl(draft, 'landscape');
@@ -3532,6 +3663,8 @@
                 projForm.reset();
                 document.getElementById('editProjId').value = '';
                 document.getElementById('editProjOgUrl').value = '';
+                document.getElementById('editProjShareTitle').value = '';
+                document.getElementById('editProjShareText').value = '';
                 editProjIsOrgWorkEl.checked = false;
                 document.getElementById('editProjOrgName').value = '';
                 syncProjOrgFieldsUI();
@@ -3588,6 +3721,8 @@
                     document.getElementById('editProjNote').value = p.fieldNote || '';
                     document.getElementById('editProjCoverUrl').value = p.coverImage || '';
                     document.getElementById('editProjOgUrl').value = p.shareImage || '';
+                    document.getElementById('editProjShareTitle').value = p.shareTitle || '';
+                    document.getElementById('editProjShareText').value = p.shareText || '';
                     rteProj.setHtml(p.fullDescHtml || '');
                     ivListEl.innerHTML = '';
                     (p.interviewees || []).forEach(addIvRow);
@@ -3634,6 +3769,8 @@
                     fieldNote: document.getElementById('editProjNote').value.trim(),
                     coverImage: document.getElementById('editProjCoverUrl').value.trim(),
                     shareImage,
+                    shareTitle: document.getElementById('editProjShareTitle').value.trim(),
+                    shareText: document.getElementById('editProjShareText').value.trim(),
                     interviewees
                 };
 
@@ -3652,12 +3789,14 @@
                 showToast('已儲存專題作品！');
             });
 
-            /* 時事評論 CRUD */
+            /* 採訪筆記與近期動態 CRUD */
             const commForm = document.getElementById('adminCommForm');
             document.getElementById('adminNewCommBtn').addEventListener('click', () => {
                 commForm.reset();
                 document.getElementById('editCommId').value = '';
                 document.getElementById('editCommOgUrl').value = '';
+                document.getElementById('editCommShareTitle').value = '';
+                document.getElementById('editCommShareText').value = '';
                 const d = new Date();
                 document.getElementById('editCommDate').value = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
                 document.getElementById('editCommReadTime').value = '閱讀時間 4 分鐘';
@@ -3686,11 +3825,20 @@
                     if (!c) return;
                     document.getElementById('editCommId').value = c.id;
                     document.getElementById('editCommTitle').value = c.title || '';
-                    document.getElementById('editCommTopic').value = c.topic || '新聞現場觀察';
+                    const topicSel = document.getElementById('editCommTopic');
+                    if (c.topic && !Array.from(topicSel.options).some(o => o.value === c.topic)) {
+                        const opt = document.createElement('option');
+                        opt.value = c.topic;
+                        opt.textContent = c.topic;
+                        topicSel.appendChild(opt);
+                    }
+                    topicSel.value = c.topic || '採訪現場筆記';
                     document.getElementById('editCommDate').value = c.date || '';
                     document.getElementById('editCommReadTime').value = c.readTime || '';
                     document.getElementById('editCommCoverUrl').value = c.coverImage || '';
                     document.getElementById('editCommOgUrl').value = c.shareImage || '';
+                    document.getElementById('editCommShareTitle').value = c.shareTitle || '';
+                    document.getElementById('editCommShareText').value = c.shareText || '';
                     document.getElementById('editCommVideoUrl').value = c.videoUrl || '';
                     document.getElementById('editCommExcerpt').value = c.excerpt || '';
                     rteComm.setHtml(c.bodyHtml || '');
@@ -3700,9 +3848,10 @@
                 el.querySelectorAll('[data-dc]').forEach(b => b.addEventListener('click', async () => {
                     commentaryData = commentaryData.filter(x => x.id !== b.dataset.dc);
                     renderCommentaries();
+                    renderAboutSections();
                     renderAdminComms();
                     await saveCollectionKey('commentaries', commentaryData);
-                    showToast('已刪除評論');
+                    showToast('已刪除採訪筆記');
                 }));
             }
 
@@ -3719,6 +3868,8 @@
                     readTime: document.getElementById('editCommReadTime').value.trim(),
                     coverImage: document.getElementById('editCommCoverUrl').value.trim(),
                     shareImage: document.getElementById('editCommOgUrl').value.trim(),
+                    shareTitle: document.getElementById('editCommShareTitle').value.trim(),
+                    shareText: document.getElementById('editCommShareText').value.trim(),
                     videoUrl: document.getElementById('editCommVideoUrl').value.trim(),
                     excerpt: document.getElementById('editCommExcerpt').value.trim(),
                     bodyHtml: rteComm.getHtml()
@@ -3728,9 +3879,10 @@
                 else commentaryData.unshift(obj);
                 commForm.classList.add('hidden');
                 renderCommentaries();
+                renderAboutSections();
                 renderAdminComms();
                 await saveCollectionKey('commentaries', commentaryData);
-                showToast('已儲存時事評論！');
+                showToast('已儲存採訪筆記並同步更新首頁近期動態！');
             });
 
             /* Podcast CRUD */
@@ -3747,6 +3899,8 @@
                 podForm.reset();
                 document.getElementById('editPodId').value = '';
                 document.getElementById('editPodOgUrl').value = '';
+                document.getElementById('editPodShareTitle').value = '';
+                document.getElementById('editPodShareText').value = '';
                 rtePod.setHtml('');
                 podForm.classList.remove('hidden');
             });
@@ -3780,6 +3934,8 @@
                     document.getElementById('editPodVideoUrl').value = p.videoUrl || '';
                     document.getElementById('editPodCoverUrl').value = p.coverImage || '';
                     document.getElementById('editPodOgUrl').value = p.shareImage || '';
+                    document.getElementById('editPodShareTitle').value = p.shareTitle || '';
+                    document.getElementById('editPodShareText').value = p.shareText || '';
                     document.getElementById('editPodSummary').value = p.summary || '';
                     rtePod.setHtml(p.bodyHtml || '');
                     podForm.classList.remove('hidden');
@@ -3807,6 +3963,8 @@
                     videoUrl: document.getElementById('editPodVideoUrl').value.trim(),
                     coverImage: document.getElementById('editPodCoverUrl').value.trim(),
                     shareImage: document.getElementById('editPodOgUrl').value.trim(),
+                    shareTitle: document.getElementById('editPodShareTitle').value.trim(),
+                    shareText: document.getElementById('editPodShareText').value.trim(),
                     summary: document.getElementById('editPodSummary').value.trim(),
                     bodyHtml: rtePod.getHtml()
                 };
@@ -3826,6 +3984,8 @@
                 crForm.reset();
                 document.getElementById('editCrId').value = '';
                 document.getElementById('editCrOgUrl').value = '';
+                document.getElementById('editCrShareTitle').value = '';
+                document.getElementById('editCrShareText').value = '';
                 rteCr.setHtml('');
                 crForm.classList.remove('hidden');
             });
@@ -3856,6 +4016,8 @@
                     document.getElementById('editCrVideoUrl').value = c.videoUrl || '';
                     document.getElementById('editCrCoverUrl').value = c.coverImage || '';
                     document.getElementById('editCrOgUrl').value = c.shareImage || '';
+                    document.getElementById('editCrShareTitle').value = c.shareTitle || '';
+                    document.getElementById('editCrShareText').value = c.shareText || '';
                     document.getElementById('editCrSummary').value = c.summary || '';
                     rteCr.setHtml(c.bodyHtml || '');
                     crForm.classList.remove('hidden');
@@ -3881,6 +4043,8 @@
                     videoUrl: document.getElementById('editCrVideoUrl').value.trim(),
                     coverImage: document.getElementById('editCrCoverUrl').value.trim(),
                     shareImage: document.getElementById('editCrOgUrl').value.trim(),
+                    shareTitle: document.getElementById('editCrShareTitle').value.trim(),
+                    shareText: document.getElementById('editCrShareText').value.trim(),
                     summary: document.getElementById('editCrSummary').value.trim(),
                     bodyHtml: rteCr.getHtml()
                 };
